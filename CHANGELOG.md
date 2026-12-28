@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 0.5.6 - 2026-12-28
+
+- Android : le logo reste affiché au lancement jusqu'à l'ouverture du jeu, au lieu d'un écran vide pendant environ trois secondes.
+- Script qui fabrique le paquet signé pour Google Play.
+
 ## 0.5.5 - 2026-12-28
 
 - iPhone : la lueur rouge du fond ne s'affiche plus comme une bande verticale.

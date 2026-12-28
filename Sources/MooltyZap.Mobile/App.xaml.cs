@@ -39,7 +39,7 @@ public partial class App : Application
 
     protected override Window CreateWindow(IActivationState? activationState)
     {
-        var window = new Window(_main is null ? new StartPage() : new MainPage(_main, _restore!, _backup!)) { Title = MobileApp.Name };
+        var window = new Window(_main is null ? new StartPage() : CreateMainPage(_main)) { Title = MobileApp.Name };
         if (DeviceInfo.Platform == DevicePlatform.WinUI)
         {
             window.Width = PhoneWidth;
@@ -71,12 +71,21 @@ public partial class App : Application
         return window;
     }
 
+    private MainPage CreateMainPage(MainViewModel main)
+    {
+        var page = new MainPage(main, _restore!, _backup!);
+#if ANDROID
+        page.Loaded += (_, _) => (Platform.CurrentActivity as MainActivity)?.ReleaseSplash();
+#endif
+        return page;
+    }
+
     private async Task ShowAsync(Window window)
     {
         try
         {
             _startup ??= StartAsync();
-            window.Page = new MainPage(await _startup, _restore!, _backup!);
+            window.Page = CreateMainPage(await _startup);
         }
         catch (Exception exception)
         {
@@ -127,7 +136,7 @@ public partial class App : Application
             if (_window is { } window)
             {
                 (window.Page as MainPage)?.Detach();
-                window.Page = new MainPage(main, _restore!, _backup!);
+                window.Page = CreateMainPage(main);
             }
         }
         catch (Exception exception)
