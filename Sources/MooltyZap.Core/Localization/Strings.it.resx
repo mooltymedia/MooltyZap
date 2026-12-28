@@ -12,8 +12,29 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="About_App" xml:space="preserve">
-    <value>Un'app MooltyMedia</value>
+  <data name="About_Artwork" xml:space="preserve">
+    <value>Logo e suoni creati per MooltyZap.</value>
+  </data>
+  <data name="About_Author" xml:space="preserve">
+    <value>Autore</value>
+  </data>
+  <data name="About_Brand" xml:space="preserve">
+    <value>MooltyZap è un'app MooltyMedia, il marchio con cui Mathieu Colin pubblica le sue creazioni.</value>
+  </data>
+  <data name="About_Credits" xml:space="preserve">
+    <value>Sviluppato con l'aiuto di Claude, l'assistente IA di Anthropic.</value>
+  </data>
+  <data name="About_Description" xml:space="preserve">
+    <value>Indovina il film da un'immagine: le parole del titolo sono mescolate a quelle di film simili.</value>
+  </data>
+  <data name="About_OpenFolder" xml:space="preserve">
+    <value>Apri la cartella</value>
+  </data>
+  <data name="About_Sources" xml:space="preserve">
+    <value>Fonti</value>
+  </data>
+  <data name="About_YourData" xml:space="preserve">
+    <value>I tuoi dati</value>
   </data>
   <data name="About_Data" xml:space="preserve">
     <value>Titoli e schede dei film: Wikidata.</value>

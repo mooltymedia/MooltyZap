@@ -86,7 +86,8 @@ public partial class App : Application
         services.AddSingleton<IGameService, GameService>();
         services.AddSingleton<ISoundPlayer, WaveSoundPlayer>();
         services.AddSingleton<IShellLauncher, ShellLauncher>();
-        services.AddSingleton(new AppDetails(AppInfo.Name, AppInfo.Version, AppInfo.Copyright));
+        services.AddSingleton(paths);
+        services.AddSingleton(new AppDetails(AppInfo.Name, AppInfo.Version, AppInfo.Author, AppInfo.Copyright, AppInfo.Runtime));
         services.AddSingleton<AppPreferences>();
         services.AddSingleton<PlayersViewModel>();
         services.AddSingleton<ProfileEditorViewModel>();

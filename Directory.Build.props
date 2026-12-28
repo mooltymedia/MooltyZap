@@ -10,7 +10,7 @@
 
     <Product>MooltyZap</Product>
     <Authors>MooltyMedia</Authors>
-    <Copyright>© 2026 MooltyMedia</Copyright>
+    <Copyright>© 2026 Mathieu Colin</Copyright>
     <Version>0.1.0</Version>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
   </PropertyGroup>

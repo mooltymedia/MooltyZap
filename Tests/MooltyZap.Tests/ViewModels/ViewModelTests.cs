@@ -263,7 +263,7 @@ public sealed class ViewModelTests : IDisposable
             game,
             new ScoresViewModel(players, stats, _catalog, _pictures),
             new SettingsViewModel(players, preferences, new ProfileEditorViewModel(repository)),
-            new AboutViewModel(new AppDetails("MooltyZap", "1.0", "©"), new NoLauncher()));
+            new AboutViewModel(new AppDetails("MooltyZap", "1.0", "MooltyMedia", "©", ".NET"), new MooltyZapPaths(AppContext.BaseDirectory), new NoLauncher()));
 
         await main.InitializeAsync();
         return main;

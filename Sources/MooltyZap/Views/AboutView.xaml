@@ -6,21 +6,53 @@
              xmlns:c="clr-namespace:MooltyZap.Controls"
              xmlns:s="clr-namespace:MooltyZap.Services"
              xmlns:views="clr-namespace:MooltyZap.Views">
-    <Border Style="{StaticResource Sheet}" Width="560" Padding="38,34">
-        <StackPanel>
-            <Image Source="/Assets/icon.png" Width="92" RenderOptions.BitmapScalingMode="HighQuality" />
-            <TextBlock Text="{Binding Name}" Style="{StaticResource Title}" HorizontalAlignment="Center" Margin="0,10,0,2" />
-            <TextBlock Text="{Binding Version}" Style="{StaticResource Hint}" HorizontalAlignment="Center" />
-            <TextBlock Text="{x:Static l:Strings.About_App}" FontSize="16" Foreground="{StaticResource Soft}" HorizontalAlignment="Center" Margin="0,8,0,24" />
-            <Button Style="{StaticResource PlainButton}" Command="{Binding OpenTmdbCommand}" HorizontalAlignment="Center" AutomationProperties.Name="TMDB">
-                <Image Source="{StaticResource TmdbLogo}" Width="150" />
-            </Button>
-            <TextBlock Text="{x:Static l:Strings.About_Tmdb}" Style="{StaticResource Hint}" TextAlignment="Center" Margin="0,12,0,0" />
-            <TextBlock Text="{x:Static l:Strings.About_Data}" Style="{StaticResource Hint}" TextAlignment="Center" Margin="0,12,0,0" />
-            <TextBlock Text="{x:Static l:Strings.About_Privacy}" Style="{StaticResource Hint}" TextAlignment="Center" Margin="0,12,0,0" />
-            <TextBlock Text="{Binding Copyright}" Style="{StaticResource Hint}" TextAlignment="Center" Margin="0,12,0,0" />
-            <Button Style="{StaticResource MainButton}" Content="{x:Static l:Strings.Common_Close}" Margin="0,24,0,0"
+    <UserControl.Resources>
+        <Style x:Key="Heading" TargetType="TextBlock" BasedOn="{StaticResource Hint}">
+            <Setter Property="FontSize" Value="12.5" />
+            <Setter Property="Margin" Value="0,13,0,3" />
+        </Style>
+    </UserControl.Resources>
+    <Border Style="{StaticResource Sheet}" Width="640" Padding="34,26,14,24" Margin="0,20">
+        <DockPanel>
+            <Button DockPanel.Dock="Bottom" Style="{StaticResource MainButton}" Content="{x:Static l:Strings.Common_Close}" Margin="0,14,20,0"
                     Command="{Binding DataContext.CloseAboutCommand, RelativeSource={RelativeSource AncestorType=Window}}" />
-        </StackPanel>
+            <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+                <StackPanel Margin="0,0,20,0">
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="/Assets/icon.png" Width="64" RenderOptions.BitmapScalingMode="HighQuality" />
+                        <StackPanel Margin="16,0,0,0" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding Name}" FontSize="30" FontWeight="ExtraBold" />
+                            <TextBlock Text="{Binding Version}" Style="{StaticResource Hint}" />
+                        </StackPanel>
+                    </StackPanel>
+                    <TextBlock Text="{x:Static l:Strings.About_Description}" FontSize="15" Foreground="{StaticResource Soft}" TextWrapping="Wrap" Margin="0,14,0,0" />
+                    <Border Margin="0,14,0,0" Padding="20,14" CornerRadius="18" Background="#161314" BorderBrush="{StaticResource Line}" BorderThickness="1">
+                        <StackPanel>
+                            <Image Source="{StaticResource MooltyMediaLogo}" Height="32" HorizontalAlignment="Left" AutomationProperties.Name="MooltyMedia" />
+                            <TextBlock Text="{x:Static l:Strings.About_Brand}" Foreground="{StaticResource Soft}" FontSize="13.5" TextWrapping="Wrap" Margin="0,8,0,0" />
+                        </StackPanel>
+                    </Border>
+                    <TextBlock Text="{x:Static l:Strings.About_Author}" Style="{StaticResource Heading}" />
+                    <TextBlock Text="{Binding Author}" FontSize="15" FontWeight="SemiBold" />
+                    <TextBlock Text="{x:Static l:Strings.About_Credits}" Style="{StaticResource Hint}" Margin="0,4,0,0" />
+                    <TextBlock Text="{x:Static l:Strings.About_Artwork}" Style="{StaticResource Hint}" Margin="0,2,0,0" />
+                    <TextBlock Text="{x:Static l:Strings.About_Sources}" Style="{StaticResource Heading}" />
+                    <Button Style="{StaticResource PlainButton}" Command="{Binding OpenTmdbCommand}" HorizontalAlignment="Left" Margin="0,4,0,0" AutomationProperties.Name="TMDB">
+                        <Image Source="{StaticResource TmdbLogo}" Width="108" />
+                    </Button>
+                    <TextBlock Text="{x:Static l:Strings.About_Tmdb}" Style="{StaticResource Hint}" Margin="0,8,0,0" />
+                    <TextBlock Text="{x:Static l:Strings.About_Data}" Style="{StaticResource Hint}" Margin="0,4,0,0" />
+                    <TextBlock Text="{x:Static l:Strings.About_YourData}" Style="{StaticResource Heading}" />
+                    <TextBlock Text="{x:Static l:Strings.About_Privacy}" Style="{StaticResource Hint}" />
+                    <DockPanel Margin="0,2,0,0">
+                        <Button DockPanel.Dock="Right" Style="{StaticResource LinkButton}" Content="{x:Static l:Strings.About_OpenFolder}" Margin="12,0,0,0"
+                                Command="{Binding OpenDataDirectoryCommand}" />
+                        <TextBlock Text="{Binding DataDirectory}" FontSize="12.5" TextTrimming="CharacterEllipsis" ToolTip="{Binding DataDirectory}" VerticalAlignment="Center" />
+                    </DockPanel>
+                    <TextBlock Text="{Binding Runtime}" Style="{StaticResource Hint}" FontSize="11.5" Margin="0,10,0,0" />
+                    <TextBlock Text="{Binding Copyright}" Style="{StaticResource Hint}" FontSize="12" Margin="0,4,0,0" />
+                </StackPanel>
+            </ScrollViewer>
+        </DockPanel>
     </Border>
 </UserControl>
