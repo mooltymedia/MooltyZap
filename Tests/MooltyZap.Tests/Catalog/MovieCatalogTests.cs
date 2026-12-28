@@ -1,0 +1,87 @@
+using System.Globalization;
+using MooltyZap.Core.Catalog;
+using MooltyZap.Core.Game;
+using MooltyZap.Core.Localization;
+
+namespace MooltyZap.Tests.Catalog;
+
+public sealed class MovieCatalogTests
+{
+    private static readonly MovieCatalog Catalog = MovieCatalog.Embedded;
+
+    public static TheoryData<string> Regions => [.. MovieRegions.Choices];
+
+    [Fact]
+    public void EveryMovie_IsCompleteInEveryLanguage() => Assert.All(Catalog.Movies, movie =>
+    {
+        Assert.InRange(movie.Year, 1895, 2027);
+        Assert.InRange(movie.Stars, MovieCatalog.MinStars, MovieCatalog.MaxStars);
+        Assert.NotEmpty(movie.Directors);
+        Assert.NotEmpty(movie.Countries);
+        Assert.NotEmpty(movie.Themes);
+        Assert.True(MovieRegions.IsKnown(movie.Region));
+        Assert.All(AppLanguages.All, language =>
+        {
+            Assert.True(movie.Title.ContainsKey(language.Code), $"{movie.Id} {language.Code}");
+            var title = movie.Title[language.Code];
+            Assert.Equal(title.Trim(), title);
+            Assert.DoesNotContain('(', title);
+            Assert.InRange(TitleWords.Split(title, CultureInfo.GetCultureInfo(language.CultureName)).Count, 1, 15);
+        });
+    });
+
+    [Theory]
+    [MemberData(nameof(Regions))]
+    public void EveryRegion_HasEnoughMovies(string region)
+    {
+        var movies = Catalog.For(region, forChildren: false);
+
+        Assert.True(movies.Count >= 250, $"{movies.Count}");
+        Assert.All([(1, 100), (2, 60), (3, 20)], rule =>
+            Assert.True(movies.Count(movie => movie.StarsIn(region) == rule.Item1) >= rule.Item2, $"{rule}"));
+        Assert.True(Catalog.For(region, forChildren: true).Count >= 60);
+    }
+
+    [Theory]
+    [MemberData(nameof(Regions))]
+    public void EveryMovie_CanBePlayedInEveryLanguage(string region)
+    {
+        var random = new Random(28);
+        foreach (var isChild in new[] { false, true })
+        {
+            var pool = Catalog.For(region, isChild);
+            var rules = GameRules.For(isChild);
+
+            Assert.All(AppLanguages.All, language => Assert.All(pool, movie =>
+            {
+                var game = new GameSession([movie], pool, region, language, rules, random);
+                var cloud = game.Current.Cloud;
+
+                Assert.InRange(cloud.Words.Count, cloud.Answer.Count + 1, DecoyPicker.MaxWords);
+                Assert.True(game.Current.TryAnswer(Answers.Select(cloud)));
+                Assert.Equal(movie.StarsIn(region) * 3, game.Complete().Points);
+            }));
+        }
+    }
+
+    [Theory]
+    [InlineData("FR", "FR")]
+    [InlineData("be", "FR")]
+    [InlineData("AT", "DE")]
+    [InlineData("MX", "ES")]
+    [InlineData("BR", "BR")]
+    [InlineData("PT", "WORLD")]
+    [InlineData("JP", "WORLD")]
+    [InlineData(null, "WORLD")]
+    public void FromCountry_FindsTheList(string? country, string expected) =>
+        Assert.Equal(expected, MovieRegions.FromCountry(country));
+
+    [Fact]
+    public void StarsIn_AWorldMovieIsEasierAtHome()
+    {
+        var movie = TestMovies.Create("a", "Un film", stars: 2, country: "IT");
+
+        Assert.Equal(1, movie.StarsIn(MovieRegions.Italy));
+        Assert.Equal(2, movie.StarsIn(MovieRegions.France));
+    }
+}
