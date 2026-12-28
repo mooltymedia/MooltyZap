@@ -100,7 +100,7 @@ public sealed class GameServiceTests : IDisposable
             .. Enumerable.Range(1, 12).Select(index => TestMovies.Create($"c{index}", $"Conte {index}", isForChildren: true)),
         ];
 
-        return new GameService(_database.ConnectionFactory, new MovieCatalog(movies), _clock, new Random(3));
+        return new GameService(_database.ConnectionFactory, new MovieCatalog(movies), TestPictures.All, _clock, new Random(3));
     }
 
     private async Task<Profile> CreateProfileAsync(bool isChild)

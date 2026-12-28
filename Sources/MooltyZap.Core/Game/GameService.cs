@@ -3,6 +3,7 @@ using Dapper;
 using MooltyZap.Core.Catalog;
 using MooltyZap.Core.Data;
 using MooltyZap.Core.Localization;
+using MooltyZap.Core.Pictures;
 using MooltyZap.Core.Profiles;
 
 namespace MooltyZap.Core.Game;
@@ -10,6 +11,7 @@ namespace MooltyZap.Core.Game;
 public sealed class GameService(
     ISqliteConnectionFactory connectionFactory,
     MovieCatalog catalog,
+    IMoviePictures pictures,
     TimeProvider timeProvider,
     Random random) : IGameService
 {
@@ -42,7 +44,8 @@ public sealed class GameService(
             StringComparer.Ordinal);
 
         var pool = catalog.For(profile.Region, profile.IsChild);
-        var movies = MoviePicker.Pick(pool, profile.Region, GameRules.StarPlan(finishedGames), lastPlayed, random);
+        var playable = pool.Where(movie => pictures.Find(movie.Id) is not null).ToList();
+        var movies = MoviePicker.Pick(playable, profile.Region, GameRules.StarPlan(finishedGames), lastPlayed, random);
         var session = new GameSession(movies, pool, profile.Region, language, GameRules.For(profile.IsChild), random);
         var game = new StartedGame(Guid.NewGuid().ToString("N"), session);
 

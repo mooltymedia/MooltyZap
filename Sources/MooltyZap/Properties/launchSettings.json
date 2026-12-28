@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "MooltyZap": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "MooltyZap__DataDirectory": "..\\..\\..\\..\\..\\..\\..\\Données"
+      }
+    }
+  }
+}

@@ -7,6 +7,7 @@
     <File Path="global.json" />
   </Folder>
   <Folder Name="/Sources/">
+    <Project Path="Sources/MooltyZap/MooltyZap.csproj" />
     <Project Path="Sources/MooltyZap.Core/MooltyZap.Core.csproj" />
   </Folder>
   <Folder Name="/Tests/">

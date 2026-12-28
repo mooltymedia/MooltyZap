@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="About_App" xml:space="preserve">
+    <value>Un'app MooltyMedia</value>
+  </data>
+  <data name="About_Data" xml:space="preserve">
+    <value>Titoli e schede dei film: Wikidata.</value>
+  </data>
+  <data name="About_Pictures" xml:space="preserve">
+    <value>Immagini dei film</value>
+  </data>
+  <data name="About_Privacy" xml:space="preserve">
+    <value>I tuoi profili e punteggi restano su questo dispositivo. MooltyZap non invia nulla su internet.</value>
+  </data>
+  <data name="About_Tmdb" xml:space="preserve">
+    <value>Questo prodotto usa TMDB e le API di TMDB, ma non è sostenuto, certificato o approvato in alcun modo da TMDB.</value>
+  </data>
+  <data name="About_Version" xml:space="preserve">
+    <value>Versione {0}</value>
+  </data>
+  <data name="App_Tagline" xml:space="preserve">
+    <value>Un'immagine. Una nuvola di parole. Che film è?</value>
+  </data>
+  <data name="Card_Cast" xml:space="preserve">
+    <value>Con {0}</value>
+  </data>
+  <data name="Card_Director" xml:space="preserve">
+    <value>Un film di {0}</value>
+  </data>
+  <data name="Card_Next" xml:space="preserve">
+    <value>Prossima immagine</value>
+  </data>
+  <data name="Card_Summary" xml:space="preserve">
+    <value>Vedi il risultato</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Annulla</value>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>Chiudi</value>
+  </data>
+  <data name="Count_Attempts_One" xml:space="preserve">
+    <value>{0} tentativo</value>
+  </data>
+  <data name="Count_Attempts_Other" xml:space="preserve">
+    <value>{0} tentativi</value>
+  </data>
+  <data name="Count_Points_One" xml:space="preserve">
+    <value>{0} pt</value>
+  </data>
+  <data name="Count_Points_Other" xml:space="preserve">
+    <value>{0} pt</value>
+  </data>
+  <data name="Game_Clear" xml:space="preserve">
+    <value>Cancella</value>
+  </data>
+  <data name="Game_Keyboard" xml:space="preserve">
+    <value>Con la tastiera: scrivi l'inizio di una parola, poi Invio</value>
+  </data>
+  <data name="Game_Level_1" xml:space="preserve">
+    <value>Famosissimo</value>
+  </data>
+  <data name="Game_Level_2" xml:space="preserve">
+    <value>Famoso</value>
+  </data>
+  <data name="Game_Level_3" xml:space="preserve">
+    <value>Per cinefili</value>
+  </data>
+  <data name="Game_Pick" xml:space="preserve">
+    <value>Tocca le parole del titolo</value>
+  </data>
+  <data name="Game_Picture" xml:space="preserve">
+    <value>Scena del film da indovinare</value>
+  </data>
+  <data name="Game_Quit" xml:space="preserve">
+    <value>Esci dalla partita</value>
+  </data>
+  <data name="Game_Skip" xml:space="preserve">
+    <value>Salta</value>
+  </data>
+  <data name="Game_Streak" xml:space="preserve">
+    <value>Serie di {0}</value>
+  </data>
+  <data name="Game_Submit" xml:space="preserve">
+    <value>Conferma</value>
+  </data>
+  <data name="Home_NoPictures" xml:space="preserve">
+    <value>Nessuna immagine di film installata.</value>
+  </data>
+  <data name="Home_Play" xml:space="preserve">
+    <value>Zap</value>
+  </data>
+  <data name="Nav_About" xml:space="preserve">
+    <value>Informazioni</value>
+  </data>
+  <data name="Nav_Back" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="Nav_Scores" xml:space="preserve">
+    <value>Punteggi</value>
+  </data>
+  <data name="Nav_Settings" xml:space="preserve">
+    <value>Impostazioni</value>
+  </data>
+  <data name="Profile_Child" xml:space="preserve">
+    <value>Bambino</value>
+  </data>
+  <data name="Profile_ChildHint" xml:space="preserve">
+    <value>Film per bambini, senza cronometro e senza perdere punti.</value>
+  </data>
+  <data name="Profile_ChildLabel" xml:space="preserve">
+    <value>Profilo bambino</value>
+  </data>
+  <data name="Profile_Delete" xml:space="preserve">
+    <value>Elimina</value>
+  </data>
+  <data name="Profile_DeleteConfirm" xml:space="preserve">
+    <value>Eliminare anche i punteggi?</value>
+  </data>
+  <data name="Profile_Edit" xml:space="preserve">
+    <value>Modifica il profilo</value>
+  </data>
+  <data name="Profile_Name" xml:space="preserve">
+    <value>Nome</value>
+  </data>
+  <data name="Profile_New" xml:space="preserve">
+    <value>Nuovo profilo</value>
+  </data>
+  <data name="Profile_Region" xml:space="preserve">
+    <value>Film di</value>
+  </data>
+  <data name="Profile_RegionHint" xml:space="preserve">
+    <value>I grandi successi mondiali ci sono sempre. Scegli il paese di cui conosci anche i film.</value>
+  </data>
+  <data name="Profile_Save" xml:space="preserve">
+    <value>Salva</value>
+  </data>
+  <data name="Region_BR" xml:space="preserve">
+    <value>Brasile</value>
+  </data>
+  <data name="Region_DE" xml:space="preserve">
+    <value>Germania</value>
+  </data>
+  <data name="Region_ES" xml:space="preserve">
+    <value>Spagna e America Latina</value>
+  </data>
+  <data name="Region_FR" xml:space="preserve">
+    <value>Francia</value>
+  </data>
+  <data name="Region_GB" xml:space="preserve">
+    <value>Regno Unito</value>
+  </data>
+  <data name="Region_IT" xml:space="preserve">
+    <value>Italia</value>
+  </data>
+  <data name="Region_US" xml:space="preserve">
+    <value>Stati Uniti</value>
+  </data>
+  <data name="Region_WORLD" xml:space="preserve">
+    <value>Tutto il mondo</value>
+  </data>
+  <data name="Scores_Best" xml:space="preserve">
+    <value>Partita migliore</value>
+  </data>
+  <data name="Scores_BestStreak" xml:space="preserve">
+    <value>Serie migliore</value>
+  </data>
+  <data name="Scores_Details" xml:space="preserve">
+    <value>Partite: {0}   ·   Film visti: {1}   ·   Indovinati: {2}   ·   Sbagliati: {3}   ·   Saltati: {4}</value>
+  </data>
+  <data name="Scores_Empty" xml:space="preserve">
+    <value>Gioca una prima partita: i tuoi punteggi appariranno qui.</value>
+  </data>
+  <data name="Scores_History" xml:space="preserve">
+    <value>Ultimi film</value>
+  </data>
+  <data name="Scores_Success" xml:space="preserve">
+    <value>Film indovinati</value>
+  </data>
+  <data name="Scores_Total" xml:space="preserve">
+    <value>Punti totali</value>
+  </data>
+  <data name="Settings_AddProfile" xml:space="preserve">
+    <value>Aggiungi un profilo</value>
+  </data>
+  <data name="Settings_Animations" xml:space="preserve">
+    <value>Animazioni</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>Lingua</value>
+  </data>
+  <data name="Settings_Profiles" xml:space="preserve">
+    <value>Profili</value>
+  </data>
+  <data name="Settings_Sounds" xml:space="preserve">
+    <value>Suoni</value>
+  </data>
+  <data name="Startup_Failed" xml:space="preserve">
+    <value>MooltyZap ha riscontrato un problema: {0}</value>
+  </data>
+  <data name="Summary_Found_One" xml:space="preserve">
+    <value>{0} film indovinato su {1}</value>
+  </data>
+  <data name="Summary_Found_Other" xml:space="preserve">
+    <value>{0} film indovinati su {1}</value>
+  </data>
+  <data name="Summary_Points_One" xml:space="preserve">
+    <value>punto</value>
+  </data>
+  <data name="Summary_Points_Other" xml:space="preserve">
+    <value>punti</value>
+  </data>
+  <data name="Summary_Record" xml:space="preserve">
+    <value>Nuovo record!</value>
+  </data>
+  <data name="Summary_Replay" xml:space="preserve">
+    <value>Gioca ancora</value>
+  </data>
+  <data name="Verdict_Failed" xml:space="preserve">
+    <value>Sbagliato, era</value>
+  </data>
+  <data name="Verdict_First" xml:space="preserve">
+    <value>Al primo colpo!</value>
+  </data>
+  <data name="Verdict_Last" xml:space="preserve">
+    <value>All'ultimo tentativo!</value>
+  </data>
+  <data name="Verdict_Second" xml:space="preserve">
+    <value>Ben visto!</value>
+  </data>
+  <data name="Verdict_Skipped" xml:space="preserve">
+    <value>Era</value>
+  </data>
+  <data name="Verdict_TimedOut" xml:space="preserve">
+    <value>Tempo scaduto, era</value>
+  </data>
+  <data name="Welcome_Start" xml:space="preserve">
+    <value>Si comincia</value>
+  </data>
+  <data name="Welcome_Title" xml:space="preserve">
+    <value>Chi gioca?</value>
+  </data>
+</root>
