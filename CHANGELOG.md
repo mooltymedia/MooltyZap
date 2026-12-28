@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 0.5.4 - 2026-12-28
+
+- iPhone : un appui trop rapide ne peut plus accepter ni refuser la reprise d'une copie iCloud au moment où elle s'affiche.
+- Scores : "1 films sur 20" devient "1 sur 20 films".
+
 ## 0.5.3 - 2026-12-28
 
 - iPhone : la reprise d'une copie iCloud n'est plus proposée au milieu d'une partie, mais dès qu'on en sort.

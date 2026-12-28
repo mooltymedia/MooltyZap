@@ -1,0 +1,121 @@
+name: MooltyZap iPhone
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mobile-ios
+  cancel-in-progress: true
+
+jobs:
+  iphone:
+    runs-on: xcode-27
+    timeout-minutes: 45
+    env:
+      APP_ID: com.mooltymedia.mooltyzap
+      OUTPUT: Sources/MooltyZap.Mobile/bin/Release/net11.0-ios
+      DOTNET_CLI_TELEMETRY_OPTOUT: 1
+      DOTNET_NOLOGO: 1
+      MAESTRO_CLI_NO_ANALYTICS: 1
+      MAESTRO_DRIVER_STARTUP_TIMEOUT: 300000
+      MAESTRO_VERSION: 2.14.0
+      MAESTRO_SHA256: 8ec4d45b57d8fe1cabac5063fba93fe8badd1b0768a01918be2c192b28b96500
+      PICTURES: ${{ github.workspace }}/pictures
+      RESULTS: ${{ github.workspace }}/results
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install the MAUI workload
+        run: |
+          mkdir -p "$RESULTS"
+          dotnet --version
+          dotnet workload install maui-ios
+
+      - name: Select Xcode
+        run: |
+          version=$(find "$(dirname "$(readlink -f "$(command -v dotnet)")")/sdk-manifests" -path '*microsoft.net.sdk.ios/*' -name WorkloadDependencies.json -print0 | xargs -0 jq -r '.["microsoft.net.sdk.ios"].xcode.recommendedVersion' | sort -V | tail -1)
+          sudo xcode-select -s "/Applications/Xcode_$version.app"
+          xcodebuild -version
+
+      - name: Draw a plain picture
+        run: |
+          mkdir -p "$PICTURES"
+          node Tests/Mobile/picture.mjs "$RUNNER_TEMP/picture.bmp"
+          sips -s format jpeg "$RUNNER_TEMP/picture.bmp" --out "$PICTURES/Q44578.jpg"
+
+      - name: Build for the simulator
+        env:
+          MooltyZapSyncServer: https://mooltyzap.example.org
+        run: |
+          dotnet build Sources/MooltyZap.Mobile -f net11.0-ios -c Release -p:RuntimeIdentifier=iossimulator-arm64 -p:MtouchLink=SdkOnly "-p:MooltyZapPictures=$PICTURES"
+          app="$OUTPUT/iossimulator-arm64/MooltyZap.Mobile.app"
+          test -f "$app/Images/Q44578.jpg"
+          echo "APP=$app" >> "$GITHUB_ENV"
+
+      - name: Start the simulator
+        run: |
+          device=$(xcrun simctl list devices available --json | jq -r '[.devices | to_entries | sort_by(.key | [scan("[0-9]+") | tonumber]) | .[].value[] | select(.name == "iPhone 17")] | last | .udid')
+          echo "DEVICE=$device" >> "$GITHUB_ENV"
+          xcrun simctl boot "$device"
+          xcrun simctl bootstatus "$device" -b
+          xcrun simctl spawn "$device" defaults write -g AppleLanguages -array fr-FR
+          xcrun simctl spawn "$device" defaults write -g AppleLocale fr_FR
+          xcrun simctl spawn "$device" launchctl setenv DOTNET_InterpMode 1
+
+      - name: Open MooltyZap for the first time
+        run: |
+          xcrun simctl install "$DEVICE" "$APP"
+          xcrun simctl privacy "$DEVICE" grant camera "$APP_ID"
+          xcrun simctl launch --stdout="$RESULTS/stdout.txt" --stderr="$RESULTS/stderr.txt" "$DEVICE" "$APP_ID"
+          sleep 25
+          xcrun simctl io "$DEVICE" screenshot "$RESULTS/0-welcome.png"
+          xcrun simctl spawn "$DEVICE" launchctl list | grep "$APP_ID"
+
+      - name: Install Maestro
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/maestro.zip" "https://github.com/mobile-dev-inc/maestro/releases/download/cli-$MAESTRO_VERSION/maestro.zip"
+          echo "$MAESTRO_SHA256  $RUNNER_TEMP/maestro.zip" | shasum -a 256 -c
+          unzip -q "$RUNNER_TEMP/maestro.zip" -d "$RUNNER_TEMP"
+          echo "JAVA_HOME=$JAVA_HOME_21_arm64" >> "$GITHUB_ENV"
+          echo "$RUNNER_TEMP/maestro/bin" >> "$GITHUB_PATH"
+
+      - name: Play a game
+        run: maestro --device "$DEVICE" test --test-output-dir "$RESULTS/game" --debug-output "$RESULTS/game" Tests/Mobile/ios-game.yaml
+
+      - name: Open MooltyZap again
+        if: always() && env.APP != '' && env.DEVICE != ''
+        run: |
+          xcrun simctl terminate "$DEVICE" "$APP_ID" || true
+          xcrun simctl launch "$DEVICE" "$APP_ID"
+          sleep 20
+          xcrun simctl io "$DEVICE" screenshot "$RESULTS/1-again.png"
+
+      - name: Walk through the other screens
+        if: always() && env.APP != '' && env.DEVICE != ''
+        run: maestro --device "$DEVICE" test --test-output-dir "$RESULTS/screens" --debug-output "$RESULTS/screens" Tests/Mobile/ios-screens.yaml
+
+      - name: Open MooltyZap in English
+        if: always() && env.APP != '' && env.DEVICE != ''
+        run: |
+          xcrun simctl uninstall "$DEVICE" "$APP_ID"
+          xcrun simctl install "$DEVICE" "$APP"
+          xcrun simctl launch "$DEVICE" "$APP_ID" -AppleLanguages "(en-US)" -AppleLocale en_US
+          sleep 20
+          xcrun simctl io "$DEVICE" screenshot "$RESULTS/2-english.png"
+
+      - name: Collect crash reports
+        if: always()
+        run: cp ~/Library/Logs/DiagnosticReports/MooltyZap* "$RESULTS" 2>/dev/null || true
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: iphone
+          path: results
+          retention-days: 14
+          include-hidden-files: true

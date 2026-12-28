@@ -1,0 +1,43 @@
+appId: com.mooltymedia.mooltyzap
+---
+- extendedWaitUntil:
+    visible: "Alex"
+    timeout: 60000
+- tapOn: "Scores"
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 1-scores
+- tapOn: "Accueil"
+- tapOn: "Réglages"
+- extendedWaitUntil:
+    visible: "Appareils reliés"
+    timeout: 15000
+- takeScreenshot: 2-settings
+- scrollUntilVisible:
+    element: "Relier un appareil"
+    timeout: 30000
+- tapOn: "Relier un appareil"
+- extendedWaitUntil:
+    visible: "J'ai déjà un code"
+    timeout: 60000
+- takeScreenshot: 3-link
+- tapOn: "J'ai déjà un code"
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: 4-join
+- tapOn:
+    point: "50%,8%"
+- scrollUntilVisible:
+    element: "Sauvegarde iCloud"
+    timeout: 30000
+    centerElement: true
+- takeScreenshot: 5-icloud
+- scrollUntilVisible:
+    element: "À propos"
+    timeout: 30000
+- takeScreenshot: 6-language
+- tapOn: "À propos"
+- extendedWaitUntil:
+    visible: ".*0\\.\\d+\\.\\d+.*"
+    timeout: 15000
+- takeScreenshot: 7-about

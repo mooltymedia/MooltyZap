@@ -1,0 +1,58 @@
+appId: com.mooltymedia.mooltyzap
+---
+- extendedWaitUntil:
+    visible: "Qui joue \\?"
+    timeout: 60000
+- tapOn:
+    text: "Prénom"
+    index: 1
+- inputText: "Alex"
+- pressKey: Enter
+- takeScreenshot: 1-profile
+- scrollUntilVisible:
+    element: "C'est parti"
+    timeout: 30000
+- tapOn: "C'est parti"
+- extendedWaitUntil:
+    notVisible: "Qui joue \\?"
+    timeout: 15000
+- takeScreenshot: 2-home
+- tapOn: "Zapper"
+- extendedWaitUntil:
+    visible: "TITANIC"
+    timeout: 15000
+- tapOn: "TITANIC"
+- tapOn: "Valider"
+- extendedWaitUntil:
+    visible: "Voir le bilan"
+    timeout: 15000
+- takeScreenshot: 3-found
+- assertVisible:
+    text: "Du premier coup !"
+    optional: true
+- tapOn: "Voir le bilan"
+- extendedWaitUntil:
+    visible: "Rejouer"
+    timeout: 15000
+- takeScreenshot: 4-summary
+- tapOn: "Rejouer"
+- extendedWaitUntil:
+    visible: "TITANIC"
+    timeout: 15000
+- takeScreenshot: 5-game
+- tapOn:
+    text: "Passer"
+    optional: true
+- extendedWaitUntil:
+    visible: "Voir le bilan"
+    timeout: 15000
+- takeScreenshot: 6-skipped
+- tapOn: "Voir le bilan"
+- extendedWaitUntil:
+    visible: "Accueil"
+    timeout: 15000
+- tapOn: "Accueil"
+- extendedWaitUntil:
+    visible: "Zapper"
+    timeout: 15000
+- takeScreenshot: 7-home

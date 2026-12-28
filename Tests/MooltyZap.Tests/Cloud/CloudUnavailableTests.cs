@@ -123,6 +123,7 @@ public sealed class CloudUnavailableTests : IDisposable
         await phone.Restore.CheckCommand.ExecuteAsync(null);
         Assert.Equal((false, true), (phone.Restore.IsLocked, phone.Restore.IsVisible));
 
+        phone.Clock.Advance(TimeSpan.FromSeconds(1));
         await phone.Restore.AcceptCommand.ExecuteAsync(null);
         Assert.Empty(phone.Restore.ErrorMessage);
         Assert.Equal(4, await phone.Backup.CountMoviesAsync(TestContext.Current.CancellationToken));
@@ -158,6 +159,7 @@ public sealed class CloudUnavailableTests : IDisposable
         Assert.Equal(newMovies, await phone.Backup.CountMoviesAsync(TestContext.Current.CancellationToken));
         if (isOffered)
         {
+            phone.Clock.Advance(TimeSpan.FromSeconds(1));
             await restarted.AcceptCommand.ExecuteAsync(null);
             Assert.Empty(restarted.ErrorMessage);
             Assert.Equal(60, await phone.Backup.CountMoviesAsync(TestContext.Current.CancellationToken));
@@ -185,6 +187,24 @@ public sealed class CloudUnavailableTests : IDisposable
         await phone.Main.NavigateAsync(AppScreen.Home);
         await phone.Restore.CheckAsync();
         Assert.True(phone.Restore.IsVisible);
+    }
+
+    [Fact]
+    public async Task HurriedTapNeitherRestoresNorDeclinesTheCopy()
+    {
+        var phone = await InstallWithOfferAsync();
+        phone.Clock.Advance(TimeSpan.FromMilliseconds(600));
+
+        phone.Restore.DeclineCommand.Execute(null);
+        await phone.Restore.AcceptCommand.ExecuteAsync(null);
+
+        Assert.True(phone.Restore.IsVisible);
+        Assert.False(phone.Settings.IsBackupAnswered);
+        Assert.Equal(0, await phone.Backup.CountMoviesAsync(TestContext.Current.CancellationToken));
+
+        phone.Clock.Advance(TimeSpan.FromMilliseconds(200));
+        phone.Restore.DeclineCommand.Execute(null);
+        Assert.False(phone.Restore.IsVisible);
     }
 
     [Fact]
@@ -253,6 +273,7 @@ public sealed class CloudUnavailableTests : IDisposable
         var phone = await InstallWithOfferAsync();
         phone.Migrator.Migrated = () => _store.Failure = new IOException("panne");
 
+        phone.Clock.Advance(TimeSpan.FromSeconds(1));
         await phone.Restore.AcceptCommand.ExecuteAsync(null);
 
         Assert.False(phone.Restore.IsVisible);
@@ -267,9 +288,11 @@ public sealed class CloudUnavailableTests : IDisposable
         _store.Failure = new IOException("panne");
 
         await phone.Restore.CheckAsync();
+        phone.Clock.Advance(TimeSpan.FromSeconds(1));
         await phone.Restore.AcceptCommand.ExecuteAsync(null);
         Assert.True(phone.Restore.IsVisible);
         Assert.NotEmpty(phone.Restore.ErrorMessage);
+        phone.Clock.Advance(TimeSpan.FromSeconds(1));
         phone.Restore.DeclineCommand.Execute(null);
         await phone.View.RefreshAsync();
         await phone.View.EraseCommand.ExecuteAsync(null);
@@ -375,6 +398,8 @@ public sealed class CloudUnavailableTests : IDisposable
 
         public MooltyZapSettings Settings { get; } = new();
 
+        public MutableTimeProvider Clock { get; } = new(new DateTimeOffset(2026, 12, 28, 10, 0, 0, TimeSpan.Zero));
+
         public WatchedMigrator Migrator { get; }
 
         public CloudBackup Backup { get; }
@@ -393,7 +418,7 @@ public sealed class CloudUnavailableTests : IDisposable
         }
 
         public CloudRestoreViewModel CreateRestore(ICloudStore store) =>
-            new(Backup, store, new DeviceSync(_sync, _runner, Main), new MemorySettingsStore(Settings));
+            new(Backup, store, new DeviceSync(_sync, _runner, Main), new MemorySettingsStore(Settings), Clock);
 
         public async Task LinkAsync()
         {

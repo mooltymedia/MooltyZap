@@ -331,7 +331,7 @@
     <value>Cote</value>
   </data>
   <data name="Rating_Provisional" xml:space="preserve">
-    <value>Cote provisoire : {0} films sur {1}</value>
+    <value>Cote provisoire : {0} sur {1} films</value>
   </data>
   <data name="Rating_Seen" xml:space="preserve">
     <value>Film déjà vu : la cote ne bouge pas</value>

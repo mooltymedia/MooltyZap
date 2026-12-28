@@ -127,4 +127,6 @@ Sur un PC, le code iPhone peut être vérifié sans fabriquer l'application :
 dotnet build Sources/MooltyZap.Mobile -f net11.0-ios -p:MooltyZapIos=true
 ```
 
+La tâche GitHub `MooltyZap iPhone` (`.github/workflows/mobile-ios.yml`), lancée à la main, construit l'application sur un Mac, l'ouvre dans un simulateur d'iPhone et parcourt ses écrans avec [Maestro](https://maestro.dev). Les étapes sont dans `Tests/Mobile` ; les captures sont jointes au résultat. La seule image du jeu y est un dégradé dessiné par `picture.mjs`.
+
 L'accès à internet et à l'appareil photo ne servent qu'à relier des appareils. L'application mobile ne cherche pas de mise à jour : les magasins s'en chargent. Son numéro interne est calculé à partir de `Version`.

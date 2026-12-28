@@ -8,11 +8,19 @@ using MooltyZap.Core.ViewModels;
 
 namespace MooltyZap.Core.Cloud;
 
-public sealed partial class CloudRestoreViewModel(CloudBackup backup, ICloudStore store, DeviceSync sync, ISettingsStore settings) : ObservableObject
+public sealed partial class CloudRestoreViewModel(
+    CloudBackup backup,
+    ICloudStore store,
+    DeviceSync sync,
+    ISettingsStore settings,
+    TimeProvider timeProvider) : ObservableObject
 {
     private const int NewInstallationMovieCount = 50;
 
+    private static readonly TimeSpan IgnoredTaps = TimeSpan.FromMilliseconds(700);
+
     private CloudBackupEntry? _entry;
+    private long _shownAt;
 
     private bool IsPlaying => sync.Main.Screen == AppScreen.Game;
 
@@ -89,6 +97,7 @@ public sealed partial class CloudRestoreViewModel(CloudBackup backup, ICloudStor
                     Strings.Restore_Message,
                     entry.Info.SavedAt.ToLocalTime().ToString("d", TextFormat.Culture),
                     TextFormat.Movies(entry.Info.MovieCount));
+                _shownAt = timeProvider.GetTimestamp();
                 IsVisible = true;
             }
         }
@@ -129,9 +138,16 @@ public sealed partial class CloudRestoreViewModel(CloudBackup backup, ICloudStor
 
     private bool IsReady() => !IsBusy;
 
+    private bool IsJustShown() => timeProvider.GetElapsedTime(_shownAt) < IgnoredTaps;
+
     [RelayCommand(CanExecute = nameof(IsReady))]
     private async Task AcceptAsync()
     {
+        if (IsJustShown())
+        {
+            return;
+        }
+
         IsBusy = true;
         ErrorMessage = string.Empty;
         try
@@ -150,7 +166,13 @@ public sealed partial class CloudRestoreViewModel(CloudBackup backup, ICloudStor
     }
 
     [RelayCommand(CanExecute = nameof(IsReady))]
-    private void Decline() => Close();
+    private void Decline()
+    {
+        if (!IsJustShown())
+        {
+            Close();
+        }
+    }
 
     private void Close()
     {
