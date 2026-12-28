@@ -64,6 +64,7 @@ public sealed class ViewModelTests : IDisposable
         Assert.False(summary.IsRecord);
         Assert.Equal(10, summary.Lines.Count);
         Assert.Contains(SoundEffect.Streak, _sounds.Played);
+        Assert.Equal(9, _sounds.Played.Count(effect => effect == SoundEffect.Next));
 
         await main.NavigateAsync(AppScreen.Scores);
         Assert.False(main.Scores.IsEmpty);

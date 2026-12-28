@@ -279,6 +279,7 @@ public partial class GameViewModel(
         Card = null;
         if (Session.MoveNext())
         {
+            sounds.Play(SoundEffect.Next);
             OpenRound();
             return;
         }

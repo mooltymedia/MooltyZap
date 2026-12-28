@@ -9,5 +9,6 @@ public enum SoundEffect
     Clock,
     TimedOut,
     Skip,
+    Next,
     Finish,
 }

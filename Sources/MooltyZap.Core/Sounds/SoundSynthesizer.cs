@@ -35,6 +35,7 @@ public static class SoundSynthesizer
             SoundEffect.Clock => CreateClock(),
             SoundEffect.TimedOut => CreateTimedOut(),
             SoundEffect.Skip => CreateSkip(),
+            SoundEffect.Next => CreateNext(),
             SoundEffect.Finish => CreateFinish(Roots[variant]),
             _ => throw new ArgumentOutOfRangeException(nameof(effect), effect, null),
         };
@@ -54,6 +55,14 @@ public static class SoundSynthesizer
         var canvas = new SoundCanvas(420);
         canvas.Click(330, 0);
         canvas.Click(262, 80);
+        return canvas.Finish(0.22, 0, Bright);
+    }
+
+    private static float[] CreateNext()
+    {
+        var canvas = new SoundCanvas(420);
+        canvas.Click(330, 0);
+        canvas.Click(440, 80);
         return canvas.Finish(0.22, 0, Bright);
     }
 

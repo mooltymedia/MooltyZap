@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 1.0.4 - 2026-12-28
+
+- Un son accompagne le passage à l'image suivante.
+
 ## 1.0.3 - 2026-12-28
 
 - Nouveaux sons : les clochettes et les petits clics du début reviennent, l'orchestre est gardé pour les séries, le temps écoulé et le bilan.
