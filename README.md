@@ -1,0 +1,63 @@
+<div align="center">
+
+**English** · [Français](README.fr.md)
+
+<img src="Documentation/Images/logo.png" width="96" alt="MooltyZap logo">
+
+# MooltyZap
+
+### One picture. A cloud of words. Which movie is it?
+
+The words of the title are right in front of you, mixed with those of other movies.<br>You have thirty seconds and three tries.
+
+**[Play in your browser](https://mooltyzap.mooltymedia.com/en/)** · [Privacy](https://mooltyzap.mooltymedia.com/en/privacy) · [What's new (in French)](CHANGELOG.md)
+
+<br>
+
+<img src="Documentation/Images/en-game.png" width="860" alt="A scene from a movie and a cloud of words where its title is hidden">
+
+</div>
+
+## Why it's fun
+
+- ⚡ **Ready right away**: one game, ten movies. Nothing to set up, no account, no internet needed.
+- 🧩 **The title is there**: tap its words in the cloud. The words of the other movies are there to fool you.
+- ⭐ **The rarer the movie, the more it pays**: one for film buffs is worth three times as much as a very famous one.
+- 🔥 **Keep your streak**: every right answer on the first try adds its length to your points.
+- 🌍 **Movies from your country**: the biggest hits from around the world, plus the ones people know where you live.
+- 👨‍👩‍👧 **One profile per person**: everyone has their own scores. The child profile offers family movies, with no timer and no lost points.
+- 🗣️ **In six languages**: English, French, Spanish, Portuguese, German and Italian, with the titles used in each country.
+
+## Got it!
+
+A flash, some points, and the movie's card: title, year, director and cast. Then on to the next one.
+
+<div align="center">
+<img src="Documentation/Images/en-found.png" width="720" alt="The card of a movie that was found, with the points earned">
+</div>
+
+## A score to beat
+
+Every game ends with its results. MooltyZap keeps your best game, your longest streak and the movies that got away.
+
+<div align="center">
+<img src="Documentation/Images/en-summary.png" width="720" alt="The results of a game, with the points for each movie">
+</div>
+
+## Coming to your screen
+
+MooltyZap is coming to Windows first, then to Android and iPhone. It can't be downloaded yet. Until then, you can [play a game](https://mooltyzap.mooltymedia.com/en/) in your browser.
+
+## Learn more
+
+- [Website](https://mooltyzap.mooltymedia.com/en/): a five-movie game, right now
+- [Privacy](https://mooltyzap.mooltymedia.com/en/privacy): what MooltyZap keeps and when it uses the internet
+- [Version history](CHANGELOG.md) (in French)
+
+---
+
+<sub>Movie titles and details come from the free data (CC0) of [Wikidata](https://www.wikidata.org/). The scenes shown on this page come from [Wikimedia Commons](https://commons.wikimedia.org/).</sub>
+
+<a href="https://www.themoviedb.org"><img src="Documentation/Images/tmdb.svg" width="110" alt="TMDB"></a>
+
+<sub>The movie pictures in the app come from TMDB and belong to their respective owners. They are not in this repository. This product uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.</sub>

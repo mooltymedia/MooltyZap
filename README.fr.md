@@ -1,0 +1,63 @@
+<div align="center">
+
+[English](README.md) · **Français**
+
+<img src="Documentation/Images/logo.png" width="96" alt="Logo de MooltyZap">
+
+# MooltyZap
+
+### Une image. Un nuage de mots. Quel est ce film ?
+
+Les mots du titre sont sous tes yeux, mélangés à ceux d'autres films.<br>Tu as trente secondes et trois essais.
+
+**[Jouer dans ton navigateur](https://mooltyzap.mooltymedia.com/)** · [Confidentialité](https://mooltyzap.mooltymedia.com/confidentialite) · [Nouveautés](CHANGELOG.md)
+
+<br>
+
+<img src="Documentation/Images/fr-game.png" width="860" alt="Une scène du Voyage dans la Lune et un nuage de mots où se cache son titre">
+
+</div>
+
+## Pourquoi c'est bien
+
+- ⚡ **Prêt tout de suite** : une partie, dix films. Rien à régler, pas de compte, pas besoin d'internet.
+- 🧩 **Le titre est là** : touche ses mots dans le nuage. Ceux des autres films sont là pour te tromper.
+- ⭐ **Plus le film est rare, plus il rapporte** : un film pour cinéphiles vaut trois fois plus qu'un film très connu.
+- 🔥 **Garde ta série** : chaque bonne réponse du premier coup en ajoute la longueur à tes points.
+- 🌍 **Les films de ton pays** : les grands succès du monde entier, plus ceux que l'on connaît chez toi.
+- 👨‍👩‍👧 **Un profil par personne** : chacun ses scores. Le profil enfant propose des films pour enfants, sans chrono et sans point perdu.
+- 🗣️ **En six langues** : français, anglais, espagnol, portugais, allemand et italien, avec les titres de chaque pays.
+
+## Trouvé !
+
+Un éclair, des points, et la fiche du film : titre, année, réalisateur et acteurs. Puis on enchaîne.
+
+<div align="center">
+<img src="Documentation/Images/fr-found.png" width="720" alt="La fiche d'un film trouvé, avec les points gagnés">
+</div>
+
+## Un score à battre
+
+Chaque partie se termine par son bilan. MooltyZap garde ta meilleure partie, ta plus longue série et les films qui t'ont échappé.
+
+<div align="center">
+<img src="Documentation/Images/fr-summary.png" width="720" alt="Le bilan d'une partie, avec les points de chaque film">
+</div>
+
+## Bientôt chez toi
+
+MooltyZap arrive d'abord sur Windows, puis sur Android et iPhone. Il n'est pas encore à télécharger. En attendant, tu peux [jouer une partie](https://mooltyzap.mooltymedia.com/) dans ton navigateur.
+
+## En savoir plus
+
+- [Site](https://mooltyzap.mooltymedia.com/) : une partie de cinq films, tout de suite
+- [Confidentialité](https://mooltyzap.mooltymedia.com/confidentialite) : ce que MooltyZap garde et quand il utilise internet
+- [Historique des versions](CHANGELOG.md)
+
+---
+
+<sub>Les titres et les fiches des films viennent des données libres (CC0) de [Wikidata](https://www.wikidata.org/). Les scènes montrées sur cette page viennent de [Wikimedia Commons](https://commons.wikimedia.org/).</sub>
+
+<a href="https://www.themoviedb.org"><img src="Documentation/Images/tmdb.svg" width="110" alt="TMDB"></a>
+
+<sub>Les images de films de l'application viennent de TMDB et appartiennent à leurs ayants droit. Elles ne sont pas dans ce dépôt. Ce produit utilise TMDB et les API de TMDB, mais n'est ni soutenu, ni certifié, ni approuvé de quelque façon par TMDB.</sub>
