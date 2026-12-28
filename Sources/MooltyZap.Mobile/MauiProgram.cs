@@ -1,0 +1,93 @@
+using System.Globalization;
+using MooltyZap.Core.Catalog;
+using MooltyZap.Core.Configuration;
+using MooltyZap.Core.Data;
+using MooltyZap.Core.Data.Migrations;
+using MooltyZap.Core.Game;
+using MooltyZap.Core.Localization;
+using MooltyZap.Core.Profiles;
+using MooltyZap.Core.Sounds;
+using MooltyZap.Core.Stats;
+using MooltyZap.Core.ViewModels;
+using MooltyZap.Mobile.Services;
+
+namespace MooltyZap.Mobile;
+
+public static class MauiProgram
+{
+    public static MauiApp CreateMauiApp()
+    {
+        var builder = MauiApp.CreateBuilder();
+        builder.UseMauiApp<App>();
+
+        Microsoft.Maui.Handlers.EntryHandler.Mapper.AppendToMapping("Borderless", (handler, _) =>
+        {
+#if ANDROID
+            handler.PlatformView.Background = null;
+#elif IOS
+            handler.PlatformView.BorderStyle = UIKit.UITextBorderStyle.None;
+#elif WINDOWS
+            handler.PlatformView.BorderThickness = new Microsoft.UI.Xaml.Thickness(0);
+#endif
+        });
+        Microsoft.Maui.Handlers.PickerHandler.Mapper.AppendToMapping("Borderless", (handler, _) =>
+        {
+#if ANDROID
+            handler.PlatformView.Background = null;
+#elif IOS
+            handler.PlatformView.BorderStyle = UIKit.UITextBorderStyle.None;
+#elif WINDOWS
+            handler.PlatformView.BorderThickness = new Microsoft.UI.Xaml.Thickness(0);
+#endif
+        });
+
+#if IOS
+        Microsoft.Maui.Handlers.ButtonHandler.Mapper.AppendToMapping("RoundedGradient", (handler, _) =>
+            handler.PlatformView.ClipsToBounds = true);
+#endif
+
+        var paths = new MooltyZapPaths(DataDirectory);
+        paths.EnsureDirectoriesExist();
+        var store = new SettingsStore(paths.SettingsPath);
+        TextFormat.Use(AppLanguages.Resolve(store.Settings.Language, hasExistingData: false, CultureInfo.CurrentUICulture));
+
+        var services = builder.Services;
+        services.AddSingleton<ISettingsStore>(store);
+        services.AddSingleton(paths);
+        services.AddSingleton(TimeProvider.System);
+        services.AddSingleton(Random.Shared);
+        services.AddSingleton(MovieCatalog.Embedded);
+        services.AddSingleton(_ => PictureFiles.Find());
+        services.AddSingleton<ISqliteConnectionFactory>(new SqliteConnectionFactory(paths.DatabasePath));
+        services.AddSingleton<IDatabaseMigrator>(provider => new DatabaseMigrator(
+            provider.GetRequiredService<ISqliteConnectionFactory>(),
+            paths.BackupsDirectory,
+            provider.GetRequiredService<TimeProvider>()));
+        services.AddSingleton<IProfileRepository, ProfileRepository>();
+        services.AddSingleton<IStatsService, StatsService>();
+        services.AddSingleton<IGameService, GameService>();
+        services.AddSingleton<ISoundPlayer, MobileSoundPlayer>();
+        services.AddSingleton<IShellLauncher, MobileShellLauncher>();
+        services.AddSingleton(new AppDetails(MobileApp.Name, MobileApp.Version, MobileApp.Author, MobileApp.Copyright, MobileApp.Runtime));
+        services.AddSingleton<AppPreferences>();
+        services.AddSingleton<PlayersViewModel>();
+        services.AddSingleton<ProfileEditorViewModel>();
+        services.AddSingleton<HomeViewModel>();
+        services.AddSingleton<GameViewModel>();
+        services.AddSingleton<ScoresViewModel>();
+        services.AddSingleton<SettingsViewModel>();
+        services.AddSingleton<AboutViewModel>();
+        services.AddSingleton<MainViewModel>();
+
+        return builder.Build();
+    }
+
+#if WINDOWS
+    private static string DataDirectory =>
+        Environment.GetEnvironmentVariable("MooltyZap__DataDirectory") is { Length: > 0 } directory
+            ? directory
+            : Path.Combine(AppContext.BaseDirectory, "data");
+#else
+    private static string DataDirectory => FileSystem.AppDataDirectory;
+#endif
+}

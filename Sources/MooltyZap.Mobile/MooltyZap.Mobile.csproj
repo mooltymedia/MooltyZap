@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net11.0-android;net11.0-windows10.0.19041.0</TargetFrameworks>
+    <MooltyZapIos Condition="'$(MooltyZapIos)' == ''">$([MSBuild]::IsOSPlatform('osx'))</MooltyZapIos>
+    <TargetFrameworks Condition="'$(MooltyZapIos)' == 'true'">net11.0-ios</TargetFrameworks>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>MooltyZap.Mobile</RootNamespace>
+    <UseMaui>true</UseMaui>
+    <SingleProject>true</SingleProject>
+    <NeutralLanguage>fr</NeutralLanguage>
+    <ApplicationTitle>MooltyZap</ApplicationTitle>
+    <ApplicationId>com.mooltymedia.mooltyzap</ApplicationId>
+    <ApplicationDisplayVersion>$(Version)</ApplicationDisplayVersion>
+    <ApplicationVersion>1</ApplicationVersion>
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);CS8602</WarningsNotAsErrors>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">
+    <SupportedOSPlatformVersion>26.0</SupportedOSPlatformVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">
+    <SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion>
+    <NoWarn>$(NoWarn);CA1711</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">
+    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <MauiIcon Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'" Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" ForegroundScale="1" Color="#1C1A1B" />
+    <MauiIcon Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) != 'android'" Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\Full\appiconfg.svg" ForegroundScale="1" Color="#1C1A1B" />
+    <MauiImage Include="Resources\Images\mooltyzaplogo.svg" BaseSize="334,90" />
+    <MauiImage Include="Resources\Images\mooltyzapicon.svg" BaseSize="96,96" />
+    <MauiImage Include="Resources\Images\mooltymedia.svg" BaseSize="320,72" />
+    <MauiImage Include="Resources\Images\tmdb.svg" BaseSize="219,28" />
+    <MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#1C1A1B" BaseSize="160,160" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(MooltyZapPictures)' != ''">
+    <MauiAsset Include="$(MooltyZapPictures)\*.jpg" LogicalName="Images/%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MooltyZap.Core\MooltyZap.Core.csproj" />
+    <PackageReference Include="Microsoft.Maui.Controls" VersionOverride="$(MauiVersion)" />
+  </ItemGroup>
+
+</Project>

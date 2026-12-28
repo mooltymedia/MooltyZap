@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MooltyZap.Core.ViewModels;assembly=MooltyZap.Core"
+             xmlns:l="clr-namespace:MooltyZap.Core.Localization;assembly=MooltyZap.Core"
+             xmlns:c="clr-namespace:MooltyZap.Mobile.Controls"
+             xmlns:views="clr-namespace:MooltyZap.Mobile.Views"
+             x:Class="MooltyZap.Mobile.Views.GameView"
+             x:DataType="vm:GameViewModel">
+    <Grid x:Name="Root" SafeAreaEdges="None" BackgroundColor="#141213">
+        <Image Source="{Binding Picture, Converter={StaticResource Mood}}" Aspect="AspectFill" Opacity="0.34" InputTransparent="True" />
+        <Grid x:Name="Table" SafeAreaEdges="All" RowDefinitions="Auto,Auto,Auto,Auto,*,Auto" Padding="14,6,14,10" RowSpacing="12">
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                <Button Style="{StaticResource PillButton}" FontSize="17" CornerRadius="21" MinimumHeightRequest="42" MinimumWidthRequest="42" HeightRequest="42" WidthRequest="42" Padding="0" Text="✕"
+                        SemanticProperties.Description="{x:Static l:Strings.Game_Quit}" Clicked="OnQuitClicked" />
+                <HorizontalStackLayout Grid.Column="1" Spacing="4" HorizontalOptions="Center" VerticalOptions="Center" BindableLayout.ItemsSource="{Binding Steps}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:StepItem">
+                            <Border WidthRequest="15" HeightRequest="6" StrokeThickness="0" StrokeShape="RoundRectangle 3" BackgroundColor="#2BFFFFFF">
+                                <Border.Triggers>
+                                    <DataTrigger TargetType="Border" Binding="{Binding State}" Value="{x:Static vm:StepState.Current}">
+                                        <Setter Property="BackgroundColor" Value="White" />
+                                    </DataTrigger>
+                                    <DataTrigger TargetType="Border" Binding="{Binding State}" Value="{x:Static vm:StepState.Found}">
+                                        <Setter Property="BackgroundColor" Value="{StaticResource Success}" />
+                                    </DataTrigger>
+                                    <DataTrigger TargetType="Border" Binding="{Binding State}" Value="{x:Static vm:StepState.Missed}">
+                                        <Setter Property="BackgroundColor" Value="{StaticResource Missed}" />
+                                    </DataTrigger>
+                                </Border.Triggers>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </HorizontalStackLayout>
+                <Label Grid.Column="2" Text="{Binding Score}" FontSize="22" FontAttributes="Bold" VerticalOptions="Center" />
+            </Grid>
+            <Grid x:Name="Scene" Grid.Row="1">
+                <Border x:Name="PictureFrame" StrokeThickness="0" StrokeShape="RoundRectangle 18" BackgroundColor="{StaticResource Dark}">
+                    <Image Source="{Binding Picture, Converter={StaticResource Picture}}" Aspect="AspectFit" SemanticProperties.Description="{x:Static l:Strings.Game_Picture}" />
+                </Border>
+                <Border StrokeThickness="0" StrokeShape="RoundRectangle 15" BackgroundColor="#C80C0A0A" Padding="12,5" Margin="10" HorizontalOptions="Start" VerticalOptions="Start"
+                        IsVisible="{Binding IsChild, Converter={StaticResource Exists}, ConverterParameter=invert}">
+                    <HorizontalStackLayout Spacing="7">
+                        <Label Text="{Binding Stars}" TextColor="{StaticResource Gold}" FontSize="14" VerticalOptions="Center" />
+                        <Label Text="{Binding Level}" FontSize="13" FontAttributes="Bold" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                </Border>
+                <Grid x:Name="Clock" WidthRequest="62" HeightRequest="62" Margin="0,8,8,0" HorizontalOptions="End" VerticalOptions="Start" IsVisible="{Binding IsChild, Converter={StaticResource Exists}, ConverterParameter=invert}">
+                    <c:ClockRing Fraction="{Binding TimeFraction}" IsUrgent="{Binding IsUrgent}" />
+                    <Label Text="{Binding SecondsLeft}" FontSize="22" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center" />
+                </Grid>
+            </Grid>
+            <Grid Grid.Row="2" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="7" MinimumHeightRequest="24">
+                <HorizontalStackLayout Spacing="5" BindableLayout.ItemsSource="{Binding Attempts}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:AttemptItem">
+                            <Path Data="M13.5,1 L4,13.5 L10.2,13.5 L8.6,23 L20,9.2 L13,9.2 Z" Fill="{StaticResource Coral}" WidthRequest="15" HeightRequest="21" Aspect="Uniform" VerticalOptions="Center" Opacity="0.2">
+                                <Path.Triggers>
+                                    <DataTrigger TargetType="Path" Binding="{Binding IsLeft}" Value="True">
+                                        <Setter Property="Opacity" Value="1" />
+                                    </DataTrigger>
+                                </Path.Triggers>
+                            </Path>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </HorizontalStackLayout>
+                <Label Grid.Column="1" Text="{Binding AttemptsLabel}" Style="{StaticResource SoftText}" VerticalOptions="Center" />
+                <Label Grid.Column="2" Text="{Binding StreakLabel}" Style="{StaticResource SoftText}" FontAttributes="Bold" VerticalOptions="Center">
+                    <Label.Triggers>
+                        <DataTrigger TargetType="Label" Binding="{Binding IsStreakHot}" Value="True">
+                            <Setter Property="TextColor" Value="{StaticResource Gold}" />
+                        </DataTrigger>
+                    </Label.Triggers>
+                </Label>
+            </Grid>
+            <Border x:Name="AnswerBox" Grid.Row="3" StrokeShape="RoundRectangle 18" Stroke="#38FFFFFF" StrokeThickness="1.5" BackgroundColor="#30000000" Padding="10">
+                <Border.Triggers>
+                    <DataTrigger TargetType="Border" Binding="{Binding IsAnswerRight}" Value="True">
+                        <Setter Property="Stroke" Value="{StaticResource Success}" />
+                        <Setter Property="BackgroundColor" Value="#2946D17F" />
+                    </DataTrigger>
+                </Border.Triggers>
+                <Grid>
+                    <Label Text="{x:Static l:Strings.Game_Pick}" TextColor="{StaticResource Muted}" HorizontalOptions="Center" VerticalOptions="Center" IsVisible="{Binding HasSelection, Converter={StaticResource Exists}, ConverterParameter=invert}" />
+                    <c:WrapLayout Spacing="7" VerticalOptions="Center" BindableLayout.ItemsSource="{Binding Answer}" IsVisible="{Binding HasSelection}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="vm:CloudWord">
+                                <Button Style="{StaticResource AnswerButton}" Text="{Binding Text}" Clicked="OnWordClicked" />
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </c:WrapLayout>
+                </Grid>
+            </Border>
+            <ScrollView Grid.Row="4" VerticalScrollBarVisibility="Never">
+                <c:WrapLayout x:Name="Cloud" Spacing="8" BindableLayout.ItemsSource="{Binding Words}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:CloudWord">
+                            <Button Style="{StaticResource WordButton}" Text="{Binding Text}" Clicked="OnWordClicked">
+                                <Button.Triggers>
+                                    <DataTrigger TargetType="Button" Binding="{Binding IsPicked}" Value="True">
+                                        <Setter Property="Opacity" Value="0.25" />
+                                    </DataTrigger>
+                                </Button.Triggers>
+                            </Button>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </c:WrapLayout>
+            </ScrollView>
+            <Grid Grid.Row="5" ColumnDefinitions="*,*,1.3*" ColumnSpacing="8">
+                <Button x:Name="SkipButton" Style="{StaticResource PillButton}" Padding="6,0" Command="{Binding SkipCommand}" />
+                <Button Grid.Column="1" Style="{StaticResource PillButton}" Padding="6,0" Text="{x:Static l:Strings.Game_Clear}" Command="{Binding ClearCommand}" />
+                <Button x:Name="SubmitButton" Grid.Column="2" Style="{StaticResource MainButton}" Padding="6,0" Command="{Binding SubmitCommand}" />
+            </Grid>
+        </Grid>
+
+        <Grid x:Name="Flash" SafeAreaEdges="None" InputTransparent="True" Opacity="0">
+            <BoxView Color="Transparent">
+                <BoxView.Background>
+                    <RadialGradientBrush Center="0.5,0.5" Radius="0.8">
+                        <GradientStop Offset="0" Color="#C0FF5A46" />
+                        <GradientStop Offset="0.5" Color="#8CB00000" />
+                        <GradientStop Offset="1" Color="#00B00000" />
+                    </RadialGradientBrush>
+                </BoxView.Background>
+            </BoxView>
+            <Path x:Name="Bolt" Data="M13.5,1 L4,13.5 L10.2,13.5 L8.6,23 L20,9.2 L13,9.2 Z" Fill="White" WidthRequest="170" HeightRequest="230" Aspect="Uniform" HorizontalOptions="Center" VerticalOptions="Center" />
+        </Grid>
+
+        <Grid SafeAreaEdges="None" BackgroundColor="{StaticResource Veil}" IsVisible="{Binding Card, Converter={StaticResource Exists}}">
+            <Border x:Name="CardPopup" Style="{StaticResource Popup}" VerticalOptions="Center" Margin="18,0">
+                <VerticalStackLayout>
+                    <Grid x:Name="CardFrame" HeightRequest="200" BackgroundColor="{StaticResource Dark}">
+                        <Image Source="{Binding Card.Picture, Converter={StaticResource Picture}}" Aspect="AspectFill" />
+                    </Grid>
+                    <VerticalStackLayout Padding="22,16,22,22" Spacing="6">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                            <Label Text="{Binding Card.Verdict}" FontAttributes="Bold" TextColor="#FF8A7A" VerticalOptions="Center">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label" Binding="{Binding Card.IsFound}" Value="True">
+                                        <Setter Property="TextColor" Value="{StaticResource Success}" />
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+                            <Border Grid.Column="1" StrokeThickness="0" StrokeShape="RoundRectangle 18" BackgroundColor="#4A4546" Padding="16,4">
+                                <Border.Triggers>
+                                    <DataTrigger TargetType="Border" Binding="{Binding Card.IsFound}" Value="True">
+                                        <Setter Property="BackgroundColor" Value="#1F8F4D" />
+                                    </DataTrigger>
+                                </Border.Triggers>
+                                <Label Text="{Binding Card.Points}" TextColor="White" FontSize="21" FontAttributes="Bold" />
+                            </Border>
+                        </Grid>
+                        <Label Text="{Binding Card.Title}" FontSize="25" FontAttributes="Bold" />
+                        <Label Text="{Binding Card.Year}" Style="{StaticResource Hint}" FontSize="15" />
+                        <Label Text="{Binding Card.Director}" Style="{StaticResource SoftText}" Margin="0,4,0,0" />
+                        <Label Text="{Binding Card.Cast}" Style="{StaticResource SoftText}" IsVisible="{Binding Card.Cast, Converter={StaticResource Exists}}" />
+                        <Button Style="{StaticResource MainButton}" Text="{Binding Card.NextLabel}" Command="{Binding NextCommand}" Margin="0,14,0,0" />
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+        <Grid SafeAreaEdges="None" BackgroundColor="{StaticResource Veil}" IsVisible="{Binding Summary, Converter={StaticResource Exists}}">
+            <Grid SafeAreaEdges="All" Padding="18,14">
+                <Border Style="{StaticResource Popup}" VerticalOptions="Center" Padding="20">
+                    <Grid RowDefinitions="Auto,Auto,Auto" RowSpacing="12">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding Summary.Found}" Style="{StaticResource SoftText}" HorizontalTextAlignment="Center" />
+                            <Label Text="{Binding Summary.Score}" FontSize="68" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                            <Label Text="{Binding Summary.ScoreLabel}" Style="{StaticResource SoftText}" HorizontalTextAlignment="Center" />
+                            <Label Text="{x:Static l:Strings.Summary_Record}" TextColor="{StaticResource Gold}" FontSize="18" FontAttributes="Bold" HorizontalTextAlignment="Center" Margin="0,6,0,0"
+                                   IsVisible="{Binding Summary.IsRecord, FallbackValue=False, TargetNullValue=False}" />
+                        </VerticalStackLayout>
+                        <ScrollView x:Name="SummaryScroll" Grid.Row="1" VerticalScrollBarVisibility="Never">
+                            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Summary.Lines}">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:SummaryLine">
+                                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10" Padding="0,6">
+                                            <Label Text="{Binding Title}" FontSize="15" LineBreakMode="TailTruncation" Opacity="0.6">
+                                                <Label.Triggers>
+                                                    <DataTrigger TargetType="Label" Binding="{Binding IsFound}" Value="True">
+                                                        <Setter Property="Opacity" Value="1" />
+                                                    </DataTrigger>
+                                                </Label.Triggers>
+                                            </Label>
+                                            <Label Grid.Column="1" Text="{Binding Points}" FontSize="15" FontAttributes="Bold" />
+                                        </Grid>
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </VerticalStackLayout>
+                        </ScrollView>
+                        <Grid Grid.Row="2" ColumnDefinitions="*,1.5*" ColumnSpacing="10">
+                            <Button Style="{StaticResource PillButton}" Text="{x:Static l:Strings.Nav_Back}" Clicked="OnQuitClicked" />
+                            <Button Grid.Column="1" Style="{StaticResource MainButton}" Text="{x:Static l:Strings.Summary_Replay}" Command="{Binding ReplayCommand}" />
+                        </Grid>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+    </Grid>
+</ContentView>

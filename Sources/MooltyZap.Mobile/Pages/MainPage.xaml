@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MooltyZap.Core.ViewModels;assembly=MooltyZap.Core"
+             xmlns:l="clr-namespace:MooltyZap.Core.Localization;assembly=MooltyZap.Core"
+             xmlns:c="clr-namespace:MooltyZap.Mobile.Controls"
+             xmlns:views="clr-namespace:MooltyZap.Mobile.Views"
+             x:Class="MooltyZap.Mobile.Pages.MainPage"
+             x:DataType="vm:MainViewModel"
+             SafeAreaEdges="None"
+             BackgroundColor="#1C1A1B">
+    <Grid SafeAreaEdges="None" Background="{StaticResource Room}">
+        <BoxView Background="{StaticResource RoomGlow}" Color="Transparent" InputTransparent="True" />
+        <views:HomeView x:Name="HomeScreen" SafeAreaEdges="All" />
+        <views:ScoresView x:Name="ScoresScreen" BindingContext="{Binding Scores}" SafeAreaEdges="All" IsVisible="False" />
+        <views:SettingsView x:Name="SettingsScreen" BindingContext="{Binding Settings}" SafeAreaEdges="All" IsVisible="False" />
+        <views:GameView x:Name="GameScreen" BindingContext="{Binding Game}" SafeAreaEdges="None" IsVisible="False" />
+
+        <c:Sheet IsOpen="{Binding Settings.IsEditing}" CloseCommand="{Binding Settings.CloseCommand}">
+            <VerticalStackLayout Spacing="14">
+                <Label Text="{Binding Settings.Editor.Title}" Style="{StaticResource Section}" />
+                <views:ProfileEditor BindingContext="{Binding Settings.Editor}" />
+                <Button Style="{StaticResource MainButton}" Text="{x:Static l:Strings.Profile_Save}" Command="{Binding Settings.Editor.SaveCommand}" Margin="0,8,0,0" />
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <Button Style="{StaticResource PillButton}" Text="{x:Static l:Strings.Common_Cancel}" Command="{Binding Settings.CloseCommand}">
+                        <Button.Triggers>
+                            <DataTrigger TargetType="Button" Binding="{Binding Settings.Editor.CanDelete}" Value="False">
+                                <Setter Property="Grid.ColumnSpan" Value="2" />
+                            </DataTrigger>
+                        </Button.Triggers>
+                    </Button>
+                    <Button Grid.Column="1" Style="{StaticResource PillButton}" TextColor="{StaticResource Coral}" Text="{x:Static l:Strings.Profile_Delete}"
+                            Command="{Binding Settings.Editor.AskDeleteCommand}" IsVisible="{Binding Settings.Editor.CanDelete}" />
+                </Grid>
+                <VerticalStackLayout Spacing="10" IsVisible="{Binding Settings.Editor.IsConfirmingDelete}">
+                    <Label Text="{x:Static l:Strings.Profile_DeleteConfirm}" HorizontalTextAlignment="Center" />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Button Style="{StaticResource PillButton}" Text="{x:Static l:Strings.Common_Cancel}" Command="{Binding Settings.Editor.KeepProfileCommand}" />
+                        <Button Grid.Column="1" Style="{StaticResource MainButton}" Text="{x:Static l:Strings.Profile_Delete}" Command="{Binding Settings.Editor.DeleteCommand}" />
+                    </Grid>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </c:Sheet>
+
+        <c:Sheet IsOpen="{Binding IsAboutVisible}" CloseCommand="{Binding CloseAboutCommand}">
+            <VerticalStackLayout Spacing="8">
+                <Image Source="mooltyzapicon.png" WidthRequest="84" HeightRequest="84" Aspect="AspectFit" HorizontalOptions="Center" SemanticProperties.Description="MooltyZap" />
+                <Label Text="{Binding About.Name}" FontSize="26" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                <Label Text="{Binding About.Version}" Style="{StaticResource Hint}" HorizontalTextAlignment="Center" />
+                <Label Text="{x:Static l:Strings.About_Description}" Style="{StaticResource SoftText}" HorizontalTextAlignment="Center" Margin="0,4" />
+                <Border StrokeThickness="1" Stroke="{StaticResource Line}" StrokeShape="RoundRectangle 18" BackgroundColor="{StaticResource Ink}" Padding="18,16">
+                    <VerticalStackLayout Spacing="10">
+                        <Image Source="mooltymedia.png" HeightRequest="36" WidthRequest="160" Aspect="AspectFit" HorizontalOptions="Start" SemanticProperties.Description="MooltyMedia" />
+                        <Label Text="{x:Static l:Strings.About_Brand}" Style="{StaticResource SoftText}" FontSize="13" />
+                    </VerticalStackLayout>
+                </Border>
+                <Label Text="{x:Static l:Strings.About_Credits}" Style="{StaticResource Hint}" Margin="0,8,0,0" />
+                <Label Text="{x:Static l:Strings.About_Artwork}" Style="{StaticResource Hint}" />
+                <Label Text="{x:Static l:Strings.About_Sources}" FontSize="15" FontAttributes="Bold" Margin="0,8,0,0" />
+                <Image Source="tmdb.png" WidthRequest="124" HeightRequest="16" Aspect="AspectFit" HorizontalOptions="Start" SemanticProperties.Description="TMDB">
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding About.OpenTmdbCommand}" />
+                    </Image.GestureRecognizers>
+                </Image>
+                <Label Text="{x:Static l:Strings.About_Tmdb}" Style="{StaticResource Hint}" />
+                <Label Text="{x:Static l:Strings.About_Data}" Style="{StaticResource Hint}" />
+                <Label Text="{x:Static l:Strings.About_YourData}" FontSize="15" FontAttributes="Bold" Margin="0,8,0,0" />
+                <Label Text="{x:Static l:Strings.About_Privacy}" Style="{StaticResource Hint}" />
+                <Label Text="{Binding About.Copyright}" Style="{StaticResource Hint}" Margin="0,8,0,0" />
+                <Label Text="{Binding About.Runtime}" Style="{StaticResource Hint}" FontSize="11" />
+                <Button Style="{StaticResource MainButton}" Text="{x:Static l:Strings.Common_Close}" Command="{Binding CloseAboutCommand}" Margin="0,10,0,0" />
+            </VerticalStackLayout>
+        </c:Sheet>
+
+        <Grid SafeAreaEdges="None" Background="{StaticResource Room}" IsVisible="{Binding IsWelcomeVisible}">
+            <ScrollView SafeAreaEdges="All">
+                <VerticalStackLayout Padding="22,24" Spacing="12" VerticalOptions="Center">
+                    <Image Source="mooltyzaplogo.png" WidthRequest="270" HeightRequest="74" Aspect="AspectFit" SemanticProperties.Description="MooltyZap" />
+                    <Label Text="{x:Static l:Strings.App_Tagline}" Style="{StaticResource SoftText}" HorizontalTextAlignment="Center" />
+                    <Border Style="{StaticResource Popup}" Padding="20" Margin="0,8,0,0">
+                        <VerticalStackLayout Spacing="14">
+                            <Label Text="{x:Static l:Strings.Welcome_Title}" Style="{StaticResource ScreenTitle}" FontSize="24" />
+                            <views:ProfileEditor BindingContext="{Binding Settings.Editor}" />
+                            <Button Style="{StaticResource MainButton}" Text="{x:Static l:Strings.Welcome_Start}" Command="{Binding Settings.Editor.SaveCommand}" Margin="0,8,0,0" />
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+            </ScrollView>
+        </Grid>
+    </Grid>
+</ContentPage>

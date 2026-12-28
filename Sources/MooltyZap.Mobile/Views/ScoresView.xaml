@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MooltyZap.Core.ViewModels;assembly=MooltyZap.Core"
+             xmlns:l="clr-namespace:MooltyZap.Core.Localization;assembly=MooltyZap.Core"
+             xmlns:c="clr-namespace:MooltyZap.Mobile.Controls"
+             xmlns:views="clr-namespace:MooltyZap.Mobile.Views"
+             x:Class="MooltyZap.Mobile.Views.ScoresView"
+             x:DataType="vm:ScoresViewModel">
+    <Grid RowDefinitions="Auto,*">
+        <Grid ColumnDefinitions="*,Auto" Padding="20,10,10,4">
+            <Label Text="{x:Static l:Strings.Nav_Scores}" Style="{StaticResource ScreenTitle}" VerticalOptions="Center" />
+            <Button Grid.Column="1" Style="{StaticResource LinkButton}" Text="{x:Static l:Strings.Nav_Back}" Clicked="OnBackClicked" />
+        </Grid>
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="18,8,18,28" Spacing="14">
+                <c:WrapLayout Spacing="10" BindableLayout.ItemsSource="{Binding Players.Items}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:ProfileItem">
+                            <Border StrokeShape="RoundRectangle 27" Padding="6,6,18,6" BackgroundColor="{StaticResource Chip}" Stroke="Transparent" StrokeThickness="2">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnProfileTapped" />
+                                </Border.GestureRecognizers>
+                                <Border.Triggers>
+                                    <DataTrigger TargetType="Border" Binding="{Binding IsActive}" Value="True">
+                                        <Setter Property="Stroke" Value="{StaticResource Coral}" />
+                                    </DataTrigger>
+                                </Border.Triggers>
+                                <HorizontalStackLayout Spacing="10">
+                                    <Border WidthRequest="38" HeightRequest="38" StrokeThickness="0" StrokeShape="RoundRectangle 19" Background="{Binding Color, Converter={StaticResource ProfileBrush}}">
+                                        <Label Text="{Binding Initial}" TextColor="White" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center" />
+                                    </Border>
+                                    <VerticalStackLayout VerticalOptions="Center">
+                                        <Label Text="{Binding Name}" FontAttributes="Bold" FontSize="15" />
+                                        <Label Text="{Binding Description}" Style="{StaticResource Hint}" FontSize="12" />
+                                    </VerticalStackLayout>
+                                </HorizontalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </c:WrapLayout>
+                <Label Text="{x:Static l:Strings.Scores_Empty}" Style="{StaticResource SoftText}" HorizontalTextAlignment="Center" Margin="10,40" IsVisible="{Binding IsEmpty}" />
+                <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,*" RowSpacing="12" ColumnSpacing="12" IsVisible="{Binding IsEmpty, Converter={StaticResource Exists}, ConverterParameter=invert}">
+                    <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource Panel}" Padding="16,10,16,14">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding TotalPoints}" FontSize="32" FontAttributes="Bold" />
+                            <Label Text="{x:Static l:Strings.Scores_Total}" Style="{StaticResource Hint}" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Row="0" Grid.Column="1" Style="{StaticResource Panel}" Padding="16,10,16,14">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding BestGame}" FontSize="32" FontAttributes="Bold" />
+                            <Label Text="{x:Static l:Strings.Scores_Best}" Style="{StaticResource Hint}" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource Panel}" Padding="16,10,16,14">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding Success}" FontSize="32" FontAttributes="Bold" />
+                            <Label Text="{x:Static l:Strings.Scores_Success}" Style="{StaticResource Hint}" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource Panel}" Padding="16,10,16,14">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding BestStreak}" FontSize="32" FontAttributes="Bold" TextColor="{StaticResource Gold}" />
+                            <Label Text="{x:Static l:Strings.Scores_BestStreak}" Style="{StaticResource Hint}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+                <Label Text="{Binding Details}" Style="{StaticResource Hint}" IsVisible="{Binding IsEmpty, Converter={StaticResource Exists}, ConverterParameter=invert}" />
+                <Label Text="{x:Static l:Strings.Scores_History}" Style="{StaticResource Section}" IsVisible="{Binding IsEmpty, Converter={StaticResource Exists}, ConverterParameter=invert}" />
+                <VerticalStackLayout Spacing="10" BindableLayout.ItemsSource="{Binding History}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:PlayedMovieItem">
+                            <Border Style="{StaticResource Panel}" StrokeShape="RoundRectangle 16" Padding="9">
+                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                                    <Border StrokeThickness="0" StrokeShape="RoundRectangle 10" WidthRequest="90" HeightRequest="56" BackgroundColor="{StaticResource Dark}">
+                                        <Image Source="{Binding Picture, Converter={StaticResource Picture}}" Aspect="AspectFill" />
+                                    </Border>
+                                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                                        <Label Text="{Binding Title}" FontSize="16" FontAttributes="Bold" LineBreakMode="TailTruncation" />
+                                        <Label Text="{Binding Details}" Style="{StaticResource Hint}" LineBreakMode="TailTruncation" />
+                                    </VerticalStackLayout>
+                                    <Label Grid.Column="2" Text="{Binding Points}" FontSize="19" FontAttributes="Bold" TextColor="{StaticResource Muted}" VerticalOptions="Center" Margin="0,0,6,0">
+                                        <Label.Triggers>
+                                            <DataTrigger TargetType="Label" Binding="{Binding IsFound}" Value="True">
+                                                <Setter Property="TextColor" Value="{StaticResource Success}" />
+                                            </DataTrigger>
+                                        </Label.Triggers>
+                                    </Label>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentView>

@@ -1,0 +1,22 @@
+<UserControl x:Class="MooltyZap.Views.UpdateBanner"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:MooltyZap.Core.Localization;assembly=MooltyZap.Core">
+    <Grid Visibility="{Binding IsVisible, Converter={StaticResource Visible}, FallbackValue=Collapsed}">
+        <Border CornerRadius="26" Background="{StaticResource Card}" BorderBrush="{StaticResource Line}" BorderThickness="1">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="40" ShadowDepth="10" Direction="270" Opacity="0.5" />
+            </Border.Effect>
+        </Border>
+        <StackPanel Orientation="Horizontal" Margin="22,10,12,10">
+            <TextBlock Text="{Binding Message}" FontSize="14" FontWeight="SemiBold" MaxWidth="420" TextWrapping="Wrap" VerticalAlignment="Center"
+                       AutomationProperties.LiveSetting="Polite" />
+            <Button Style="{StaticResource MainButton}" FontSize="14" Padding="18,9" Margin="18,0,0,0" VerticalAlignment="Center"
+                    Content="{Binding ActionLabel}" Command="{Binding InstallCommand}" />
+            <Button Style="{StaticResource LinkButton}" Margin="8,0,0,0" VerticalAlignment="Center"
+                    Content="{x:Static l:Strings.Update_News}" Command="{Binding OpenPageCommand}" />
+            <Button Style="{StaticResource LinkButton}" Margin="8,0,0,0" VerticalAlignment="Center"
+                    Content="{x:Static l:Strings.Update_Later}" Command="{Binding HideCommand}" />
+        </StackPanel>
+    </Grid>
+</UserControl>

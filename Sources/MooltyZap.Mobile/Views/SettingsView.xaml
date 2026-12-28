@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MooltyZap.Core.ViewModels;assembly=MooltyZap.Core"
+             xmlns:l="clr-namespace:MooltyZap.Core.Localization;assembly=MooltyZap.Core"
+             xmlns:c="clr-namespace:MooltyZap.Mobile.Controls"
+             xmlns:views="clr-namespace:MooltyZap.Mobile.Views"
+             x:Class="MooltyZap.Mobile.Views.SettingsView"
+             x:DataType="vm:SettingsViewModel">
+    <Grid RowDefinitions="Auto,*">
+        <Grid ColumnDefinitions="*,Auto" Padding="20,10,10,4">
+            <Label Text="{x:Static l:Strings.Nav_Settings}" Style="{StaticResource ScreenTitle}" VerticalOptions="Center" />
+            <Button Grid.Column="1" Style="{StaticResource LinkButton}" Text="{x:Static l:Strings.Nav_Back}" Clicked="OnBackClicked" />
+        </Grid>
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="18,8,18,28" Spacing="16">
+                <Border Style="{StaticResource Panel}">
+                    <VerticalStackLayout Spacing="14">
+                        <Label Text="{x:Static l:Strings.Settings_Profiles}" Style="{StaticResource Section}" />
+                        <VerticalStackLayout Spacing="14" BindableLayout.ItemsSource="{Binding Players.Items}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="vm:ProfileItem">
+                                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                                        <Grid.GestureRecognizers>
+                                            <TapGestureRecognizer Tapped="OnProfileTapped" />
+                                        </Grid.GestureRecognizers>
+                                        <Border WidthRequest="42" HeightRequest="42" StrokeThickness="0" StrokeShape="RoundRectangle 21" Background="{Binding Color, Converter={StaticResource ProfileBrush}}">
+                                            <Label Text="{Binding Initial}" TextColor="White" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center" />
+                                        </Border>
+                                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                            <Label Text="{Binding Name}" FontAttributes="Bold" LineBreakMode="TailTruncation" />
+                                            <Label Text="{Binding Description}" Style="{StaticResource Hint}" />
+                                        </VerticalStackLayout>
+                                        <Path Grid.Column="2" Data="M4,17 L4,20 L7,20 L17,10 L14,7 Z M15.5,5.5 L18.5,8.5 L20,7 L17,4 Z" Fill="{StaticResource Soft}" WidthRequest="22" HeightRequest="22" Aspect="Uniform" VerticalOptions="Center"
+                                              SemanticProperties.Description="{x:Static l:Strings.Profile_Edit}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                        <Button Style="{StaticResource PillButton}" Text="{x:Static l:Strings.Settings_AddProfile}" Command="{Binding AddCommand}" Margin="0,4,0,0" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Style="{StaticResource Panel}">
+                    <VerticalStackLayout Spacing="14">
+                        <Label Text="{x:Static l:Strings.Settings_Language}" Style="{StaticResource Section}" />
+                        <Grid x:Name="LanguageChips" ColumnDefinitions="*,*" ColumnSpacing="10" RowSpacing="10" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Style="{StaticResource Panel}">
+                    <VerticalStackLayout Spacing="18">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="{x:Static l:Strings.Settings_Sounds}" VerticalOptions="Center" />
+                            <c:SwitchView Grid.Column="1" IsOn="{Binding Preferences.Sounds}" SemanticProperties.Description="{x:Static l:Strings.Settings_Sounds}" />
+                        </Grid>
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="{x:Static l:Strings.Settings_Animations}" VerticalOptions="Center" />
+                            <c:SwitchView Grid.Column="1" IsOn="{Binding Preferences.Animations}" SemanticProperties.Description="{x:Static l:Strings.Settings_Animations}" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+                <Button Style="{StaticResource PillButton}" Text="{x:Static l:Strings.Nav_About}" Clicked="OnAboutClicked" />
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentView>

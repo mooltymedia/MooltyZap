@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:android="clr-namespace:Microsoft.Maui.Controls.PlatformConfiguration.AndroidSpecific;assembly=Microsoft.Maui.Controls"
+             xmlns:converters="clr-namespace:MooltyZap.Mobile.Converters"
+             x:Class="MooltyZap.Mobile.App"
+             android:Application.WindowSoftInputModeAdjust="Resize">
+    <Application.Resources>
+        <converters:ExistsConverter x:Key="Exists" />
+        <converters:PictureConverter x:Key="Picture" />
+        <converters:MoodConverter x:Key="Mood" />
+        <converters:ProfileBrushConverter x:Key="ProfileBrush" />
+
+        <Color x:Key="Text">#F6F4F4</Color>
+        <Color x:Key="Soft">#D9D3D3</Color>
+        <Color x:Key="Muted">#A9A2A3</Color>
+        <Color x:Key="Ink">#161314</Color>
+        <Color x:Key="Coral">#FF6A55</Color>
+        <Color x:Key="Gold">#FFC94A</Color>
+        <Color x:Key="Success">#46D17F</Color>
+        <Color x:Key="Missed">#7D7476</Color>
+        <Color x:Key="Card">#242122</Color>
+        <Color x:Key="Glass">#14FFFFFF</Color>
+        <Color x:Key="Chip">#24FFFFFF</Color>
+        <Color x:Key="Line">#20FFFFFF</Color>
+        <Color x:Key="Veil">#D9080606</Color>
+        <Color x:Key="Overlay">#B3000000</Color>
+        <Color x:Key="SwitchOff">#4A4546</Color>
+        <Color x:Key="Dark">#0A0909</Color>
+
+        <LinearGradientBrush x:Key="Red" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#A80000" Offset="0" />
+            <GradientStop Color="#E00A0A" Offset="0.5" />
+            <GradientStop Color="#FF4B36" Offset="1" />
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="Steel" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#FFFFFF" Offset="0" />
+            <GradientStop Color="#D3DBE1" Offset="1" />
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="Room" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#302E2F" Offset="0" />
+            <GradientStop Color="#141213" Offset="1" />
+        </LinearGradientBrush>
+        <RadialGradientBrush x:Key="RoomGlow" Center="0.85,0.62" Radius="0.8">
+            <GradientStop Color="#FF4A0B0C" Offset="0" />
+            <GradientStop Color="#004A0B0C" Offset="1" />
+        </RadialGradientBrush>
+
+        <Style TargetType="Label">
+            <Setter Property="TextColor" Value="{StaticResource Text}" />
+            <Setter Property="FontSize" Value="16" />
+        </Style>
+        <Style x:Key="ScreenTitle" TargetType="Label">
+            <Setter Property="TextColor" Value="{StaticResource Text}" />
+            <Setter Property="FontSize" Value="28" />
+            <Setter Property="FontAttributes" Value="Bold" />
+        </Style>
+        <Style x:Key="Section" TargetType="Label">
+            <Setter Property="TextColor" Value="{StaticResource Text}" />
+            <Setter Property="FontSize" Value="19" />
+            <Setter Property="FontAttributes" Value="Bold" />
+        </Style>
+        <Style x:Key="SoftText" TargetType="Label">
+            <Setter Property="TextColor" Value="{StaticResource Soft}" />
+            <Setter Property="FontSize" Value="15" />
+        </Style>
+        <Style x:Key="Hint" TargetType="Label">
+            <Setter Property="TextColor" Value="{StaticResource Muted}" />
+            <Setter Property="FontSize" Value="13" />
+        </Style>
+        <Style x:Key="Panel" TargetType="Border">
+            <Setter Property="BackgroundColor" Value="{StaticResource Glass}" />
+            <Setter Property="StrokeThickness" Value="0" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 22" />
+            <Setter Property="Padding" Value="18" />
+        </Style>
+        <Style x:Key="Popup" TargetType="Border">
+            <Setter Property="BackgroundColor" Value="{StaticResource Card}" />
+            <Setter Property="Stroke" Value="{StaticResource Line}" />
+            <Setter Property="StrokeThickness" Value="1" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 26" />
+        </Style>
+        <Style x:Key="Field" TargetType="Border">
+            <Setter Property="BackgroundColor" Value="{StaticResource Chip}" />
+            <Setter Property="StrokeThickness" Value="0" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 16" />
+            <Setter Property="Padding" Value="14,2" />
+            <Setter Property="MinimumHeightRequest" Value="50" />
+        </Style>
+        <Style TargetType="Entry">
+            <Setter Property="TextColor" Value="{StaticResource Text}" />
+            <Setter Property="PlaceholderColor" Value="{StaticResource Muted}" />
+            <Setter Property="BackgroundColor" Value="Transparent" />
+            <Setter Property="FontSize" Value="17" />
+            <Setter Property="VerticalOptions" Value="Center" />
+        </Style>
+        <Style TargetType="Picker">
+            <Setter Property="TextColor" Value="{StaticResource Text}" />
+            <Setter Property="BackgroundColor" Value="Transparent" />
+            <Setter Property="FontSize" Value="17" />
+            <Setter Property="VerticalOptions" Value="Center" />
+        </Style>
+        <Style x:Key="MainButton" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource Red}" />
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="FontSize" Value="17" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="CornerRadius" Value="25" />
+            <Setter Property="BorderWidth" Value="0" />
+            <Setter Property="MinimumHeightRequest" Value="52" />
+            <Setter Property="Padding" Value="20,0" />
+        </Style>
+        <Style x:Key="PillButton" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="{StaticResource Chip}" />
+            <Setter Property="TextColor" Value="{StaticResource Text}" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="CornerRadius" Value="25" />
+            <Setter Property="BorderWidth" Value="0" />
+            <Setter Property="MinimumHeightRequest" Value="50" />
+            <Setter Property="Padding" Value="16,0" />
+        </Style>
+        <Style x:Key="LinkButton" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="Transparent" />
+            <Setter Property="TextColor" Value="{StaticResource Soft}" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="BorderWidth" Value="0" />
+            <Setter Property="MinimumHeightRequest" Value="46" />
+            <Setter Property="Padding" Value="12,0" />
+        </Style>
+        <Style x:Key="WordButton" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="{StaticResource Chip}" />
+            <Setter Property="TextColor" Value="{StaticResource Text}" />
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="CornerRadius" Value="14" />
+            <Setter Property="BorderWidth" Value="0" />
+            <Setter Property="MinimumHeightRequest" Value="46" />
+            <Setter Property="MinimumWidthRequest" Value="46" />
+            <Setter Property="Padding" Value="14,0" />
+        </Style>
+        <Style x:Key="AnswerButton" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource Steel}" />
+            <Setter Property="TextColor" Value="{StaticResource Ink}" />
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="BorderWidth" Value="0" />
+            <Setter Property="MinimumHeightRequest" Value="42" />
+            <Setter Property="MinimumWidthRequest" Value="42" />
+            <Setter Property="Padding" Value="13,0" />
+        </Style>
+    </Application.Resources>
+</Application>

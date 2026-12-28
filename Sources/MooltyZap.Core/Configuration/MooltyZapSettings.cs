@@ -10,5 +10,7 @@ public sealed class MooltyZapSettings
 
     public bool Animations { get; set; } = true;
 
+    public bool CheckForUpdates { get; set; } = true;
+
     public string ActiveProfileId { get; set; } = string.Empty;
 }

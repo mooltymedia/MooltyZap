@@ -1,6 +1,8 @@
 using System.ComponentModel;
 using System.Globalization;
+using System.Diagnostics;
 using System.IO;
+using System.Net.Http;
 using System.Windows;
 using System.Windows.Threading;
 using Microsoft.Extensions.DependencyInjection;
@@ -14,6 +16,7 @@ using MooltyZap.Core.Pictures;
 using MooltyZap.Core.Profiles;
 using MooltyZap.Core.Sounds;
 using MooltyZap.Core.Stats;
+using MooltyZap.Core.Updates;
 using MooltyZap.Core.ViewModels;
 using MooltyZap.Services;
 
@@ -30,6 +33,7 @@ public partial class App : Application
     private ServiceProvider? _services;
     private MooltyZapPaths? _paths;
     private MainViewModel? _main;
+    private UpdateViewModel? _update;
     private MainWindow? _window;
     private bool _isCapturing;
 
@@ -42,6 +46,12 @@ public partial class App : Application
 
         try
         {
+            if (UpdateCommand.Parse(e.Args) is { } updateCommand)
+            {
+                await InstallUpdateAsync(updateCommand);
+                return;
+            }
+
             await StartAsync(e.Args);
         }
         catch (Exception exception)
@@ -53,8 +63,39 @@ public partial class App : Application
 
     protected override void OnExit(ExitEventArgs e)
     {
-        _services?.Dispose();
+        if (_services is not null)
+        {
+            var restarter = _services.GetRequiredService<AppRestarter>();
+            _services.Dispose();
+            RunningMutex.Dispose();
+            restarter.StartNextIfRequested();
+        }
+
         base.OnExit(e);
+    }
+
+    private async Task InstallUpdateAsync(UpdateCommand command)
+    {
+        TextFormat.Use(AppLanguages.Resolve(null, hasExistingData: false, CultureInfo.CurrentUICulture));
+
+        try
+        {
+            await command.InstallAsync(AppContext.BaseDirectory);
+        }
+        catch (Exception exception)
+        {
+            MessageBox.Show(TextFormat.Fill(Strings.Update_InstallFailed, exception.Message), AppInfo.Name, MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
+
+        Process.Start(new ProcessStartInfo(command.ExecutablePath, command.Arguments))?.Dispose();
+        Shutdown();
+    }
+
+    private static HttpClient CreateUpdateHttpClient()
+    {
+        var client = new HttpClient { Timeout = TimeSpan.FromMinutes(1) };
+        client.DefaultRequestHeaders.UserAgent.ParseAdd($"{AppInfo.Name}/{AppInfo.Version}");
+        return client;
     }
 
     private static string? ReadOption(string[] arguments, string option) =>
@@ -84,6 +125,11 @@ public partial class App : Application
         services.AddSingleton<IShellLauncher, ShellLauncher>();
         services.AddSingleton(paths);
         services.AddSingleton(new AppDetails(AppInfo.Name, AppInfo.Version, AppInfo.Author, AppInfo.Copyright, AppInfo.Runtime));
+        services.AddSingleton<IUpdateClient>(_ => new UpdateClient(CreateUpdateHttpClient()));
+        services.AddSingleton<IAppUpdater, AppUpdater>();
+        services.AddSingleton<AppRestarter>();
+        services.AddSingleton<IAppRestarter>(provider => provider.GetRequiredService<AppRestarter>());
+        services.AddSingleton<UpdateViewModel>();
         services.AddSingleton<AppPreferences>();
         services.AddSingleton<PlayersViewModel>();
         services.AddSingleton<ProfileEditorViewModel>();
@@ -117,6 +163,7 @@ public partial class App : Application
         await _services.GetRequiredService<IDatabaseMigrator>().MigrateAsync();
 
         _main = _services.GetRequiredService<MainViewModel>();
+        _update = _services.GetRequiredService<UpdateViewModel>();
         Motion.IsEnabled = _main.Preferences.Animations;
         _main.Preferences.PropertyChanged += OnPreferencesChanged;
         await _main.InitializeAsync();
@@ -128,13 +175,16 @@ public partial class App : Application
             await ScreenCapture.RunAsync(window, _services, captureDirectory);
             Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
             Shutdown();
+            return;
         }
+
+        await _update.CheckAsync(CancellationToken.None);
     }
 
     private MainWindow ShowWindow()
     {
         var previous = _window;
-        var window = new MainWindow(_main!);
+        var window = new MainWindow(_main!, _update!);
         if (previous is not null)
         {
             window.WindowStartupLocation = WindowStartupLocation.Manual;

@@ -11,6 +11,7 @@ using MooltyZap.Tests.Data;
 
 namespace MooltyZap.Tests.ViewModels;
 
+[Collection(UpdateViewModelTests.CurrentLanguage)]
 public sealed class ViewModelTests : IDisposable
 {
     private readonly TemporaryDatabase _database = new();

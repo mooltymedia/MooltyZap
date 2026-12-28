@@ -17,6 +17,9 @@
             <views:ScoresView DataContext="{Binding Scores}" Visibility="{Binding DataContext.Screen, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource Visible}, ConverterParameter=Scores}" />
             <views:SettingsView DataContext="{Binding Settings}" Visibility="{Binding DataContext.Screen, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource Visible}, ConverterParameter=Settings}" />
         </Grid>
+        <Grid Visibility="{Binding Screen, Converter={StaticResource Hidden}, ConverterParameter=Game}">
+            <views:UpdateBanner x:Name="UpdateBanner" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="20,0,20,22" />
+        </Grid>
         <Grid Background="{StaticResource Room}" Visibility="{Binding IsWelcomeVisible, Converter={StaticResource Visible}}">
             <Rectangle Fill="{StaticResource RoomGlow}" IsHitTestVisible="False" />
             <views:WelcomeView DataContext="{Binding Settings.Editor}" />

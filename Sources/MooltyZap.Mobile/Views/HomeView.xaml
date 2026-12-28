@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MooltyZap.Core.ViewModels;assembly=MooltyZap.Core"
+             xmlns:l="clr-namespace:MooltyZap.Core.Localization;assembly=MooltyZap.Core"
+             xmlns:c="clr-namespace:MooltyZap.Mobile.Controls"
+             xmlns:views="clr-namespace:MooltyZap.Mobile.Views"
+             x:Class="MooltyZap.Mobile.Views.HomeView"
+             x:DataType="vm:MainViewModel">
+    <Grid RowDefinitions="Auto,*">
+        <HorizontalStackLayout HorizontalOptions="Center" Margin="0,6,0,0">
+            <Button Style="{StaticResource LinkButton}" Text="{x:Static l:Strings.Nav_Scores}" Command="{Binding NavigateCommand}" CommandParameter="{x:Static vm:AppScreen.Scores}" />
+            <Button Style="{StaticResource LinkButton}" Text="{x:Static l:Strings.Nav_Settings}" Command="{Binding NavigateCommand}" CommandParameter="{x:Static vm:AppScreen.Settings}" />
+            <Button Style="{StaticResource LinkButton}" Text="{x:Static l:Strings.Nav_About}" Command="{Binding OpenAboutCommand}" />
+        </HorizontalStackLayout>
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout VerticalOptions="Center" Padding="18,0,18,24" Spacing="10">
+                <Image Source="mooltyzaplogo.png" WidthRequest="320" HeightRequest="87" Aspect="AspectFit" SemanticProperties.Description="MooltyZap" />
+                <Label Text="{x:Static l:Strings.App_Tagline}" Style="{StaticResource SoftText}" FontSize="17" HorizontalTextAlignment="Center" />
+                <Grid WidthRequest="250" HeightRequest="250" Margin="0,12" HorizontalOptions="Center">
+                    <Border x:Name="Halo" BackgroundColor="#30E00A0A" StrokeThickness="0" StrokeShape="RoundRectangle 115" WidthRequest="230" HeightRequest="230" />
+                    <Border x:Name="PlayButton" StrokeThickness="0" StrokeShape="RoundRectangle 98" WidthRequest="196" HeightRequest="196"
+                            SemanticProperties.Description="{x:Static l:Strings.Home_Play}">
+                        <Border.Background>
+                            <RadialGradientBrush Center="0.35,0.28" Radius="0.8">
+                                <GradientStop Color="#FF6A55" Offset="0" />
+                                <GradientStop Color="#E00A0A" Offset="0.52" />
+                                <GradientStop Color="#8E0000" Offset="1" />
+                            </RadialGradientBrush>
+                        </Border.Background>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnPlayTapped" />
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout VerticalOptions="Center" InputTransparent="True">
+                            <Path Data="M13.5,1 L4,13.5 L10.2,13.5 L8.6,23 L20,9.2 L13,9.2 Z" Fill="White" WidthRequest="50" HeightRequest="68" Aspect="Uniform" HorizontalOptions="Center" />
+                            <Label Text="{x:Static l:Strings.Home_Play}" TextColor="White" FontSize="31" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+                <Label Text="{x:Static l:Strings.Home_NoPictures}" Style="{StaticResource Hint}" HorizontalTextAlignment="Center" IsVisible="{Binding Home.HasPictures, Converter={StaticResource Exists}, ConverterParameter=invert}" />
+                <c:WrapLayout Spacing="10" BindableLayout.ItemsSource="{Binding Players.Items}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:ProfileItem">
+                            <Border StrokeShape="RoundRectangle 27" Padding="6,6,18,6" BackgroundColor="{StaticResource Chip}" Stroke="Transparent" StrokeThickness="2">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnProfileTapped" />
+                                </Border.GestureRecognizers>
+                                <Border.Triggers>
+                                    <DataTrigger TargetType="Border" Binding="{Binding IsActive}" Value="True">
+                                        <Setter Property="Stroke" Value="{StaticResource Coral}" />
+                                    </DataTrigger>
+                                </Border.Triggers>
+                                <HorizontalStackLayout Spacing="10">
+                                    <Border WidthRequest="38" HeightRequest="38" StrokeThickness="0" StrokeShape="RoundRectangle 19" Background="{Binding Color, Converter={StaticResource ProfileBrush}}">
+                                        <Label Text="{Binding Initial}" TextColor="White" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center" />
+                                    </Border>
+                                    <VerticalStackLayout VerticalOptions="Center">
+                                        <Label Text="{Binding Name}" FontAttributes="Bold" FontSize="15" />
+                                        <Label Text="{Binding Description}" Style="{StaticResource Hint}" FontSize="12" />
+                                    </VerticalStackLayout>
+                                </HorizontalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </c:WrapLayout>
+                <Label Text="{Binding Home.Summary}" Style="{StaticResource Hint}" HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentView>

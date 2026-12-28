@@ -5,7 +5,8 @@
              xmlns:vm="clr-namespace:MooltyZap.Core.ViewModels;assembly=MooltyZap.Core"
              xmlns:c="clr-namespace:MooltyZap.Controls"
              xmlns:s="clr-namespace:MooltyZap.Services"
-             xmlns:views="clr-namespace:MooltyZap.Views">
+             xmlns:views="clr-namespace:MooltyZap.Views"
+             xmlns:app="clr-namespace:MooltyZap">
     <Grid>
         <DockPanel Margin="36,24,36,0">
             <Grid DockPanel.Dock="Top">
@@ -56,6 +57,8 @@
                                           AutomationProperties.Name="{x:Static l:Strings.Settings_Language}" />
                                 <CheckBox Style="{StaticResource Switch}" Content="{x:Static l:Strings.Settings_Sounds}" IsChecked="{Binding Preferences.Sounds}" Margin="0,24,0,0" />
                                 <CheckBox Style="{StaticResource Switch}" Content="{x:Static l:Strings.Settings_Animations}" IsChecked="{Binding Preferences.Animations}" Margin="0,16,0,0" />
+                                <CheckBox Style="{StaticResource Switch}" Content="{x:Static l:Strings.Settings_Updates}" IsChecked="{Binding Preferences.CheckForUpdates}" Margin="0,16,0,0"
+                                          Visibility="{Binding Source={x:Static app:AppInfo.HasOwnUpdates}, Converter={StaticResource Visible}, Mode=OneTime}" />
                             </StackPanel>
                         </Border>
                     </Grid>

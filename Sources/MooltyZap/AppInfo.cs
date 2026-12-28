@@ -1,5 +1,6 @@
 using System.Reflection;
 using System.Runtime.InteropServices;
+using MooltyZap.Services;
 
 namespace MooltyZap;
 
@@ -8,6 +9,8 @@ public static class AppInfo
     public const string Name = "MooltyZap";
 
     public const string Author = "Mathieu Colin";
+
+    public static bool HasOwnUpdates { get; } = StorePackage.DataDirectory is null;
 
     public static string Runtime { get; } = $"{RuntimeInformation.FrameworkDescription} · {RuntimeInformation.OSDescription}";
 

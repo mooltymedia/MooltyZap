@@ -43,7 +43,7 @@
     <value>Imágenes de películas</value>
   </data>
   <data name="About_Privacy" xml:space="preserve">
-    <value>Tus perfiles y puntuaciones se quedan en este dispositivo. MooltyZap no envía nada por internet.</value>
+    <value>Tus perfiles y puntuaciones se quedan en este dispositivo y nunca se envían.</value>
   </data>
   <data name="About_Tmdb" xml:space="preserve">
     <value>Este producto usa TMDB y las API de TMDB, pero no está avalado, certificado ni aprobado de ningún modo por TMDB.</value>
@@ -272,5 +272,44 @@
   </data>
   <data name="Welcome_Title" xml:space="preserve">
     <value>¿Quién juega?</value>
+  </data>
+  <data name="Settings_Updates" xml:space="preserve">
+    <value>Buscar actualizaciones</value>
+  </data>
+  <data name="Update_Available" xml:space="preserve">
+    <value>MooltyZap {0} está disponible</value>
+  </data>
+  <data name="Update_Corrupted" xml:space="preserve">
+    <value>el archivo descargado está incompleto o se ha modificado</value>
+  </data>
+  <data name="Update_Downloading" xml:space="preserve">
+    <value>Descargando MooltyZap {0}: {1} %</value>
+  </data>
+  <data name="Update_Failed" xml:space="preserve">
+    <value>No se ha podido actualizar: {0}</value>
+  </data>
+  <data name="Update_Install" xml:space="preserve">
+    <value>Actualizar</value>
+  </data>
+  <data name="Update_InstallFailed" xml:space="preserve">
+    <value>No se ha podido instalar la actualización: {0}</value>
+  </data>
+  <data name="Update_Later" xml:space="preserve">
+    <value>Más tarde</value>
+  </data>
+  <data name="Update_News" xml:space="preserve">
+    <value>Novedades</value>
+  </data>
+  <data name="Update_Ready" xml:space="preserve">
+    <value>MooltyZap {0} está listo</value>
+  </data>
+  <data name="Update_Restart" xml:space="preserve">
+    <value>Reiniciar</value>
+  </data>
+  <data name="Update_Retry" xml:space="preserve">
+    <value>Reintentar</value>
+  </data>
+  <data name="Update_StillRunning" xml:space="preserve">
+    <value>la versión anterior de MooltyZap sigue abierta</value>
   </data>
 </root>
