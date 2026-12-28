@@ -31,6 +31,10 @@ public static class TextFormat
 
     public static string Gain(int points) => points > 0 ? Fill("+{0:N0}", points) : Fill("{0:N0}", points);
 
+    public static string Rating(int value) => $"{Strings.Rating_Name} {Fill("{0:N0}", value)}";
+
+    public static string RatingChange(int change) => $"{Strings.Rating_Name} {Gain(change)}";
+
     public static string Multiplier(int percent) => Fill("×{0:0.#}", percent / 100.0);
 
     public static string Breakdown(RoundGain gain, int attempts)

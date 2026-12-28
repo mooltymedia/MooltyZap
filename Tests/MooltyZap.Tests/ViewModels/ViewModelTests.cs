@@ -204,6 +204,48 @@ public sealed class ViewModelTests : IDisposable
     }
 
     [Fact]
+    public async Task TheRating_ShowsTheRiskAndFollowsTheGame()
+    {
+        var main = await CreateWithProfileAsync();
+        var game = main.Game;
+        await main.PlayAsync();
+
+        Assert.Equal("Cote -15", game.RiskLabel);
+        await game.SkipAsync();
+        Assert.StartsWith("Cote -15", game.Card!.Rating, StringComparison.Ordinal);
+        Assert.Equal("Cote 985", game.RatingLabel);
+
+        await main.NavigateAsync(AppScreen.Scores);
+        Assert.Equal("985", main.Scores.Rating);
+        Assert.Contains("20", main.Scores.RatingName, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task LeavingDuringARound_CountsAsASkip()
+    {
+        var main = await CreateWithProfileAsync();
+        await main.PlayAsync();
+
+        await main.NavigateAsync(AppScreen.Scores);
+
+        Assert.Equal("985", main.Scores.Rating);
+        Assert.Single(main.Scores.History);
+    }
+
+    [Fact]
+    public async Task AChild_HasNoRating()
+    {
+        var main = await CreateWithProfileAsync(isChild: true);
+        await main.PlayAsync();
+
+        Assert.Empty(main.Game.RatingLabel);
+        Assert.Empty(main.Game.RiskLabel);
+        await main.NavigateAsync(AppScreen.Scores);
+        Assert.True(main.Scores.IsEmpty);
+        Assert.Empty(main.Scores.Rating);
+    }
+
+    [Fact]
     public async Task DeletingAProfile_NeedsAConfirmation()
     {
         var main = await CreateWithProfileAsync();

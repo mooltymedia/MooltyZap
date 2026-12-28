@@ -25,6 +25,7 @@ public partial class HomeViewModel(PlayersViewModel players, IMoviePictures pict
         var result = await stats.GetAsync(profile, cancellationToken);
         Summary = result.PlayedMovies == 0
             ? string.Empty
-            : $"{Strings.Scores_Best} : {TextFormat.Points(result.BestGame)}   ·   {Strings.Scores_BestStreak} : {result.BestStreak}";
+            : $"{Strings.Scores_Best} : {TextFormat.Points(result.BestGame)}   ·   "
+                + (result.Rating is { } rating ? TextFormat.Rating(rating.Value) : $"{Strings.Scores_BestStreak} : {result.BestStreak}");
     }
 }

@@ -92,7 +92,7 @@ public partial class MainViewModel : ObservableObject
             return;
         }
 
-        Game.Quit();
+        await Game.QuitAsync();
         Settings.Close();
         Screen = screen;
         await RefreshAsync();

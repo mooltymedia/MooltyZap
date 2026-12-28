@@ -59,6 +59,7 @@ public sealed record RoundCard(
     string? Picture,
     string Points,
     string Breakdown,
+    string Rating,
     bool IsFound,
     string NextLabel);
 
@@ -69,4 +70,5 @@ public sealed record GameSummary(
     string Score,
     string ScoreLabel,
     bool IsRecord,
+    string Rating,
     IReadOnlyList<SummaryLine> Lines);

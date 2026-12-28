@@ -1,5 +1,11 @@
 # Historique des versions
 
+## 0.4.0 - 2026-12-28
+
+- Nouvelle cote, pour mesurer le niveau et non le temps passé à jouer. Elle part de 1000, monte et descend selon la difficulté des films, et chaque film ne compte que la première fois. Pas de cote pour les profils enfant.
+- Le bouton Passer montre ce que la cote risque de perdre. Quitter pendant un film qui compte revient à le passer.
+- Les points de la partie ne changent pas. Les films déjà joués comptent dans la cote.
+
 ## 0.3.0 - 2026-12-28
 
 - Nuages de mots mieux équilibrés : entre 12 et 19 mots en général, un peu moins pour les enfants. Fini les nuages de deux ou trois mots.

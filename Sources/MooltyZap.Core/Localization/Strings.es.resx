@@ -327,4 +327,16 @@
   <data name="Gain_Streak" xml:space="preserve">
     <value>Racha {0}</value>
   </data>
+  <data name="Rating_Name" xml:space="preserve">
+    <value>Nivel</value>
+  </data>
+  <data name="Rating_Provisional" xml:space="preserve">
+    <value>Nivel provisional: {0} de {1} películas</value>
+  </data>
+  <data name="Rating_Seen" xml:space="preserve">
+    <value>Película ya vista: tu nivel no cambia</value>
+  </data>
+  <data name="Rating_Explanation" xml:space="preserve">
+    <value>Tu nivel sube y baja según la dificultad de las películas. No basta con jugar más, y cada película solo cuenta la primera vez.</value>
+  </data>
 </root>

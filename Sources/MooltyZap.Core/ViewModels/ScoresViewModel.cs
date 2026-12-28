@@ -23,6 +23,12 @@ public partial class ScoresViewModel(
     public partial bool IsEmpty { get; private set; } = true;
 
     [ObservableProperty]
+    public partial string Rating { get; private set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string RatingName { get; private set; } = string.Empty;
+
+    [ObservableProperty]
     public partial string TotalPoints { get; private set; } = string.Empty;
 
     [ObservableProperty]
@@ -53,6 +59,10 @@ public partial class ScoresViewModel(
         var history = await stats.GetHistoryAsync(profile, cancellationToken);
 
         IsEmpty = result.PlayedMovies == 0;
+        Rating = result.Rating is { } rating ? TextFormat.Fill("{0:N0}", rating.Value) : string.Empty;
+        RatingName = result.Rating is { IsProvisional: true } provisional
+            ? TextFormat.Fill(Strings.Rating_Provisional, provisional.RatedMovies, PlayerRating.RankedMovieCount)
+            : Strings.Rating_Name;
         TotalPoints = TextFormat.Fill("{0:N0}", result.TotalPoints);
         BestGame = TextFormat.Fill("{0:N0}", result.BestGame);
         Success = TextFormat.Fill("{0:P0}", result.SuccessPercent / 100.0);

@@ -24,10 +24,12 @@ public sealed class StatsService(ISqliteConnectionFactory connectionFactory) : I
 
         var streak = 0;
         var bestStreak = 0;
+        var rating = profile.IsChild ? null : new PlayerRating();
         foreach (var round in rounds)
         {
             streak = round.Outcome == nameof(RoundOutcome.Found) ? streak + 1 : 0;
             bestStreak = Math.Max(bestStreak, streak);
+            rating?.Add(round.MovieId, round.Stars, Enum.Parse<RoundOutcome>(round.Outcome), round.Attempts);
         }
 
         var finishedGames = rounds.Where(round => round.IsFinished).GroupBy(round => round.GameId, StringComparer.Ordinal).ToList();
@@ -41,7 +43,8 @@ public sealed class StatsService(ISqliteConnectionFactory connectionFactory) : I
             rounds.Sum(round => round.Points),
             finishedGames.Count == 0 ? 0 : finishedGames.Max(game => game.Sum(round => round.Points)),
             streak,
-            bestStreak);
+            bestStreak,
+            rating);
 
         int Count(RoundOutcome outcome) => rounds.Count(round => round.Outcome == outcome.ToString());
     }
@@ -72,7 +75,7 @@ public sealed class StatsService(ISqliteConnectionFactory connectionFactory) : I
         var rows = await connection.QueryAsync<RoundRow>(new CommandDefinition(
             """
             SELECT rounds.game_id, games.finished_at IS NOT NULL AS is_finished, rounds.movie_id, rounds.outcome,
-                   rounds.stars, rounds.points, rounds.played_at
+                   rounds.stars, rounds.attempts, rounds.points, rounds.played_at
             FROM rounds
             INNER JOIN games ON games.id = rounds.game_id
             WHERE games.profile_id = @Id AND games.is_child = @IsChild
@@ -95,6 +98,8 @@ public sealed class StatsService(ISqliteConnectionFactory connectionFactory) : I
         public required string Outcome { get; init; }
 
         public int Stars { get; init; }
+
+        public int Attempts { get; init; }
 
         public int Points { get; init; }
 

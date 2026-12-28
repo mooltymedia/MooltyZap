@@ -327,4 +327,16 @@
   <data name="Gain_Streak" xml:space="preserve">
     <value>Streak {0}</value>
   </data>
+  <data name="Rating_Name" xml:space="preserve">
+    <value>Rating</value>
+  </data>
+  <data name="Rating_Provisional" xml:space="preserve">
+    <value>Provisional rating: {0} of {1} films</value>
+  </data>
+  <data name="Rating_Seen" xml:space="preserve">
+    <value>Film already seen: your rating stays the same</value>
+  </data>
+  <data name="Rating_Explanation" xml:space="preserve">
+    <value>Your rating measures your level: it goes up and down with the difficulty of the films. Playing more is not enough, and each film only counts the first time.</value>
+  </data>
 </root>

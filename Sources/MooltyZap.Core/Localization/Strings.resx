@@ -327,4 +327,16 @@
   <data name="Gain_Streak" xml:space="preserve">
     <value>Série {0}</value>
   </data>
+  <data name="Rating_Name" xml:space="preserve">
+    <value>Cote</value>
+  </data>
+  <data name="Rating_Provisional" xml:space="preserve">
+    <value>Cote provisoire : {0} films sur {1}</value>
+  </data>
+  <data name="Rating_Seen" xml:space="preserve">
+    <value>Film déjà vu : la cote ne bouge pas</value>
+  </data>
+  <data name="Rating_Explanation" xml:space="preserve">
+    <value>La cote mesure ton niveau : elle monte et descend selon la difficulté des films. Jouer plus ne suffit pas, et chaque film ne compte que la première fois.</value>
+  </data>
 </root>

@@ -327,4 +327,16 @@
   <data name="Gain_Streak" xml:space="preserve">
     <value>Sequência {0}</value>
   </data>
+  <data name="Rating_Name" xml:space="preserve">
+    <value>Nível</value>
+  </data>
+  <data name="Rating_Provisional" xml:space="preserve">
+    <value>Nível provisório: {0} de {1} filmes</value>
+  </data>
+  <data name="Rating_Seen" xml:space="preserve">
+    <value>Filme já visto: seu nível não muda</value>
+  </data>
+  <data name="Rating_Explanation" xml:space="preserve">
+    <value>Seu nível sobe e desce conforme a dificuldade dos filmes. Não basta jogar mais, e cada filme só conta na primeira vez.</value>
+  </data>
 </root>

@@ -37,6 +37,12 @@
                            Visibility="{Binding IsEmpty, Converter={StaticResource Visible}}" />
                 <StackPanel Visibility="{Binding IsEmpty, Converter={StaticResource Hidden}}">
                     <UniformGrid Rows="1" Margin="0,0,-14,0">
+                        <Border Style="{StaticResource Tile}" Visibility="{Binding Rating, Converter={StaticResource Visible}}">
+                            <StackPanel>
+                                <TextBlock Text="{Binding Rating}" Style="{StaticResource Number}" Foreground="{StaticResource Coral}" />
+                                <TextBlock Text="{Binding RatingName}" Style="{StaticResource Hint}" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
                         <Border Style="{StaticResource Tile}">
                             <StackPanel>
                                 <TextBlock Text="{Binding TotalPoints}" Style="{StaticResource Number}" />
@@ -62,8 +68,10 @@
                             </StackPanel>
                         </Border>
                     </UniformGrid>
-                    <TextBlock Text="{Binding Details}" Style="{StaticResource Hint}" Margin="4,14,0,30" />
-                    <TextBlock Text="{x:Static l:Strings.Scores_History}" Style="{StaticResource Section}" />
+                    <TextBlock Text="{Binding Details}" Style="{StaticResource Hint}" Margin="4,14,0,0" />
+                    <TextBlock Text="{x:Static l:Strings.Rating_Explanation}" Style="{StaticResource Hint}" Margin="4,6,0,0" TextWrapping="Wrap"
+                               Visibility="{Binding Rating, Converter={StaticResource Visible}}" />
+                    <TextBlock Text="{x:Static l:Strings.Scores_History}" Style="{StaticResource Section}" Margin="0,30,0,12" />
                     <ItemsControl ItemsSource="{Binding History}" Focusable="False" Margin="0,0,-12,24">
                         <ItemsControl.ItemsPanel>
                             <ItemsPanelTemplate>

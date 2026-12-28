@@ -40,6 +40,13 @@
                     </BindableLayout.ItemTemplate>
                 </c:WrapLayout>
                 <Label Text="{x:Static l:Strings.Scores_Empty}" Style="{StaticResource SoftText}" HorizontalTextAlignment="Center" Margin="10,40" IsVisible="{Binding IsEmpty}" />
+                <Border Style="{StaticResource Panel}" Padding="16,10,16,14" IsVisible="{Binding Rating, Converter={StaticResource Exists}}">
+                    <VerticalStackLayout Spacing="3">
+                        <Label Text="{Binding Rating}" FontSize="40" FontAttributes="Bold" TextColor="{StaticResource Coral}" />
+                        <Label Text="{Binding RatingName}" FontAttributes="Bold" FontSize="14" />
+                        <Label Text="{x:Static l:Strings.Rating_Explanation}" Style="{StaticResource Hint}" FontSize="12" />
+                    </VerticalStackLayout>
+                </Border>
                 <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,*" RowSpacing="12" ColumnSpacing="12" IsVisible="{Binding IsEmpty, Converter={StaticResource Exists}, ConverterParameter=invert}">
                     <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource Panel}" Padding="16,10,16,14">
                         <VerticalStackLayout>

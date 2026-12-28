@@ -48,6 +48,8 @@
                 </TextBlock>
                 <TextBlock Text="{Binding Card.Breakdown}" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource Gold}" TextWrapping="Wrap" Margin="0,3,0,0"
                            Visibility="{Binding Card.Breakdown, Converter={StaticResource Visible}}" />
+                <TextBlock Text="{Binding Card.Rating}" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource Soft}" TextWrapping="Wrap" Margin="0,3,0,0"
+                           Visibility="{Binding Card.Rating, Converter={StaticResource Visible}}" />
                 <TextBlock Style="{StaticResource Title}" Margin="0,4,0,8">
                     <Run Text="{Binding Card.Title, Mode=OneWay}" />
                     <Run Text="{Binding Card.Year, Mode=OneWay}" FontSize="19" FontWeight="Normal" Foreground="{StaticResource Muted}" />

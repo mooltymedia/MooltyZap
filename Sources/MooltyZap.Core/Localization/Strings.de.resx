@@ -327,4 +327,16 @@
   <data name="Gain_Streak" xml:space="preserve">
     <value>Serie {0}</value>
   </data>
+  <data name="Rating_Name" xml:space="preserve">
+    <value>Wertung</value>
+  </data>
+  <data name="Rating_Provisional" xml:space="preserve">
+    <value>Vorläufige Wertung: {0} von {1} Filmen</value>
+  </data>
+  <data name="Rating_Seen" xml:space="preserve">
+    <value>Film schon gesehen: Deine Wertung bleibt gleich</value>
+  </data>
+  <data name="Rating_Explanation" xml:space="preserve">
+    <value>Die Wertung misst dein Können: Sie steigt und fällt je nach Schwierigkeit der Filme. Mehr spielen reicht nicht, und jeder Film zählt nur beim ersten Mal.</value>
+  </data>
 </root>

@@ -40,7 +40,11 @@
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
-                <TextBlock Text="{Binding Score}" FontSize="30" FontWeight="ExtraBold" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                <StackPanel HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,-10,0,-14">
+                    <TextBlock Text="{Binding Score}" FontSize="30" FontWeight="ExtraBold" HorizontalAlignment="Right" />
+                    <TextBlock Text="{Binding RatingLabel}" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource Soft}" HorizontalAlignment="Right"
+                               Visibility="{Binding RatingLabel, Converter={StaticResource Visible}}" />
+                </StackPanel>
             </Grid>
             <Grid Grid.Row="1" Margin="0,26,0,0">
                 <Grid.ColumnDefinitions>
@@ -184,7 +188,13 @@
                             <ColumnDefinition Width="Auto" />
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
-                        <Button Style="{StaticResource PillButton}" Padding="20,17" Content="{x:Static l:Strings.Game_Skip}" Command="{Binding SkipCommand}" />
+                        <Button Style="{StaticResource PillButton}" Padding="20,0" Command="{Binding SkipCommand}" AutomationProperties.Name="{x:Static l:Strings.Game_Skip}" AutomationProperties.HelpText="{Binding RiskLabel}">
+                            <StackPanel>
+                                <TextBlock Text="{x:Static l:Strings.Game_Skip}" HorizontalAlignment="Center" />
+                                <TextBlock Text="{Binding RiskLabel}" FontSize="13" Foreground="#FF8A7A" HorizontalAlignment="Center" Margin="0,1,0,0"
+                                           Visibility="{Binding RiskLabel, Converter={StaticResource Visible}}" />
+                            </StackPanel>
+                        </Button>
                         <Button Grid.Column="1" Margin="10,0" Padding="20,17" Style="{StaticResource PillButton}" Content="{x:Static l:Strings.Game_Clear}" Command="{Binding ClearCommand}" />
                         <Button Grid.Column="2" Style="{StaticResource SubmitButton}" Content="{x:Static l:Strings.Game_Submit}" Tag="{Binding GainLabel}" Command="{Binding SubmitCommand}"
                                 AutomationProperties.Name="{x:Static l:Strings.Game_Submit}" AutomationProperties.HelpText="{Binding GainLabel}" />
