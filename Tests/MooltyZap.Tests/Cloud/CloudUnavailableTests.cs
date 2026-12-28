@@ -128,6 +128,65 @@ public sealed class CloudUnavailableTests : IDisposable
         Assert.Equal(4, await phone.Backup.CountMoviesAsync(TestContext.Current.CancellationToken));
     }
 
+    [Theory]
+    [InlineData(2, false, true)]
+    [InlineData(49, false, true)]
+    [InlineData(50, false, false)]
+    [InlineData(2, true, false)]
+    public async Task KeyArrivingAfterAFreshStartStillOffersTheOldCopy(int newMovies, bool isLinked, bool isOffered)
+    {
+        var before = await InstallAsync("a");
+        await before.PlayAsync(60);
+        await before.Backup.SaveAsync(TestContext.Current.CancellationToken);
+        var (id, key) = Assert.Single(_keyring.Keys);
+        _keyring.Keys.Clear();
+        var phone = await InstallAsync("b");
+        await phone.StartAsync();
+        Assert.True(phone.Restore.IsLocked);
+        await phone.PlayAsync(newMovies);
+        await phone.Restore.SaveAsync();
+        if (isLinked)
+        {
+            await phone.LinkAsync();
+        }
+
+        _keyring.Keys.Add(id, key);
+        var restarted = phone.CreateRestore(_store);
+        await restarted.StartAsync();
+
+        Assert.Equal(isOffered, restarted.IsVisible);
+        Assert.Equal(newMovies, await phone.Backup.CountMoviesAsync(TestContext.Current.CancellationToken));
+        if (isOffered)
+        {
+            await restarted.AcceptCommand.ExecuteAsync(null);
+            Assert.Empty(restarted.ErrorMessage);
+            Assert.Equal(60, await phone.Backup.CountMoviesAsync(TestContext.Current.CancellationToken));
+            Assert.Single(Directory.GetFiles(phone.Database.BackupsDirectory, "mooltyzap-avant-reprise-*.db"));
+        }
+    }
+
+    [Fact]
+    public async Task OldCopyWaitsForTheEndOfTheGame()
+    {
+        var before = await InstallAsync("a");
+        await before.PlayAsync(4);
+        await before.Backup.SaveAsync(TestContext.Current.CancellationToken);
+        var (id, key) = Assert.Single(_keyring.Keys);
+        _keyring.Keys.Clear();
+        var phone = await InstallAsync("b");
+        await phone.StartAsync();
+        await phone.Main.PlayAsync();
+        Assert.Equal(AppScreen.Game, phone.Main.Screen);
+
+        _keyring.Keys.Add(id, key);
+        await phone.Restore.CheckAsync();
+        Assert.False(phone.Restore.IsVisible);
+
+        await phone.Main.NavigateAsync(AppScreen.Home);
+        await phone.Restore.CheckAsync();
+        Assert.True(phone.Restore.IsVisible);
+    }
+
     [Fact]
     public async Task BrokenKeychainLeavesTheGameAndTheSettingsUsable()
     {
@@ -309,7 +368,7 @@ public sealed class CloudUnavailableTests : IDisposable
                 new SettingsViewModel(players, preferences, new ProfileEditorViewModel(repository)),
                 new AboutViewModel(new AppDetails("MooltyZap", "1.0", "MooltyMedia", "©", ".NET"), new MooltyZapPaths(AppContext.BaseDirectory), new Silence()),
                 new DeviceLinkViewModel(_sync, TimeProvider.System));
-            Restore = new CloudRestoreViewModel(Backup, store, new DeviceSync(_sync, _runner, Main), settings);
+            Restore = CreateRestore(store);
         }
 
         public TemporaryDatabase Database { get; } = new();
@@ -331,6 +390,15 @@ public sealed class CloudUnavailableTests : IDisposable
             await Main.InitializeAsync();
             await Restore.StartAsync();
             View.Start();
+        }
+
+        public CloudRestoreViewModel CreateRestore(ICloudStore store) =>
+            new(Backup, store, new DeviceSync(_sync, _runner, Main), new MemorySettingsStore(Settings));
+
+        public async Task LinkAsync()
+        {
+            await Database.ExecuteAsync("UPDATE sync_state SET group_id = 'groupe', group_key = zeroblob(32) WHERE id = 1");
+            await _sync.InitializeAsync("test");
         }
 
         public CloudBackup CreateBackup(ICloudStore store, IBackupKeyring keyring, int capacity = CloudBackup.Capacity) => new(

@@ -4,6 +4,7 @@ using CommunityToolkit.Mvvm.Input;
 using MooltyZap.Core.Configuration;
 using MooltyZap.Core.Localization;
 using MooltyZap.Core.Sync;
+using MooltyZap.Core.ViewModels;
 
 namespace MooltyZap.Core.Cloud;
 
@@ -12,6 +13,8 @@ public sealed partial class CloudRestoreViewModel(CloudBackup backup, ICloudStor
     private const int NewInstallationMovieCount = 50;
 
     private CloudBackupEntry? _entry;
+
+    private bool IsPlaying => sync.Main.Screen == AppScreen.Game;
 
     [ObservableProperty]
     public partial bool IsVisible { get; private set; }
@@ -43,6 +46,13 @@ public sealed partial class CloudRestoreViewModel(CloudBackup backup, ICloudStor
                 context.Post(_ => _ = CheckAsync(), null);
             }
         };
+        sync.Main.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(MainViewModel.Screen) && !IsPlaying)
+            {
+                _ = CheckAsync();
+            }
+        };
         await CheckAsync();
     }
 
@@ -72,7 +82,7 @@ public sealed partial class CloudRestoreViewModel(CloudBackup backup, ICloudStor
             IsLocked = false;
 
             var movieCount = await backup.CountMoviesAsync();
-            if (movieCount < NewInstallationMovieCount && entry.Info.MovieCount > movieCount)
+            if (!IsPlaying && movieCount < NewInstallationMovieCount && entry.Info.MovieCount > movieCount)
             {
                 _entry = entry;
                 Message = TextFormat.Fill(

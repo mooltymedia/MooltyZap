@@ -16,6 +16,8 @@ public sealed class DeviceSync(SyncService sync, SyncRunner runner, MainViewMode
 
     public bool IsLinked => sync.IsLinked;
 
+    public MainViewModel Main => main;
+
     public async Task StartAsync(string deviceLocation, CancellationToken cancellationToken = default)
     {
         if (_isStarted || !sync.IsAvailable)

@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 0.5.3 - 2026-12-28
+
+- iPhone : la reprise d'une copie iCloud n'est plus proposée au milieu d'une partie, mais dès qu'on en sort.
+
 ## 0.5.2 - 2026-12-28
 
 - iPhone : la copie iCloud peut être effacée depuis les réglages. La sauvegarde s'arrête alors sur l'appareil, et se réactive quand on veut.
