@@ -20,12 +20,14 @@ The words of the title are right in front of you, mixed with those of other movi
 
 ## Why it's fun
 
-- ⚡ **Ready right away**: one game, ten movies. Nothing to set up, no account, no internet needed.
+- ⚡ **Ready right away**: one game, ten movies. Nothing to set up, no account, no internet needed to play.
 - 🧩 **The title is there**: tap its words in the cloud. The words of the other movies are there to fool you.
-- ⭐ **The rarer the movie, the more it pays**: one for film buffs is worth three times as much as a very famous one.
-- 🔥 **Keep your streak**: every right answer on the first try adds its length to your points.
+- ⭐ **The rarer the movie, the more it pays**: 100 points for a very famous movie, 300 for one for film buffs, and a bonus if you answer fast.
+- 🔥 **Keep your streak**: every right answer in a row adds 10%, up to double points. You never lose any.
+- 📈 **A rating for your level**: it goes up and down with how hard the movies are. Playing more is not enough.
+- 🔗 **On your PC and your phone**: link them once, and your profiles and scores follow you. Everything is encrypted, and only your devices can read it.
 - 🌍 **Movies from your country**: the biggest hits from around the world, plus the ones people know where you live.
-- 👨‍👩‍👧 **One profile per person**: everyone has their own scores. The child profile offers family movies, with no timer and no lost points.
+- 👨‍👩‍👧 **One profile per person**: everyone has their own scores. The child profile offers family movies, with fewer words and no timer.
 - 🗣️ **In six languages**: English, French, Spanish, Portuguese, German and Italian, with the titles used in each country.
 
 ## Got it!

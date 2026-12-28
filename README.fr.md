@@ -14,18 +14,20 @@ Les mots du titre sont sous tes yeux, mélangés à ceux d'autres films.<br>Tu a
 
 <br>
 
-<img src="Documentation/Images/fr-game.png" width="860" alt="Une scène du Voyage dans la Lune et un nuage de mots où se cache son titre">
+<img src="Documentation/Images/fr-game.png" width="860" alt="Une scène de La Nuit des morts-vivants et un nuage de mots où se cache son titre">
 
 </div>
 
 ## Pourquoi c'est bien
 
-- ⚡ **Prêt tout de suite** : une partie, dix films. Rien à régler, pas de compte, pas besoin d'internet.
+- ⚡ **Prêt tout de suite** : une partie, dix films. Rien à régler, pas de compte, pas besoin d'internet pour jouer.
 - 🧩 **Le titre est là** : touche ses mots dans le nuage. Ceux des autres films sont là pour te tromper.
-- ⭐ **Plus le film est rare, plus il rapporte** : un film pour cinéphiles vaut trois fois plus qu'un film très connu.
-- 🔥 **Garde ta série** : chaque bonne réponse du premier coup en ajoute la longueur à tes points.
+- ⭐ **Plus le film est rare, plus il rapporte** : 100 points pour un film très connu, 300 pour un film pour cinéphiles, et un bonus si tu réponds vite.
+- 🔥 **Garde ta série** : chaque bonne réponse d'affilée ajoute 10 %, jusqu'à doubler tes points. Tu n'en perds jamais.
+- 📈 **Une cote pour ton niveau** : elle monte et descend selon la difficulté des films. Jouer plus ne suffit pas.
+- 🔗 **Sur ton PC et ton téléphone** : relie-les une fois, et tes profils et tes scores se suivent. Tout est chiffré, seuls tes appareils peuvent les lire.
 - 🌍 **Les films de ton pays** : les grands succès du monde entier, plus ceux que l'on connaît chez toi.
-- 👨‍👩‍👧 **Un profil par personne** : chacun ses scores. Le profil enfant propose des films pour enfants, sans chrono et sans point perdu.
+- 👨‍👩‍👧 **Un profil par personne** : chacun ses scores. Le profil enfant propose des films pour enfants, moins de mots et pas de chrono.
 - 🗣️ **En six langues** : français, anglais, espagnol, portugais, allemand et italien, avec les titres de chaque pays.
 
 ## Trouvé !
