@@ -1,5 +1,14 @@
 # Historique des versions
 
+## 1.0.0 - 2026-12-28
+
+- Première version préparée pour TestFlight, avec une tâche GitHub qui fabrique, signe et envoie l'application iPhone.
+- iPhone : la demande d'accès à l'appareil photo s'affiche en français, anglais, espagnol, portugais, allemand et italien.
+
+## 0.5.7 - 2026-12-28
+
+- Essai sur PC avec presque tout le catalogue de films en images. Les images ne sont pas dans le dépôt.
+
 ## 0.5.6 - 2026-12-28
 
 - Android : le logo reste affiché au lancement jusqu'à l'ouverture du jeu, au lieu d'un écran vide pendant environ trois secondes.

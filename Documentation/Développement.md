@@ -135,4 +135,9 @@ dotnet build Sources/MooltyZap.Mobile -f net11.0-ios -p:MooltyZapIos=true
 
 La tâche GitHub `MooltyZap iPhone` (`.github/workflows/mobile-ios.yml`), lancée à la main, construit l'application sur un Mac, l'ouvre dans un simulateur d'iPhone et parcourt ses écrans avec [Maestro](https://maestro.dev). Les étapes sont dans `Tests/Mobile` ; les captures sont jointes au résultat. La seule image du jeu y est un dégradé dessiné par `picture.mjs`.
 
+La tâche `MooltyZap TestFlight` (`.github/workflows/mobile-testflight.yml`), lancée à la main depuis `main`, fabrique l'application signée, contrôle le paquet et l'envoie à Apple. Le numéro interne est celui du passage de la tâche. Deux scripts la préparent :
+
+- `Installateur/ios-keys.ps1` envoie dans les secrets GitHub le certificat, le profil, la clé App Store Connect et l'adresse du serveur. Ces fichiers restent hors du dépôt.
+- `Installateur/create-pictures-repository.ps1` crée le dépôt privé des images du jeu, que la tâche lit avec une clé en lecture seule. Les images se déposent ensuite à la racine de ce dépôt.
+
 L'accès à internet et à l'appareil photo ne servent qu'à relier des appareils. L'application mobile ne cherche pas de mise à jour : les magasins s'en chargent. Son numéro interne est calculé à partir de `Version`.
