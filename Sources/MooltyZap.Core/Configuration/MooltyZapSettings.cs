@@ -19,4 +19,6 @@ public sealed class MooltyZapSettings
     public bool IsBackupPaused { get; set; }
 
     public bool IsBackupRefused { get; set; }
+
+    public OpenRound? OpenRound { get; set; }
 }

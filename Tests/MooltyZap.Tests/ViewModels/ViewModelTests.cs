@@ -301,6 +301,59 @@ public sealed class ViewModelTests : IDisposable
     }
 
     [Fact]
+    public async Task ClosingTheAppDuringARound_CountsAsASkipAtTheNextLaunch()
+    {
+        var main = await CreateWithProfileAsync();
+        await main.PlayAsync();
+
+        var restarted = await CreateAsync();
+        await restarted.NavigateAsync(AppScreen.Scores);
+        Assert.Equal("985", restarted.Scores.Rating);
+        Assert.Single(restarted.Scores.History);
+        Assert.Null(_settings.OpenRound);
+
+        restarted = await CreateAsync();
+        await restarted.NavigateAsync(AppScreen.Scores);
+        Assert.Equal("985", restarted.Scores.Rating);
+        Assert.Single(restarted.Scores.History);
+    }
+
+    [Fact]
+    public async Task ClosingTheAppBetweenTwoRounds_CostsNothingMore()
+    {
+        var main = await CreateWithProfileAsync();
+        await main.PlayAsync();
+        await main.Game.SkipAsync();
+        Assert.Null(_settings.OpenRound);
+
+        var restarted = await CreateAsync();
+        await restarted.NavigateAsync(AppScreen.Scores);
+        Assert.Equal("985", restarted.Scores.Rating);
+        Assert.Single(restarted.Scores.History);
+    }
+
+    [Fact]
+    public async Task ARoundOfADeletedProfile_IsForgotten()
+    {
+        var main = await CreateWithProfileAsync();
+        await main.PlayAsync();
+        await _database.ExecuteAsync("DELETE FROM profiles");
+
+        await CreateAsync();
+
+        Assert.Null(_settings.OpenRound);
+    }
+
+    [Fact]
+    public async Task ClosingTheApp_CostsNothingToAChild()
+    {
+        var main = await CreateWithProfileAsync(isChild: true);
+        await main.PlayAsync();
+
+        Assert.Null(_settings.OpenRound);
+    }
+
+    [Fact]
     public async Task AChild_HasNoRating()
     {
         var main = await CreateWithProfileAsync(isChild: true);
@@ -397,7 +450,7 @@ public sealed class ViewModelTests : IDisposable
         var store = new MemorySettingsStore(_settings);
         var repository = new ProfileRepository(_database.ConnectionFactory, TimeProvider.System);
         var stats = new StatsService(_database.ConnectionFactory);
-        var service = new GameService(_database.ConnectionFactory, _catalog, _pictures, TimeProvider.System, new Random(5));
+        var service = new GameService(_database.ConnectionFactory, _catalog, _pictures, store, TimeProvider.System, new Random(5));
         var players = new PlayersViewModel(repository, store);
         var preferences = new AppPreferences(store);
         var game = new GameViewModel(service, stats, _pictures, _sounds, _clock) { FoundDelay = TimeSpan.Zero, FailedDelay = TimeSpan.Zero };

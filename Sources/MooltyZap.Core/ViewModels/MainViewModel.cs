@@ -57,6 +57,7 @@ public partial class MainViewModel : ObservableObject
 
     public async Task InitializeAsync(CancellationToken cancellationToken = default)
     {
+        await Game.SkipForgottenRoundAsync(cancellationToken);
         await Players.ReloadAsync(cancellationToken);
         WelcomeIfEmpty();
         await RefreshAsync(cancellationToken);

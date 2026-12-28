@@ -1,4 +1,5 @@
 using MooltyZap.Core.Catalog;
+using MooltyZap.Core.Configuration;
 using MooltyZap.Core.Data.Migrations;
 using MooltyZap.Core.Game;
 using MooltyZap.Core.Profiles;
@@ -24,7 +25,7 @@ internal sealed class SyncDevice : IDisposable
             .. TestMovies.CreateMany(30, 3),
             .. Enumerable.Range(1, 12).Select(index => TestMovies.Create($"c{index}", $"Conte {index}", isForChildren: true)),
         ]);
-        _games = new GameService(Database.ConnectionFactory, catalog, TestPictures.All, Time, _random);
+        _games = new GameService(Database.ConnectionFactory, catalog, TestPictures.All, new MemorySettingsStore(new MooltyZapSettings()), Time, _random);
         Profiles = new ProfileRepository(Database.ConnectionFactory, Time);
         Store = new SyncStore(Database.ConnectionFactory, Time);
     }

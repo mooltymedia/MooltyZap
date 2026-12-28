@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 1.0.2 - 2026-12-28
+
+- Fermer complètement l'application pendant une image ne protège plus la cote : l'image compte comme passée au lancement suivant.
+
 ## 1.0.1 - 2026-12-28
 
 - Nouveaux sons repris de Cinelo : piano pour les mots, cordes pour un film trouvé, orchestre pour une série et pour le bilan, battement de cœur sur les dix dernières secondes, son à part pour le temps écoulé.

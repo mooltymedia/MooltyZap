@@ -7,5 +7,9 @@ public interface IGameService
 {
     Task<StartedGame> StartAsync(Profile profile, AppLanguage language, CancellationToken cancellationToken = default);
 
+    void RememberRound(StartedGame game);
+
     Task<RoundResult> CompleteRoundAsync(StartedGame game, CancellationToken cancellationToken = default);
+
+    Task SkipForgottenRoundAsync(CancellationToken cancellationToken = default);
 }

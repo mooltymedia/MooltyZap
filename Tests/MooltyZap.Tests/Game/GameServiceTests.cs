@@ -1,4 +1,5 @@
 using MooltyZap.Core.Catalog;
+using MooltyZap.Core.Configuration;
 using MooltyZap.Core.Data.Migrations;
 using MooltyZap.Core.Game;
 using MooltyZap.Core.Profiles;
@@ -100,7 +101,7 @@ public sealed class GameServiceTests : IDisposable
             .. Enumerable.Range(1, 12).Select(index => TestMovies.Create($"c{index}", $"Conte {index}", isForChildren: true)),
         ];
 
-        return new GameService(_database.ConnectionFactory, new MovieCatalog(movies), TestPictures.All, _clock, new Random(3));
+        return new GameService(_database.ConnectionFactory, new MovieCatalog(movies), TestPictures.All, new MemorySettingsStore(new MooltyZapSettings()), _clock, new Random(3));
     }
 
     private async Task<Profile> CreateProfileAsync(bool isChild)

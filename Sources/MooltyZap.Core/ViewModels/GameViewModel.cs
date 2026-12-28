@@ -117,6 +117,8 @@ public partial class GameViewModel(
 
     private GameSession Session => _game?.Session ?? throw new InvalidOperationException("No game is running.");
 
+    public Task SkipForgottenRoundAsync(CancellationToken cancellationToken = default) => service.SkipForgottenRoundAsync(cancellationToken);
+
     public async Task StartAsync(Profile profile, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(profile);
@@ -392,6 +394,10 @@ public partial class GameViewModel(
         _openedAt = timeProvider.GetUtcNow();
         _openedTimestamp = timeProvider.GetTimestamp();
         _isRoundOpen = true;
+        if (_rating?.Counts(round.Movie.Id) == true)
+        {
+            service.RememberRound(_game!);
+        }
 
         ShowRating(round);
         ShowTime();
