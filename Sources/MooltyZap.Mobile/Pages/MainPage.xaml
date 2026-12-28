@@ -79,6 +79,13 @@
                 <VerticalStackLayout Padding="22,24" Spacing="12" VerticalOptions="Center">
                     <Image Source="mooltyzaplogo.png" WidthRequest="270" HeightRequest="74" Aspect="AspectFit" SemanticProperties.Description="MooltyZap" />
                     <Label Text="{x:Static l:Strings.App_Tagline}" Style="{StaticResource SoftText}" HorizontalTextAlignment="Center" />
+                    <Border x:Name="LockedPanel" x:DataType="cloud:CloudRestoreViewModel" Style="{StaticResource Popup}" Padding="20" Margin="0,8,0,0" IsVisible="{Binding IsLocked}">
+                        <VerticalStackLayout Spacing="12">
+                            <Label Text="{x:Static l:Strings.Restore_Locked}" Style="{StaticResource Section}" />
+                            <Label Text="{x:Static l:Strings.Restore_LockedHelp}" Style="{StaticResource SoftText}" />
+                            <Button Style="{StaticResource PillButton}" Text="{x:Static l:Strings.Restore_Retry}" Command="{Binding CheckCommand}" Margin="0,4,0,0" />
+                        </VerticalStackLayout>
+                    </Border>
                     <Border Style="{StaticResource Popup}" Padding="20" Margin="0,8,0,0">
                         <VerticalStackLayout Spacing="14">
                             <Label Text="{x:Static l:Strings.Welcome_Title}" Style="{StaticResource ScreenTitle}" FontSize="24" />
@@ -99,6 +106,16 @@
                 <Label Text="{Binding ErrorMessage}" TextColor="{StaticResource Coral}" IsVisible="{Binding ErrorMessage, Converter={StaticResource Exists}}" />
                 <Button Style="{StaticResource MainButton}" Text="{x:Static l:Strings.Restore_Accept}" Command="{Binding AcceptCommand}" Margin="0,8,0,0" />
                 <Button Style="{StaticResource LinkButton}" Text="{x:Static l:Strings.Restore_Decline}" Command="{Binding DeclineCommand}" />
+            </VerticalStackLayout>
+        </c:Sheet>
+
+        <c:Sheet x:Name="BackupSheet" x:DataType="cloud:CloudBackupViewModel" IsOpen="{Binding IsConfirming}" CloseCommand="{Binding CancelCommand}">
+            <VerticalStackLayout Spacing="14">
+                <Label Text="{x:Static l:Strings.Backup_Erase}" Style="{StaticResource Section}" />
+                <Label Text="{x:Static l:Strings.Backup_EraseHelp}" Style="{StaticResource SoftText}" />
+                <Label Text="{Binding ErrorMessage}" TextColor="{StaticResource Coral}" IsVisible="{Binding ErrorMessage, Converter={StaticResource Exists}}" />
+                <Button Style="{StaticResource MainButton}" Text="{x:Static l:Strings.Backup_EraseAccept}" Command="{Binding EraseCommand}" Margin="0,8,0,0" />
+                <Button Style="{StaticResource LinkButton}" Text="{x:Static l:Strings.Common_Cancel}" Command="{Binding CancelCommand}" />
             </VerticalStackLayout>
         </c:Sheet>
 

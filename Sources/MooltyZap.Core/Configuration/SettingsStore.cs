@@ -14,6 +14,7 @@ public sealed class SettingsStore : ISettingsStore
 {
     public const string FileName = "config.json";
 
+    private readonly Lock _lock = new();
     private readonly string _filePath;
 
     public SettingsStore(string filePath)
@@ -28,9 +29,12 @@ public sealed class SettingsStore : ISettingsStore
 
     public void Save()
     {
-        var temporaryPath = $"{_filePath}.tmp";
-        File.WriteAllText(temporaryPath, JsonSerializer.Serialize(Settings, SettingsJsonContext.Default.MooltyZapSettings));
-        File.Move(temporaryPath, _filePath, overwrite: true);
+        lock (_lock)
+        {
+            var temporaryPath = $"{_filePath}.tmp";
+            File.WriteAllText(temporaryPath, JsonSerializer.Serialize(Settings, SettingsJsonContext.Default.MooltyZapSettings));
+            File.Move(temporaryPath, _filePath, overwrite: true);
+        }
     }
 
     private static MooltyZapSettings Load(string filePath)

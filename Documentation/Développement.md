@@ -11,7 +11,7 @@ MooltyZap est un jeu : une image de film, un nuage de mots où le titre est mél
 | `Sources/MooltyZap.Core/Game` | Le choix des films, le nuage de mots, la vérification de la réponse et les points |
 | `Sources/MooltyZap.Core/Updates` | La mise à jour de l'application Windows : recherche sur GitHub, téléchargement vérifié, remplacement des fichiers |
 | `Sources/MooltyZap.Core/Sync` | La liaison entre appareils : invitation, chiffrement, fusion |
-| `Sources/MooltyZap.Core/Cloud` | La copie dans iCloud, pour retrouver ses scores après une réinstallation sur iPhone |
+| `Sources/MooltyZap.Core/Cloud` | La copie dans iCloud, chiffrée avec une clé du trousseau iCloud, pour retrouver ses scores après une réinstallation sur iPhone, et son effacement depuis les réglages |
 | `Sources/MooltyZap.Server` | Le serveur de synchronisation, qui ne garde que des données chiffrées |
 | `Sources/MooltyZap` | L'application Windows (WPF) |
 | `Sources/MooltyZap.Mobile` | L'application mobile (.NET MAUI) |

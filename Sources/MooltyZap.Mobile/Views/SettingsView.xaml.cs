@@ -18,6 +18,8 @@ public partial class SettingsView : ContentView
 
     public void ShowDevices(Core.Sync.DeviceLinkViewModel devices) => DevicesPanel.BindingContext = devices;
 
+    public void ShowBackup(Core.Cloud.CloudBackupViewModel backup) => BackupPanel.BindingContext = backup;
+
     public void Detach() => _settings = null;
 
     protected override void OnBindingContextChanged()

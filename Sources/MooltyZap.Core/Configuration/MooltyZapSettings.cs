@@ -15,4 +15,8 @@ public sealed class MooltyZapSettings
     public string ActiveProfileId { get; set; } = string.Empty;
 
     public bool IsBackupAnswered { get; set; }
+
+    public bool IsBackupPaused { get; set; }
+
+    public bool IsBackupRefused { get; set; }
 }

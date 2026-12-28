@@ -23,6 +23,7 @@ public partial class App : Application
     private MainViewModel? _main;
     private DeviceSync? _sync;
     private CloudRestoreViewModel? _restore;
+    private CloudBackupViewModel? _backup;
     private Window? _window;
 
     public App(IServiceProvider services)
@@ -38,7 +39,7 @@ public partial class App : Application
 
     protected override Window CreateWindow(IActivationState? activationState)
     {
-        var window = new Window(_main is null ? new StartPage() : new MainPage(_main, _restore!)) { Title = MobileApp.Name };
+        var window = new Window(_main is null ? new StartPage() : new MainPage(_main, _restore!, _backup!)) { Title = MobileApp.Name };
         if (DeviceInfo.Platform == DevicePlatform.WinUI)
         {
             window.Width = PhoneWidth;
@@ -58,6 +59,7 @@ public partial class App : Application
         {
             (window.Page as MainPage)?.Resume();
             _sync?.Resume();
+            _ = _restore?.CheckAsync();
         };
         _window = window;
 
@@ -74,7 +76,7 @@ public partial class App : Application
         try
         {
             _startup ??= StartAsync();
-            window.Page = new MainPage(await _startup, _restore!);
+            window.Page = new MainPage(await _startup, _restore!, _backup!);
         }
         catch (Exception exception)
         {
@@ -92,9 +94,11 @@ public partial class App : Application
         main.Preferences.PropertyChanged += OnPreferencesChanged;
         _sync = _services.GetRequiredService<DeviceSync>();
         _restore = _services.GetRequiredService<CloudRestoreViewModel>();
+        _backup = _services.GetRequiredService<CloudBackupViewModel>();
         _main = main;
         await _sync.StartAsync($"{Installation.Id}|{_paths.DatabasePath}");
         await _restore.StartAsync();
+        _backup.Start();
         return main;
     }
 
@@ -123,7 +127,7 @@ public partial class App : Application
             if (_window is { } window)
             {
                 (window.Page as MainPage)?.Detach();
-                window.Page = new MainPage(main, _restore!);
+                window.Page = new MainPage(main, _restore!, _backup!);
             }
         }
         catch (Exception exception)

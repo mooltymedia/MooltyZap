@@ -461,7 +461,7 @@ Scanne diesen Code mit einem Handy oder tippe ihn ein.</value>
     <value>Wenn du Geräte verbindest, laufen deine Profile und Punkte über den Server von MooltyMedia. Sie werden vorher verschlüsselt: Nur deine Geräte können sie lesen.</value>
   </data>
   <data name="About_PrivacyApple" xml:space="preserve">
-    <value>Deine Profile und Punkte bleiben auf diesem Gerät. Ist iCloud aktiviert, behält auch dein Apple-Konto eine Kopie, um sie dir nach einer Neuinstallation zurückzugeben.</value>
+    <value>Deine Profile und Punkte bleiben auf diesem Gerät. Ist iCloud aktiviert, behält auch dein Apple-Konto eine verschlüsselte Kopie, um sie dir nach einer Neuinstallation zurückzugeben. Du kannst diese Kopie in den Einstellungen löschen.</value>
   </data>
   <data name="Restore_Title" xml:space="preserve">
     <value>Deine Punkte sind da</value>
@@ -474,5 +474,44 @@ Scanne diesen Code mit einem Handy oder tippe ihn ein.</value>
   </data>
   <data name="Restore_Decline" xml:space="preserve">
     <value>Neu anfangen</value>
+  </data>
+  <data name="Backup_Title" xml:space="preserve">
+    <value>iCloud-Sicherung</value>
+  </data>
+  <data name="Backup_Never" xml:space="preserve">
+    <value>Noch keine Sicherung.</value>
+  </data>
+  <data name="Backup_Date" xml:space="preserve">
+    <value>Letzte für iCloud vorbereitete Kopie: {0}</value>
+  </data>
+  <data name="Backup_Full" xml:space="preserve">
+    <value>Für die Sicherung ist kein Platz mehr.</value>
+  </data>
+  <data name="Backup_Erase" xml:space="preserve">
+    <value>iCloud-Kopie löschen</value>
+  </data>
+  <data name="Backup_EraseHelp" xml:space="preserve">
+    <value>Alle MooltyZap-Kopien in deinem iCloud-Konto werden gelöscht, sofern iCloud für MooltyZap aktiviert ist, und die Sicherung wird auf diesem Gerät gestoppt. Deine Profile und Punkte bleiben hier, aber du kannst sie nicht zurückholen, wenn du MooltyZap deinstallierst. Ein anderes iPhone mit MooltyZap kann wieder eine eigene Kopie anlegen.</value>
+  </data>
+  <data name="Backup_EraseAccept" xml:space="preserve">
+    <value>Löschen</value>
+  </data>
+  <data name="Backup_Paused" xml:space="preserve">
+    <value>Sicherung auf diesem Gerät ausgeschaltet.</value>
+  </data>
+  <data name="Backup_Resume" xml:space="preserve">
+    <value>Sicherung wieder einschalten</value>
+  </data>
+  <data name="Backup_Help" xml:space="preserve">
+    <value>Wenn iCloud für MooltyZap aktiviert ist, liegt eine verschlüsselte Kopie in deinem iCloud-Konto, damit du deine Profile und Punkte nach einer Neuinstallation zurückbekommst. Ohne iCloud funktioniert MooltyZap genauso, nur ohne diese Kopie. Um sie auf einem anderen Gerät zurückzubekommen, aktiviere auch den iCloud-Schlüsselbund.</value>
+  </data>
+  <data name="Restore_Locked" xml:space="preserve">
+    <value>Es gibt eine Kopie deiner Punkte</value>
+  </data>
+  <data name="Restore_LockedHelp" xml:space="preserve">
+    <value>Dieses Gerät hat noch nicht den Schlüssel, um sie zu lesen. Prüfe, ob der iCloud-Schlüsselbund mit demselben Apple Account aktiviert ist, warte kurz und versuche es noch einmal. Sonst kannst du neu anfangen.</value>
+  </data>
+  <data name="Restore_Retry" xml:space="preserve">
+    <value>Noch einmal versuchen</value>
   </data>
 </root>

@@ -1,5 +1,16 @@
 # Historique des versions
 
+## 0.5.2 - 2026-12-28
+
+- iPhone : la copie iCloud peut être effacée depuis les réglages. La sauvegarde s'arrête alors sur l'appareil, et se réactive quand on veut.
+- iPhone : la copie iCloud est entièrement chiffrée, avec une clé gardée dans le trousseau iCloud. Sans cette clé, le jeu démarre normalement et dit que la copie est illisible.
+- iPhone : sans iCloud, avec iCloud plein ou après un changement de compte, le jeu garde les scores sur l'appareil et ne bloque pas.
+- Serveur : un code de liaison qui n'a pas servi est effacé dans la minute qui suit son expiration.
+
+## 0.5.1 - 2026-12-28
+
+- Le serveur de synchronisation est en service : "Relier un appareil" apparaît dans les réglages.
+
 ## 0.5.0 - 2026-12-28
 
 - Le PC et le téléphone peuvent partager les mêmes profils et les mêmes scores : on les relie avec un QR code ou un code de huit caractères, et tout se suit ensuite tout seul. Sans réseau, on continue à jouer et le reste part plus tard.

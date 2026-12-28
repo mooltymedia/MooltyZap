@@ -461,7 +461,7 @@ Scanne ce code avec un téléphone, ou tape-le.</value>
     <value>Si tu relies des appareils, tes profils et tes scores passent par le serveur de MooltyMedia. Ils sont chiffrés avant de partir : seuls tes appareils peuvent les lire.</value>
   </data>
   <data name="About_PrivacyApple" xml:space="preserve">
-    <value>Tes profils et tes scores restent sur cet appareil. Si iCloud est activé, ton compte Apple en garde aussi une copie, pour te les rendre après une réinstallation.</value>
+    <value>Tes profils et tes scores restent sur cet appareil. Si iCloud est activé, ton compte Apple en garde aussi une copie chiffrée, pour te les rendre après une réinstallation. Tu peux effacer cette copie dans les réglages.</value>
   </data>
   <data name="Restore_Title" xml:space="preserve">
     <value>Tes scores sont là</value>
@@ -474,5 +474,44 @@ Scanne ce code avec un téléphone, ou tape-le.</value>
   </data>
   <data name="Restore_Decline" xml:space="preserve">
     <value>Repartir de zéro</value>
+  </data>
+  <data name="Backup_Title" xml:space="preserve">
+    <value>Sauvegarde iCloud</value>
+  </data>
+  <data name="Backup_Never" xml:space="preserve">
+    <value>Pas encore de sauvegarde.</value>
+  </data>
+  <data name="Backup_Date" xml:space="preserve">
+    <value>Dernière copie préparée pour iCloud : {0}</value>
+  </data>
+  <data name="Backup_Full" xml:space="preserve">
+    <value>Il n'y a plus de place pour la sauvegarde.</value>
+  </data>
+  <data name="Backup_Erase" xml:space="preserve">
+    <value>Effacer la copie iCloud</value>
+  </data>
+  <data name="Backup_EraseHelp" xml:space="preserve">
+    <value>Toutes les copies de MooltyZap dans ton compte iCloud sont effacées, à condition qu'iCloud soit activé pour MooltyZap, et la sauvegarde s'arrête sur cet appareil. Tes profils et tes scores restent ici, mais tu ne pourras plus les retrouver si tu désinstalles MooltyZap. Un autre iPhone avec MooltyZap peut refaire sa propre copie.</value>
+  </data>
+  <data name="Backup_EraseAccept" xml:space="preserve">
+    <value>Effacer</value>
+  </data>
+  <data name="Backup_Paused" xml:space="preserve">
+    <value>Sauvegarde arrêtée sur cet appareil.</value>
+  </data>
+  <data name="Backup_Resume" xml:space="preserve">
+    <value>Réactiver la sauvegarde</value>
+  </data>
+  <data name="Backup_Help" xml:space="preserve">
+    <value>Si iCloud est activé pour MooltyZap, une copie chiffrée est gardée dans ton compte iCloud pour retrouver tes profils et tes scores après une réinstallation. Sans iCloud, MooltyZap marche pareil, mais sans cette copie. Pour la reprendre sur un autre appareil, active aussi le trousseau iCloud.</value>
+  </data>
+  <data name="Restore_Locked" xml:space="preserve">
+    <value>Une copie de tes scores existe</value>
+  </data>
+  <data name="Restore_LockedHelp" xml:space="preserve">
+    <value>Cet appareil n'a pas encore la clé pour la lire. Vérifie que le trousseau iCloud est activé avec le même compte Apple, patiente un peu, puis réessaie. Sinon, tu peux jouer et repartir de zéro.</value>
+  </data>
+  <data name="Restore_Retry" xml:space="preserve">
+    <value>Réessayer</value>
   </data>
 </root>

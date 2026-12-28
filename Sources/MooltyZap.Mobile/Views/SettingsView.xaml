@@ -4,6 +4,7 @@
              xmlns:vm="clr-namespace:MooltyZap.Core.ViewModels;assembly=MooltyZap.Core"
              xmlns:l="clr-namespace:MooltyZap.Core.Localization;assembly=MooltyZap.Core"
              xmlns:c="clr-namespace:MooltyZap.Mobile.Controls"
+             xmlns:cloud="clr-namespace:MooltyZap.Core.Cloud;assembly=MooltyZap.Core"
              xmlns:sync="clr-namespace:MooltyZap.Core.Sync;assembly=MooltyZap.Core"
              xmlns:views="clr-namespace:MooltyZap.Mobile.Views"
              x:Class="MooltyZap.Mobile.Views.SettingsView"
@@ -52,6 +53,22 @@
                                 </DataTrigger>
                             </Button.Triggers>
                         </Button>
+                    </VerticalStackLayout>
+                </Border>
+                <Border x:Name="BackupPanel" x:DataType="cloud:CloudBackupViewModel" Style="{StaticResource Panel}" IsVisible="{Binding IsAvailable}">
+                    <VerticalStackLayout Spacing="14">
+                        <Label Text="{x:Static l:Strings.Backup_Title}" Style="{StaticResource Section}" />
+                        <Label Text="{x:Static l:Strings.Backup_Help}" Style="{StaticResource Hint}">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding IsPaused}" Value="True">
+                                    <Setter Property="IsVisible" Value="False" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                        <Label Text="{Binding Status}" Style="{StaticResource SoftText}" />
+                        <Label Text="{Binding ErrorMessage}" TextColor="{StaticResource Coral}" IsVisible="{Binding ErrorMessage, Converter={StaticResource Exists}}" />
+                        <Button Style="{StaticResource PillButton}" Text="{x:Static l:Strings.Backup_Resume}" LineBreakMode="WordWrap" Command="{Binding ResumeCommand}" IsVisible="{Binding IsPaused}" />
+                        <Button Style="{StaticResource PillButton}" Text="{x:Static l:Strings.Backup_Erase}" LineBreakMode="WordWrap" Command="{Binding AskCommand}" IsVisible="{Binding HasCopies}" />
                     </VerticalStackLayout>
                 </Border>
                 <Border Style="{StaticResource Panel}">

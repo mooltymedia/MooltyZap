@@ -461,7 +461,7 @@ Scan this code with a phone, or type it.</value>
     <value>If you link devices, your profiles and scores go through the MooltyMedia server. They are encrypted before they leave: only your devices can read them.</value>
   </data>
   <data name="About_PrivacyApple" xml:space="preserve">
-    <value>Your profiles and scores stay on this device. If iCloud is on, your Apple account also keeps a copy, to give them back after a reinstall.</value>
+    <value>Your profiles and scores stay on this device. If iCloud is on, your Apple account also keeps an encrypted copy, to give them back after a reinstall. You can erase this copy in the settings.</value>
   </data>
   <data name="Restore_Title" xml:space="preserve">
     <value>Your scores are here</value>
@@ -474,5 +474,44 @@ Scan this code with a phone, or type it.</value>
   </data>
   <data name="Restore_Decline" xml:space="preserve">
     <value>Start from scratch</value>
+  </data>
+  <data name="Backup_Title" xml:space="preserve">
+    <value>iCloud backup</value>
+  </data>
+  <data name="Backup_Never" xml:space="preserve">
+    <value>No backup yet.</value>
+  </data>
+  <data name="Backup_Date" xml:space="preserve">
+    <value>Last copy prepared for iCloud: {0}</value>
+  </data>
+  <data name="Backup_Full" xml:space="preserve">
+    <value>There is no room left for the backup.</value>
+  </data>
+  <data name="Backup_Erase" xml:space="preserve">
+    <value>Erase the iCloud copy</value>
+  </data>
+  <data name="Backup_EraseHelp" xml:space="preserve">
+    <value>Every MooltyZap copy in your iCloud account is erased, as long as iCloud is turned on for MooltyZap, and the backup stops on this device. Your profiles and scores stay here, but you can't get them back if you uninstall MooltyZap. Another iPhone with MooltyZap can make its own copy again.</value>
+  </data>
+  <data name="Backup_EraseAccept" xml:space="preserve">
+    <value>Erase</value>
+  </data>
+  <data name="Backup_Paused" xml:space="preserve">
+    <value>Backup turned off on this device.</value>
+  </data>
+  <data name="Backup_Resume" xml:space="preserve">
+    <value>Turn the backup back on</value>
+  </data>
+  <data name="Backup_Help" xml:space="preserve">
+    <value>If iCloud is on for MooltyZap, an encrypted copy is kept in your iCloud account so you can get your profiles and scores back after reinstalling. Without iCloud, MooltyZap works the same, just without this copy. To get it back on another device, turn on iCloud Keychain too.</value>
+  </data>
+  <data name="Restore_Locked" xml:space="preserve">
+    <value>A copy of your scores exists</value>
+  </data>
+  <data name="Restore_LockedHelp" xml:space="preserve">
+    <value>This device doesn't have the key to read it yet. Check that iCloud Keychain is on with the same Apple Account, wait a moment, then try again. Otherwise, you can start from scratch.</value>
+  </data>
+  <data name="Restore_Retry" xml:space="preserve">
+    <value>Try again</value>
   </data>
 </root>

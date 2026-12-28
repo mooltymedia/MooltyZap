@@ -1,4 +1,5 @@
 using System.Text;
+using Dapper;
 using MooltyZap.Core.Sync;
 using MooltyZap.Server;
 using Microsoft.AspNetCore.Builder;
@@ -52,6 +53,13 @@ internal sealed class LocalServer : IAsyncDisposable
             await _app.DisposeAsync();
             _app = null;
         }
+    }
+
+    public async Task<List<string>> ReadInvitesAsync()
+    {
+        var path = new SqliteConnectionStringBuilder { DataSource = Path.Combine(_directory, ServerStore.DatabaseFileName) };
+        await using var connection = new SqliteConnection(path.ToString());
+        return [.. await connection.QueryAsync<string>("SELECT code_hash FROM invites ORDER BY code_hash")];
     }
 
     public async Task<string> ReadStoredBytesAsync()

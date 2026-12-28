@@ -7,16 +7,22 @@ namespace MooltyZap.Mobile.Pages;
 public partial class MainPage : ContentPage
 {
     private readonly MainViewModel _main;
+    private readonly CloudBackupViewModel _backup;
 
-    public MainPage(MainViewModel main, CloudRestoreViewModel restore)
+    public MainPage(MainViewModel main, CloudRestoreViewModel restore, CloudBackupViewModel backup)
     {
         ArgumentNullException.ThrowIfNull(main);
+        ArgumentNullException.ThrowIfNull(backup);
 
         _main = main;
+        _backup = backup;
         InitializeComponent();
         BindingContext = main;
         RestoreSheet.BindingContext = restore;
+        LockedPanel.BindingContext = restore;
+        BackupSheet.BindingContext = backup;
         SettingsScreen.ShowDevices(main.Devices);
+        SettingsScreen.ShowBackup(backup);
         main.PropertyChanged += OnMainChanged;
         ShowScreen();
     }
@@ -81,5 +87,9 @@ public partial class MainPage : ContentPage
         GameScreen.IsVisible = _main.Screen == AppScreen.Game;
         ScoresScreen.IsVisible = _main.Screen == AppScreen.Scores;
         SettingsScreen.IsVisible = _main.Screen == AppScreen.Settings;
+        if (SettingsScreen.IsVisible)
+        {
+            _ = _backup.RefreshAsync();
+        }
     }
 }

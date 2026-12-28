@@ -17,6 +17,9 @@ public sealed partial class CloudRestoreViewModel(CloudBackup backup, ICloudStor
     public partial bool IsVisible { get; private set; }
 
     [ObservableProperty]
+    public partial bool IsLocked { get; private set; }
+
+    [ObservableProperty]
     public partial string Message { get; private set; } = string.Empty;
 
     [ObservableProperty]
@@ -43,19 +46,30 @@ public sealed partial class CloudRestoreViewModel(CloudBackup backup, ICloudStor
         await CheckAsync();
     }
 
+    [RelayCommand]
     public async Task CheckAsync()
     {
-        if (IsVisible || settings.Settings.IsBackupAnswered || sync.IsLinked)
+        if (IsVisible)
         {
+            HideMissingCopy();
+            return;
+        }
+
+        if (settings.Settings.IsBackupAnswered || settings.Settings.IsBackupPaused || sync.IsLinked)
+        {
+            IsLocked = false;
             return;
         }
 
         try
         {
+            IsLocked = backup.HasLockedCopy();
             if (backup.FindOther() is not { } entry)
             {
                 return;
             }
+
+            IsLocked = false;
 
             var movieCount = await backup.CountMoviesAsync();
             if (movieCount < NewInstallationMovieCount && entry.Info.MovieCount > movieCount)
@@ -79,6 +93,23 @@ public sealed partial class CloudRestoreViewModel(CloudBackup backup, ICloudStor
         try
         {
             await Task.Run(() => backup.SaveAsync()).ConfigureAwait(false);
+        }
+        catch (Exception exception)
+        {
+            Trace.TraceError(exception.ToString());
+        }
+    }
+
+    private void HideMissingCopy()
+    {
+        try
+        {
+            if (!IsBusy && _entry is { } entry && store.Read(entry.Key) is null)
+            {
+                _entry = null;
+                ErrorMessage = string.Empty;
+                IsVisible = false;
+            }
         }
         catch (Exception exception)
         {
@@ -116,5 +147,6 @@ public sealed partial class CloudRestoreViewModel(CloudBackup backup, ICloudStor
         settings.Settings.IsBackupAnswered = true;
         settings.Save();
         IsVisible = false;
+        IsLocked = false;
     }
 }

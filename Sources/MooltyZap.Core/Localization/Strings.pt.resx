@@ -461,7 +461,7 @@ Escaneie este código com um celular ou digite-o.</value>
     <value>Se você conectar aparelhos, seus perfis e pontuações passam pelo servidor da MooltyMedia. Eles são criptografados antes de sair: só os seus aparelhos conseguem lê-los.</value>
   </data>
   <data name="About_PrivacyApple" xml:space="preserve">
-    <value>Seus perfis e pontuações ficam neste aparelho. Se o iCloud estiver ativado, sua conta Apple também guarda uma cópia, para devolvê-los depois de uma reinstalação.</value>
+    <value>Seus perfis e pontuações ficam neste aparelho. Se o iCloud estiver ativado, sua conta Apple também guarda uma cópia criptografada, para devolvê-los depois de uma reinstalação. Você pode apagar essa cópia nos ajustes.</value>
   </data>
   <data name="Restore_Title" xml:space="preserve">
     <value>Suas pontuações estão aqui</value>
@@ -474,5 +474,44 @@ Escaneie este código com um celular ou digite-o.</value>
   </data>
   <data name="Restore_Decline" xml:space="preserve">
     <value>Começar do zero</value>
+  </data>
+  <data name="Backup_Title" xml:space="preserve">
+    <value>Backup do iCloud</value>
+  </data>
+  <data name="Backup_Never" xml:space="preserve">
+    <value>Ainda não há backup.</value>
+  </data>
+  <data name="Backup_Date" xml:space="preserve">
+    <value>Última cópia preparada para o iCloud: {0}</value>
+  </data>
+  <data name="Backup_Full" xml:space="preserve">
+    <value>Não há mais espaço para o backup.</value>
+  </data>
+  <data name="Backup_Erase" xml:space="preserve">
+    <value>Apagar a cópia do iCloud</value>
+  </data>
+  <data name="Backup_EraseHelp" xml:space="preserve">
+    <value>Todas as cópias do MooltyZap na sua conta do iCloud são apagadas, desde que o iCloud esteja ativado para o MooltyZap, e o backup para neste aparelho. Seus perfis e pontuações ficam aqui, mas você não poderá recuperá-los se desinstalar o MooltyZap. Outro iPhone com o MooltyZap pode criar a própria cópia de novo.</value>
+  </data>
+  <data name="Backup_EraseAccept" xml:space="preserve">
+    <value>Apagar</value>
+  </data>
+  <data name="Backup_Paused" xml:space="preserve">
+    <value>Backup desativado neste aparelho.</value>
+  </data>
+  <data name="Backup_Resume" xml:space="preserve">
+    <value>Reativar o backup</value>
+  </data>
+  <data name="Backup_Help" xml:space="preserve">
+    <value>Se o iCloud estiver ativado para o MooltyZap, uma cópia criptografada fica na sua conta do iCloud para você recuperar seus perfis e pontuações depois de reinstalar. Sem o iCloud, o MooltyZap funciona do mesmo jeito, mas sem essa cópia. Para recuperá-la em outro aparelho, ative também as Chaves do iCloud.</value>
+  </data>
+  <data name="Restore_Locked" xml:space="preserve">
+    <value>Existe uma cópia das suas pontuações</value>
+  </data>
+  <data name="Restore_LockedHelp" xml:space="preserve">
+    <value>Este aparelho ainda não tem a chave para ler a cópia. Verifique se as Chaves do iCloud estão ativadas com a mesma conta Apple, espere um pouco e tente de novo. Se preferir, comece do zero.</value>
+  </data>
+  <data name="Restore_Retry" xml:space="preserve">
+    <value>Tentar de novo</value>
   </data>
 </root>

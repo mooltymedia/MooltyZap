@@ -116,18 +116,23 @@ public static class MauiProgram
     {
 #if IOS
         services.AddSingleton<ICloudStore, ICloudKeyValueStore>();
+        services.AddSingleton<IBackupKeyring, ICloudKeychain>();
 #else
         services.AddSingleton<ICloudStore, NoCloudStore>();
+        services.AddSingleton<IBackupKeyring, NoKeyring>();
 #endif
         services.AddSingleton(provider => new CloudBackup(
             provider.GetRequiredService<ICloudStore>(),
+            provider.GetRequiredService<IBackupKeyring>(),
             provider.GetRequiredService<ISqliteConnectionFactory>(),
             provider.GetRequiredService<IDatabaseMigrator>(),
+            provider.GetRequiredService<ISettingsStore>(),
             Installation.Id,
             FileSystem.CacheDirectory,
             paths.BackupsDirectory,
             provider.GetRequiredService<TimeProvider>()));
         services.AddSingleton<CloudRestoreViewModel>();
+        services.AddSingleton<CloudBackupViewModel>();
     }
 
 #if WINDOWS
