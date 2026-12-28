@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 0.5.5 - 2026-12-28
+
+- iPhone : la lueur rouge du fond ne s'affiche plus comme une bande verticale.
+
 ## 0.5.4 - 2026-12-28
 
 - iPhone : un appui trop rapide ne peut plus accepter ni refuser la reprise d'une copie iCloud au moment où elle s'affiche.

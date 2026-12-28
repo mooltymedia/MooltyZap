@@ -41,7 +41,7 @@
             <GradientStop Color="#302E2F" Offset="0" />
             <GradientStop Color="#141213" Offset="1" />
         </LinearGradientBrush>
-        <RadialGradientBrush x:Key="RoomGlow" Center="0.85,0.62" Radius="0.8">
+        <RadialGradientBrush x:Key="RoomGlow" Center="{OnPlatform iOS='1,0.6', Default='0.85,0.62'}" Radius="{OnPlatform iOS=0.9, Default=0.8}">
             <GradientStop Color="#FF4A0B0C" Offset="0" />
             <GradientStop Color="#004A0B0C" Offset="1" />
         </RadialGradientBrush>

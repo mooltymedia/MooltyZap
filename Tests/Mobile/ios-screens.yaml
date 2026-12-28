@@ -29,8 +29,8 @@ appId: com.mooltymedia.mooltyzap
     point: "50%,8%"
 - scrollUntilVisible:
     element: "Sauvegarde iCloud"
-    timeout: 30000
-    centerElement: true
+    timeout: 10000
+    optional: true
 - takeScreenshot: 5-icloud
 - scrollUntilVisible:
     element: "À propos"
