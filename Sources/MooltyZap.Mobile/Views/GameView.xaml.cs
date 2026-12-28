@@ -24,11 +24,12 @@ public partial class GameView : ContentView
 
     public void Pause() => _timer?.Stop();
 
-    public void Resume()
+    public async void Resume()
     {
-        if (_game is { IsPlaying: true })
+        if (_game is { IsPlaying: true } game)
         {
             _timer?.Start();
+            await game.TickAsync();
         }
     }
 

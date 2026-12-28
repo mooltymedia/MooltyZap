@@ -6,16 +6,40 @@ public sealed partial class SoundVoice : IDisposable
 {
     public const int HeaderSize = 44;
 
-    private static readonly TimeSpan Tail = TimeSpan.FromMilliseconds(300);
+    private const int FadeMilliseconds = 200;
+
+    private readonly CancellationTokenSource _fading = new();
 
     public async Task PlayAsync()
     {
         Start();
-        await Task.Delay(Duration + Tail);
+        try
+        {
+            await Task.Delay(Duration + TimeSpan.FromMilliseconds(400), _fading.Token);
+        }
+        catch (OperationCanceledException)
+        {
+            await FadeAsync();
+        }
     }
 
-    public void Dispose() => Release();
+    public void FadeOut()
+    {
+        try
+        {
+            _fading.Cancel();
+        }
+        catch (ObjectDisposedException)
+        {
+        }
+    }
 
-    private static TimeSpan DurationOf(byte[] wave) =>
-        TimeSpan.FromSeconds((wave.Length - HeaderSize) / (double)(SoundSynthesizer.SampleRate * sizeof(short)));
+    public void Dispose()
+    {
+        Release();
+        _fading.Dispose();
+    }
+
+    private static TimeSpan DurationOf(byte[] wave) => TimeSpan.FromSeconds(
+        (wave.Length - HeaderSize) / (double)(SoundSynthesizer.SampleRate * SoundSynthesizer.ChannelCount * sizeof(short)));
 }

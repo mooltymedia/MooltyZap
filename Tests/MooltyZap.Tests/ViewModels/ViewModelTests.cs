@@ -18,6 +18,7 @@ public sealed class ViewModelTests : IDisposable
     private readonly TemporaryDatabase _database = new();
     private readonly RecordingSounds _sounds = new();
     private readonly MooltyZapSettings _settings = new();
+    private readonly GameClock _clock = new();
     private readonly MovieCatalog _catalog = new(
     [
         .. TestMovies.CreateMany(18, 1),
@@ -103,6 +104,7 @@ public sealed class ViewModelTests : IDisposable
         Assert.Equal("+150", game.GainLabel);
         for (var second = 0; second < 29; second++)
         {
+            _clock.Run(1);
             await game.TickAsync();
         }
 
@@ -111,11 +113,75 @@ public sealed class ViewModelTests : IDisposable
         Assert.Equal("+100", game.GainLabel);
         Assert.Null(game.Card);
 
+        _clock.Run(1);
         await game.TickAsync();
         await game.TickAsync();
 
         Assert.False(game.Card!.IsFound);
         Assert.Equal(0, game.SecondsLeft);
+        Assert.Equal(10, _sounds.Played.Count(effect => effect == SoundEffect.Clock));
+        Assert.Equal(SoundEffect.TimedOut, _sounds.Played[^1]);
+    }
+
+    [Fact]
+    public async Task TheClock_KeepsRunningWhileTheGameIsAway()
+    {
+        var main = await CreateWithProfileAsync();
+        var game = main.Game;
+        await main.PlayAsync();
+
+        _clock.Sleep(12);
+        await game.TickAsync();
+        Assert.Equal(18, game.SecondsLeft);
+        Assert.Null(game.Card);
+
+        _clock.Sleep(300);
+        await game.TickAsync();
+        Assert.Equal(0, game.SecondsLeft);
+        Assert.False(game.Card!.IsFound);
+        Assert.Equal("Cote 985", game.RatingLabel);
+    }
+
+    [Fact]
+    public async Task TurningTheDeviceClockBack_GivesNoTime()
+    {
+        var main = await CreateWithProfileAsync();
+        var game = main.Game;
+        await main.PlayAsync();
+
+        _clock.Run(5);
+        await game.TickAsync();
+        _clock.Sleep(-3600);
+        _clock.Run(5);
+        await game.TickAsync();
+
+        Assert.Equal(20, game.SecondsLeft);
+    }
+
+    [Fact]
+    public async Task AnAnswerAfterTheEnd_IsRefused()
+    {
+        var main = await CreateWithProfileAsync();
+        await main.PlayAsync();
+
+        _clock.Sleep(60);
+        await AnswerAsync(main.Game);
+
+        Assert.False(main.Game.Card!.IsFound);
+        Assert.DoesNotContain(SoundEffect.Found, _sounds.Played);
+    }
+
+    [Fact]
+    public async Task AChild_KeepsPlayingAfterAPause()
+    {
+        var main = await CreateWithProfileAsync(isChild: true);
+        await main.PlayAsync();
+
+        _clock.Sleep(3600);
+        await main.Game.TickAsync();
+        await AnswerAsync(main.Game);
+
+        Assert.True(main.Game.Card!.IsFound);
     }
 
     [Fact]
@@ -127,6 +193,7 @@ public sealed class ViewModelTests : IDisposable
 
         for (var second = 0; second < 60; second++)
         {
+            _clock.Run(1);
             await game.TickAsync();
         }
 
@@ -333,7 +400,7 @@ public sealed class ViewModelTests : IDisposable
         var service = new GameService(_database.ConnectionFactory, _catalog, _pictures, TimeProvider.System, new Random(5));
         var players = new PlayersViewModel(repository, store);
         var preferences = new AppPreferences(store);
-        var game = new GameViewModel(service, stats, _pictures, _sounds) { FoundDelay = TimeSpan.Zero, FailedDelay = TimeSpan.Zero };
+        var game = new GameViewModel(service, stats, _pictures, _sounds, _clock) { FoundDelay = TimeSpan.Zero, FailedDelay = TimeSpan.Zero };
         var main = new MainViewModel(
             players,
             preferences,
@@ -353,6 +420,30 @@ public sealed class ViewModelTests : IDisposable
         public List<SoundEffect> Played { get; } = [];
 
         public void Play(SoundEffect effect) => Played.Add(effect);
+
+        public void StopAll()
+        {
+        }
+    }
+
+    private sealed class GameClock : TimeProvider
+    {
+        private DateTimeOffset _now = new(2026, 12, 28, 20, 0, 0, TimeSpan.Zero);
+        private long _timestamp;
+
+        public override long TimestampFrequency => TimeSpan.TicksPerSecond;
+
+        public override DateTimeOffset GetUtcNow() => _now;
+
+        public override long GetTimestamp() => _timestamp;
+
+        public void Run(int seconds)
+        {
+            Sleep(seconds);
+            _timestamp += TimeSpan.FromSeconds(seconds).Ticks;
+        }
+
+        public void Sleep(int seconds) => _now += TimeSpan.FromSeconds(seconds);
     }
 
     private sealed class NoLauncher : IShellLauncher

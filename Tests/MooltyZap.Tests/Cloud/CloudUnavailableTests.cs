@@ -386,7 +386,7 @@ public sealed class CloudUnavailableTests : IDisposable
                 players,
                 preferences,
                 new HomeViewModel(players, pictures, stats),
-                new GameViewModel(new GameService(factory, catalog, pictures, TimeProvider.System, new Random(5)), stats, pictures, new Silence()),
+                new GameViewModel(new GameService(factory, catalog, pictures, TimeProvider.System, new Random(5)), stats, pictures, new Silence(), TimeProvider.System),
                 new ScoresViewModel(players, stats, catalog, pictures),
                 new SettingsViewModel(players, preferences, new ProfileEditorViewModel(repository)),
                 new AboutViewModel(new AppDetails("MooltyZap", "1.0", "MooltyMedia", "©", ".NET"), new MooltyZapPaths(AppContext.BaseDirectory), new Silence()),
@@ -470,6 +470,10 @@ public sealed class CloudUnavailableTests : IDisposable
     private sealed class Silence : ISoundPlayer, IShellLauncher
     {
         public void Play(SoundEffect effect)
+        {
+        }
+
+        public void StopAll()
         {
         }
 

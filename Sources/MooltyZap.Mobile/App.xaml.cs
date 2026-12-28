@@ -4,6 +4,7 @@ using MooltyZap.Core.Cloud;
 using MooltyZap.Core.Configuration;
 using MooltyZap.Core.Data.Migrations;
 using MooltyZap.Core.Localization;
+using MooltyZap.Core.Sounds;
 using MooltyZap.Core.Sync;
 using MooltyZap.Core.ViewModels;
 using MooltyZap.Mobile.Controls;
@@ -49,6 +50,7 @@ public partial class App : Application
         window.Stopped += async (_, _) =>
         {
             (window.Page as MainPage)?.Pause();
+            _services.GetRequiredService<ISoundPlayer>().StopAll();
             if (_window == window && _sync is { } sync && _restore is { } restore)
             {
                 await BackgroundWork.RunAsync(() => Task.WhenAll(sync.PauseAsync(), restore.SaveAsync()));

@@ -14,18 +14,25 @@ public sealed partial class SoundVoice
         session.SetActive(true);
     }
 
-    public SoundVoice(byte[] wave)
+    public SoundVoice(byte[] wave, float volume)
     {
         ArgumentNullException.ThrowIfNull(wave);
 
         Duration = DurationOf(wave);
         using var data = NSData.FromArray(wave);
         _player = AVAudioPlayer.FromData(data, out var error) ?? throw new InvalidOperationException(error?.LocalizedDescription);
+        _player.Volume = volume;
     }
 
     public TimeSpan Duration { get; }
 
     private void Start() => _player.Play();
+
+    private async Task FadeAsync()
+    {
+        _player.SetVolume(0, FadeMilliseconds / 1000.0);
+        await Task.Delay(FadeMilliseconds);
+    }
 
     private void Release()
     {

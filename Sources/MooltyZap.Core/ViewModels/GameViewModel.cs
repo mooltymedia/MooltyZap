@@ -16,11 +16,14 @@ public partial class GameViewModel(
     IGameService service,
     IStatsService stats,
     IMoviePictures pictures,
-    ISoundPlayer sounds) : ObservableObject
+    ISoundPlayer sounds,
+    TimeProvider timeProvider) : ObservableObject
 {
     public const int UrgentSeconds = 10;
 
     private const int HotStreak = 3;
+
+    private static readonly TimeSpan EarlyTick = TimeSpan.FromMilliseconds(200);
 
     private readonly List<int> _selection = [];
     private StartedGame? _game;
@@ -29,6 +32,8 @@ public partial class GameViewModel(
     private PlayerRating? _rating;
     private int _ratingBefore;
     private bool _isRoundOpen;
+    private DateTimeOffset _openedAt;
+    private long _openedTimestamp;
 
     public event EventHandler<GameMomentEventArgs>? MomentReached;
 
@@ -155,16 +160,13 @@ public partial class GameViewModel(
             return;
         }
 
-        SecondsLeft--;
-        ShowTime();
-        ShowGain();
+        var before = SecondsLeft;
+        ReadClock();
         if (SecondsLeft <= 0)
         {
-            Session.Current.TimeOut();
-            sounds.Play(SoundEffect.Skip);
-            await CloseRoundAsync(Strings.Verdict_TimedOut, TimeSpan.Zero);
+            await TimeOutAsync();
         }
-        else if (IsUrgent)
+        else if (IsUrgent && SecondsLeft < before)
         {
             sounds.Play(SoundEffect.Clock);
         }
@@ -199,6 +201,16 @@ public partial class GameViewModel(
         if (!_isRoundOpen || _selection.Count == 0)
         {
             return;
+        }
+
+        if (Session.Rules.TimeLimit is not null)
+        {
+            ReadClock();
+            if (SecondsLeft <= 0)
+            {
+                await TimeOutAsync();
+                return;
+            }
         }
 
         var round = Session.Current;
@@ -377,6 +389,8 @@ public partial class GameViewModel(
         Level = TextFormat.Level(round.Stars);
         Steps[round.Position - 1].State = StepState.Current;
         SecondsLeft = (int)(Session.Rules.TimeLimit?.TotalSeconds ?? 0);
+        _openedAt = timeProvider.GetUtcNow();
+        _openedTimestamp = timeProvider.GetTimestamp();
         _isRoundOpen = true;
 
         ShowRating(round);
@@ -386,6 +400,24 @@ public partial class GameViewModel(
         ShowSelection();
         SetTypedText(string.Empty);
         MomentReached?.Invoke(this, new GameMomentEventArgs(GameMoment.Started));
+    }
+
+    private void ReadClock()
+    {
+        var awake = timeProvider.GetElapsedTime(_openedTimestamp);
+        var total = timeProvider.GetUtcNow() - _openedAt;
+        var elapsed = (total > awake ? total : awake) + EarlyTick;
+        var limit = Session.Rules.TimeLimit!.Value.TotalSeconds;
+        SecondsLeft = (int)Math.Clamp(limit - Math.Floor(elapsed.TotalSeconds), 0, SecondsLeft);
+        ShowTime();
+        ShowGain();
+    }
+
+    private async Task TimeOutAsync()
+    {
+        Session.Current.TimeOut();
+        sounds.Play(SoundEffect.TimedOut);
+        await CloseRoundAsync(Strings.Verdict_TimedOut, TimeSpan.Zero);
     }
 
     private async Task CloseRoundAsync(string verdict, TimeSpan delay)

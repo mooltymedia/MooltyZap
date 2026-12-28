@@ -3,113 +3,152 @@ namespace MooltyZap.Core.Sounds;
 public static class SoundSynthesizer
 {
     public const int SampleRate = 44100;
+    public const int ChannelCount = 2;
 
-    private const double Peak = 0.4;
-    private const double C5 = 523.25;
-    private const double E5 = 659.25;
-    private const double G5 = 783.99;
-    private const double C6 = 1046.50;
-    private const double E6 = 1318.51;
-    private const double G6 = 1567.98;
+    private static readonly (int Low, int High)[] WordNotes =
+    [
+        (50, 66), (57, 69), (54, 62), (57, 66),
+        (47, 66), (54, 62), (50, 59), (54, 66),
+        (55, 67), (50, 62), (47, 59), (55, 62),
+        (52, 64), (57, 61), (52, 69), (57, 64),
+    ];
 
-    private enum Timbre
+    private static readonly int[] Roots = [38, 36];
+    private static readonly int[] ClockMotif = [0, 7, 8, 7];
+    private static readonly int[] RiseNotes = [24, 28, 31, 36];
+
+    private static readonly (int[] Notes, int Melody) Sixth = ([-4, 8, 20, 24, 27], 32);
+    private static readonly (int[] Notes, int Melody) Seventh = ([-2, 10, 17, 22, 26], 34);
+    private static readonly (int[] Notes, int Melody) Triumph = ([0, 12, 19, 24, 28], 36);
+
+    public static int GetVariantCount(SoundEffect effect) => effect switch
     {
-        Bell,
-        Buzz,
-        Click,
-    }
+        SoundEffect.Word => WordNotes.Length,
+        SoundEffect.Clock => ClockMotif.Length,
+        SoundEffect.Found or SoundEffect.Streak or SoundEffect.Finish => Roots.Length,
+        _ => 1,
+    };
 
-    public static byte[] CreateWave(SoundEffect effect) => ToWave(CreateSamples(effect));
-
-    public static double[] CreateSamples(SoundEffect effect)
+    public static float[] Create(SoundEffect effect, int variant = 0)
     {
-        var (notes, tail, loudness) = effect switch
+        ArgumentOutOfRangeException.ThrowIfNegative(variant);
+        ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(variant, GetVariantCount(effect));
+
+        return effect switch
         {
-            SoundEffect.Word => (Notes(Timbre.Click, (E5, 0)), 0.12, 0.5),
-            SoundEffect.Found => (Notes(Timbre.Bell, (C5, 0), (E5, 0.07), (G5, 0.14), (C6, 0.21)), 0.8, 1),
-            SoundEffect.Streak => (Notes(Timbre.Bell, (G5, 0), (C6, 0.06), (E6, 0.12), (G6, 0.18), (E6, 0.27), (G6, 0.34)), 0.9, 1),
-            SoundEffect.Mistake => (Notes(Timbre.Buzz, (170, 0), (120, 0.13)), 0.35, 0.8),
-            SoundEffect.Clock => (Notes(Timbre.Click, (C6, 0)), 0.08, 0.35),
-            SoundEffect.Skip => (Notes(Timbre.Click, (330, 0), (262, 0.08)), 0.2, 0.6),
-            SoundEffect.Finish => (Notes(Timbre.Bell, (C5, 0), (E5, 0.12), (G5, 0.24), (C6, 0.4), (E6, 0.4), (G6, 0.4)), 1.2, 1),
+            SoundEffect.Word => CreateWord(variant),
+            SoundEffect.Found => CreateFound(Roots[variant]),
+            SoundEffect.Streak => CreateStreak(Roots[variant]),
+            SoundEffect.Mistake => CreateMistake(),
+            SoundEffect.Clock => CreateClock(variant),
+            SoundEffect.TimedOut => CreateTimedOut(),
+            SoundEffect.Skip => CreateSkip(),
+            SoundEffect.Finish => CreateFinish(Roots[variant]),
             _ => throw new ArgumentOutOfRangeException(nameof(effect), effect, null),
         };
-
-        var samples = new double[(int)((notes.Max(note => note.Start) + tail) * SampleRate)];
-        foreach (var note in notes)
-        {
-            Add(samples, note);
-        }
-
-        Normalize(samples, Peak * loudness);
-        return samples;
     }
 
-    private static Note[] Notes(Timbre timbre, params (double Frequency, double Start)[] notes) =>
-        [.. notes.Select(note => new Note(note.Frequency, note.Start, timbre))];
+    private static double Note(int number) => 440 * Math.Pow(2, (number - 69) / 12.0);
 
-    private static void Add(double[] samples, Note note)
+    private static float[] CreateWord(int variant)
     {
-        var first = (int)(note.Start * SampleRate);
-        for (var index = first; index < samples.Length; index++)
+        var (low, high) = WordNotes[variant];
+        var canvas = new SoundCanvas(1100);
+        canvas.Piano(Note(low), 0, 0.22, 0.5);
+        canvas.Piano(Note(high), 60, 0.26, 0.45);
+        return canvas.Finish(0.13, 0.3, 850);
+    }
+
+    private static float[] CreateSkip()
+    {
+        var canvas = new SoundCanvas(480);
+        canvas.Whoosh(0, 320, 900, 350, 0.6, -0.4, 0.4);
+        return canvas.Finish(0.11, 0.25, 1400);
+    }
+
+    private static float[] CreateMistake()
+    {
+        var canvas = new SoundCanvas(900);
+        canvas.Piano(Note(57), 0, 0.35, 0.4);
+        canvas.Piano(Note(50), 110, 0.4, 0.5);
+        return canvas.Finish(0.18, 0.3, 1400);
+    }
+
+    private static float[] CreateClock(int variant)
+    {
+        var canvas = new SoundCanvas(900);
+        canvas.Heartbeat(0, 0.4);
+        canvas.Piano(Note(62 + ClockMotif[variant]), 0, 0.2, 0.4);
+        return canvas.Finish(0.14, 0.25, 1100);
+    }
+
+    private static float[] CreateTimedOut()
+    {
+        var canvas = new SoundCanvas(1800);
+        canvas.Piano(Note(62), 0, 0.35, 0.5);
+        canvas.Piano(Note(57), 150, 0.35, 0.6);
+        canvas.Piano(Note(50), 320, 0.45, 1);
+        canvas.Timpani(Note(38), 320, 0.4);
+        return canvas.Finish(0.22, 0.35, 1400);
+    }
+
+    private static float[] CreateFound(int root)
+    {
+        const int arrival = 270;
+        var canvas = new SoundCanvas(2200);
+        AddRise(canvas, root, 65);
+        canvas.Piano(Note(root + 12), arrival, 0.5, 1.2);
+        canvas.Ensemble(Instrument.Strings, [Note(root + 12), Note(root + 24), Note(root + 31), Note(root + 28)], arrival, 1100, 0.34, 90, 800);
+        return canvas.Finish(0.26, 0.4, 2200, true);
+    }
+
+    private static float[] CreateStreak(int root)
+    {
+        const int arrival = 300;
+        var canvas = new SoundCanvas(3000);
+        AddRise(canvas, root, 75);
+        canvas.Piano(Note(root), arrival, 0.6, 1.8);
+        canvas.Ensemble(Instrument.Brass, [Note(root + 12), Note(root + 19), Note(root + 24), Note(root + 28)], arrival, 1500, 0.34, 70, 1000);
+        canvas.Ensemble(Instrument.Strings, [Note(root + 12), Note(root + 24), Note(root + 31), Note(root + 28)], arrival, 1700, 0.42, 110, 1100);
+        canvas.Ensemble(Instrument.Choir, [Note(root + 24), Note(root + 28), Note(root + 31)], arrival, 1700, 0.24, 140, 1100);
+        canvas.Timpani(Note(root), arrival, 0.5);
+        canvas.Cymbal(arrival, 1800, 0.06, false);
+        return canvas.Finish(0.34, 0.45, 2400, true);
+    }
+
+    private static float[] CreateFinish(int root)
+    {
+        const int beat = 560;
+        const int arrival = beat * 2;
+        var canvas = new SoundCanvas(4800);
+        AddChord(canvas, root, Sixth, 0, beat + 180, 0.6);
+        AddChord(canvas, root, Seventh, beat, beat + 180, 0.7);
+        canvas.TimpaniRoll(Note(root), beat, beat - 40, 0.22);
+        canvas.Cymbal(beat, beat - 40, 0.05, true);
+        AddChord(canvas, root, Triumph, arrival, 2300, 0.9);
+        canvas.Boom(arrival, 0.3);
+        canvas.Cymbal(arrival, 2200, 0.07, false);
+        return canvas.Finish(0.38, 0.45, 2400, true);
+    }
+
+    private static void AddRise(SoundCanvas canvas, int root, int step)
+    {
+        foreach (var (index, note) in RiseNotes.Index())
         {
-            var time = (double)(index - first) / SampleRate;
-            samples[index] += Math.Min(1, time / 0.003) * Wave(note, time);
+            canvas.Piano(Note(root + note), index * step, 0.35 + (0.08 * index), 1.2);
         }
     }
 
-    private static double Wave(Note note, double time)
+    private static void AddChord(SoundCanvas canvas, int root, (int[] Notes, int Melody) chord, int start, int duration, double power)
     {
-        var phase = 2 * Math.PI * note.Frequency * time;
-        return note.Timbre switch
-        {
-            Timbre.Buzz => (Math.Sin(phase) + (Math.Sin(3 * phase) / 3) + (Math.Sin(5 * phase) / 5)) * Math.Exp(-time * 11),
-            Timbre.Click => Math.Sin(phase) * Math.Exp(-time * 42),
-            _ => (Math.Sin(phase) * Math.Exp(-time * 6)) + (Math.Sin(4 * phase) * Math.Exp(-time * 20) * 0.3),
-        };
+        var release = duration * 55 / 100;
+        double[] notes = [.. chord.Notes.Select(note => Note(root + note))];
+        canvas.Piano(notes[0], start, 0.7 * power, 2);
+        canvas.Piano(notes[1], start, 0.6 * power, 1.8);
+        canvas.Ensemble(Instrument.Brass, notes, start, duration, 0.42 * power, 60, release);
+        canvas.Ensemble(Instrument.Strings, notes[1..], start, duration, 0.36 * power, 80, release);
+        canvas.Ensemble(Instrument.Strings, [Note(root + chord.Melody - 12), Note(root + chord.Melody)], start, duration, 0.34 * power, 70, release, players: 7);
+        canvas.Ensemble(Instrument.Choir, notes[2..], start, duration, 0.3 * power, 110, release);
+        canvas.Timpani(Note(root + (chord.Notes[0] < 0 ? chord.Notes[0] + 12 : chord.Notes[0])), start, 0.65 * power);
     }
-
-    private static void Normalize(double[] samples, double peak)
-    {
-        var loudest = samples.Max(Math.Abs);
-        var fadeStart = samples.Length - (SampleRate / 50);
-        for (var index = 0; index < samples.Length; index++)
-        {
-            var fade = index < fadeStart ? 1 : (double)(samples.Length - 1 - index) / (samples.Length - fadeStart);
-            samples[index] = samples[index] / loudest * peak * fade;
-        }
-    }
-
-    private static byte[] ToWave(double[] samples)
-    {
-        const int bytesPerSample = 2;
-        var dataLength = samples.Length * bytesPerSample;
-
-        using var stream = new MemoryStream(44 + dataLength);
-        using var writer = new BinaryWriter(stream);
-
-        writer.Write("RIFF"u8);
-        writer.Write(36 + dataLength);
-        writer.Write("WAVE"u8);
-        writer.Write("fmt "u8);
-        writer.Write(16);
-        writer.Write((short)1);
-        writer.Write((short)1);
-        writer.Write(SampleRate);
-        writer.Write(SampleRate * bytesPerSample);
-        writer.Write((short)bytesPerSample);
-        writer.Write((short)16);
-        writer.Write("data"u8);
-        writer.Write(dataLength);
-
-        foreach (var sample in samples)
-        {
-            writer.Write((short)Math.Round(Math.Clamp(sample, -1, 1) * short.MaxValue));
-        }
-
-        writer.Flush();
-        return stream.ToArray();
-    }
-
-    private readonly record struct Note(double Frequency, double Start, Timbre Timbre);
 }

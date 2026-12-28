@@ -7,6 +7,7 @@ public enum SoundEffect
     Streak,
     Mistake,
     Clock,
+    TimedOut,
     Skip,
     Finish,
 }

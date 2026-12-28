@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 1.0.1 - 2026-12-28
+
+- Nouveaux sons repris de Cinelo : piano pour les mots, cordes pour un film trouvé, orchestre pour une série et pour le bilan, battement de cœur sur les dix dernières secondes, son à part pour le temps écoulé.
+- Le chrono continue de tourner quand on quitte le jeu pour une autre application ou que l'appareil se met en veille.
+
 ## 1.0.0 - 2026-12-28
 
 - Première version préparée pour TestFlight, avec une tâche GitHub qui fabrique, signe et envoie l'application iPhone.
