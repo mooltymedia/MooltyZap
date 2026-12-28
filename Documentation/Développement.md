@@ -140,4 +140,4 @@ La tâche `MooltyZap TestFlight` (`.github/workflows/mobile-testflight.yml`), la
 - `Installateur/ios-keys.ps1` envoie dans les secrets GitHub le certificat, le profil, la clé App Store Connect et l'adresse du serveur. Ces fichiers restent hors du dépôt.
 - `Installateur/create-pictures-repository.ps1` crée le dépôt privé des images du jeu, que la tâche lit avec une clé en lecture seule. Les images se déposent ensuite à la racine de ce dépôt.
 
-L'accès à internet et à l'appareil photo ne servent qu'à relier des appareils. L'application mobile ne cherche pas de mise à jour : les magasins s'en chargent. Son numéro interne est calculé à partir de `Version`.
+L'accès à internet et à l'appareil photo ne servent qu'à relier des appareils. L'application mobile ne cherche pas de mise à jour : les magasins s'en chargent. Son numéro interne est calculé à partir de `Version`. Son identifiant est `com.mooltymedia.mooltyzap` sur Android et `com.mooltymedia.mooltyzap.app` sur iPhone.

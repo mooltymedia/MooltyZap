@@ -23,6 +23,7 @@
   </PropertyGroup>
   <PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">
     <SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion>
+    <ApplicationId>com.mooltymedia.mooltyzap.app</ApplicationId>
     <NoWarn>$(NoWarn);CA1010;CA1711</NoWarn>
     <CodesignEntitlements Condition="'$(RuntimeIdentifier)' == 'ios-arm64' And '$(EnableCodeSigning)' != 'false'">Platforms\iOS\MooltyZap.entitlements</CodesignEntitlements>
   </PropertyGroup>

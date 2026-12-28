@@ -1,4 +1,4 @@
-appId: com.mooltymedia.mooltyzap
+appId: com.mooltymedia.mooltyzap.app
 ---
 - extendedWaitUntil:
     visible: "Qui joue \\?"

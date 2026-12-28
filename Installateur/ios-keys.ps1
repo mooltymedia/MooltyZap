@@ -7,7 +7,7 @@
 )
 
 $ErrorActionPreference = 'Stop'
-$bundleId = 'com.mooltymedia.mooltyzap'
+$bundleId = 'com.mooltymedia.mooltyzap.app'
 $root = Split-Path $PSScriptRoot -Parent
 $folder = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Directory).TrimEnd('\')
 
