@@ -1,0 +1,108 @@
+# Développer MooltyZap
+
+MooltyZap est un jeu : une image de film, un nuage de mots où le titre est mélangé à ceux de films du même genre, et trente secondes pour le retrouver. Il se compose d'une application Windows et d'une application mobile (Android et iPhone) qui partagent les mêmes règles, les mêmes textes et la même base. Tout se passe sur l'appareil : il n'y a ni compte ni serveur.
+
+## Organisation
+
+| Dossier | Contenu |
+|---|---|
+| `Sources/MooltyZap.Core` | Catalogue des films, règles du jeu, profils, scores, base SQLite, textes dans les six langues, sons et modèles de vue des écrans |
+| `Sources/MooltyZap.Core/Catalog` | `catalog.json` : les films, leurs titres dans les six langues, leur pays et leur notoriété |
+| `Sources/MooltyZap.Core/Game` | Le choix des films, le nuage de mots, la vérification de la réponse et les points |
+| `Sources/MooltyZap.Core/Updates` | La mise à jour de l'application Windows : recherche sur GitHub, téléchargement vérifié, remplacement des fichiers |
+| `Sources/MooltyZap` | L'application Windows (WPF) |
+| `Sources/MooltyZap.Mobile` | L'application mobile (.NET MAUI) |
+| `Installateur` | L'installateur Windows (Inno Setup) et le script qui fabrique les fichiers d'une version |
+| `Tests/MooltyZap.Tests` | Tests de la logique, de la base, des mises à jour et des modèles de vue |
+
+L'application existe en français, anglais, espagnol, portugais, allemand et italien.
+
+## Les images des films
+
+Les images ne sont pas dans le dépôt. Sans elles, tout compile et les tests passent, mais l'application indique qu'aucune image n'est installée et ne propose pas de partie.
+
+Pour jouer, préparer un dossier d'images au format JPEG, une par film, nommées avec le numéro Wikidata du film donné par `catalog.json` (par exemple `Q151599.jpg`). Un film sans image n'est jamais proposé, mais son titre peut servir dans les nuages de mots.
+
+Donner ensuite ce dossier dans un fichier `Local.props`, à la racine du dépôt. Ce fichier est ignoré par git :
+
+```xml
+<Project>
+  <PropertyGroup>
+    <MooltyZapPictures>D:\Images\MooltyZap</MooltyZapPictures>
+    <MooltyZapPublishDir>D:\Applications\MooltyZap\</MooltyZapPublishDir>
+  </PropertyGroup>
+</Project>
+```
+
+| Propriété | Rôle |
+|---|---|
+| `MooltyZapPictures` | Le dossier des images, copiées à côté de l'application Windows et embarquées dans l'application mobile |
+| `MooltyZapPublishDir` | Facultatif : le dossier où publier l'application Windows |
+
+Les images restent la propriété de leurs ayants droit : ne pas les ajouter au dépôt.
+
+## Compiler, tester, lancer
+
+Il faut le SDK .NET 11 et, pour le projet mobile, les outils MAUI (`dotnet workload restore` à la racine du dépôt). Sans eux, compiler les projets un par un (`dotnet build Sources/MooltyZap`).
+
+```
+dotnet build MooltyZap.slnx
+dotnet run --project Tests/MooltyZap.Tests
+dotnet run --project Sources/MooltyZap
+```
+
+Les données (base `mooltyzap.db`, réglages `config.json`, dossiers `Sauvegardes` et `Journaux`) se rangent à côté de l'exécutable, sauf si `config.json` ou la variable d'environnement `MooltyZap__DataDirectory` donne un autre dossier. Lancée avec `dotnet run` ou depuis Visual Studio, l'application les range dans un dossier `Données` placé deux niveaux au-dessus du dépôt.
+
+Pour enregistrer une capture de chaque écran, sans toucher aux données :
+
+```
+MooltyZap.exe --capture=<dossier> --language=fr
+```
+
+Langues possibles : `fr`, `en`, `es`, `pt`, `de`, `it`.
+
+## Publier l'application Windows
+
+```
+dotnet publish Sources/MooltyZap -p:PublishProfile=Portable
+```
+
+Le profil `Portable` publie une version légère, pour un PC qui a déjà .NET 11. Le profil `Complete` publie une version qui contient .NET ; il sert à l'installateur et au zip portable.
+
+### Sortir une version
+
+Changer `Version` dans `Directory.Build.props`, ajouter une partie datée au `CHANGELOG.md`, puis, avec [Inno Setup 6](https://jrsoftware.org/isinfo.php) :
+
+```powershell
+.\Installateur\build-release.ps1 -OutputDirectory D:\Releases -InnoSetupCompiler "<dossier d'Inno Setup>\ISCC.exe"
+```
+
+| Fichier | Pour qui |
+|---|---|
+| `MooltyZap-<version>-setup.exe` | Tout le monde : contient .NET. Les données vont dans `%LOCALAPPDATA%\MooltyMedia\MooltyZap` et restent après une désinstallation |
+| `MooltyZap-<version>-portable.zip` | À décompresser où l'on veut, contient .NET. Les données restent à côté de l'exécutable |
+| `MooltyZap-<version>-portable-no-dotnet.zip` | La même chose en léger, pour un PC qui a déjà .NET 11 |
+
+Le script s'arrête s'il n'y a aucune image ou si un fichier de cette version existe déjà.
+
+Joindre les trois fichiers, sans changer leur nom, à une version GitHub étiquetée `v<version>`. Au démarrage, l'application demande à GitHub la dernière version publiée. Si elle est plus récente, un bandeau propose de l'installer. Le fichier téléchargé est comparé à l'empreinte donnée par GitHub. Les données ne sont jamais remplacées ; le dossier `Images` est renouvelé. La recherche se coupe dans les réglages.
+
+## L'application mobile
+
+| Cible | Usage |
+|---|---|
+| `net11.0-android` | L'application Android (Android 8 au minimum) |
+| `net11.0-windows10.0.19041.0` | La même application dans une fenêtre, pour l'essayer sur le PC sans émulateur |
+| `net11.0-ios` | L'application iPhone, à construire sur un Mac |
+
+```
+dotnet build Sources/MooltyZap.Mobile -f net11.0-android -c Release -r android-arm64 -p:AndroidPackageFormats=apk
+```
+
+Sur un PC, le code iPhone peut être vérifié sans fabriquer l'application :
+
+```
+dotnet build Sources/MooltyZap.Mobile -f net11.0-ios -p:MooltyZapIos=true
+```
+
+L'application mobile ne demande pas l'accès à internet et ne cherche pas de mise à jour : les magasins s'en chargent. Son numéro interne est calculé à partir de `Version`.
