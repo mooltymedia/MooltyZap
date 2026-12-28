@@ -51,6 +51,6 @@ public sealed class SettingsStore : ISettingsStore
     }
 }
 
-[JsonSourceGenerationOptions(WriteIndented = true)]
+[JsonSourceGenerationOptions(WriteIndented = true, DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull)]
 [JsonSerializable(typeof(MooltyZapSettings))]
 internal sealed partial class SettingsJsonContext : JsonSerializerContext;

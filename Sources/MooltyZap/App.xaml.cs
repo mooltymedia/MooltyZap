@@ -25,6 +25,8 @@ public partial class App : Application
     private const string CaptureOption = "--capture=";
     private const string LanguageOption = "--language=";
 
+    private static readonly Mutex RunningMutex = new(false, "MooltyMedia.MooltyZap");
+
     private ServiceProvider? _services;
     private MooltyZapPaths? _paths;
     private MainViewModel? _main;
@@ -35,6 +37,7 @@ public partial class App : Application
     {
         ArgumentNullException.ThrowIfNull(e);
         base.OnStartup(e);
+        GC.KeepAlive(RunningMutex);
         DispatcherUnhandledException += OnUnhandledException;
 
         try
@@ -57,16 +60,9 @@ public partial class App : Application
     private static string? ReadOption(string[] arguments, string option) =>
         arguments.FirstOrDefault(argument => argument.StartsWith(option, StringComparison.OrdinalIgnoreCase))?[option.Length..];
 
-    private static string FindDataDirectory()
-    {
-        if (StorePackage.DataDirectory is { } storeDirectory)
-        {
-            return storeDirectory;
-        }
-
-        var chosen = Environment.GetEnvironmentVariable(DataDirectoryVariable);
-        return string.IsNullOrWhiteSpace(chosen) ? AppContext.BaseDirectory : Path.Combine(AppContext.BaseDirectory, chosen);
-    }
+    private static string FindDataDirectory() =>
+        StorePackage.DataDirectory
+        ?? DataLocation.Find(AppContext.BaseDirectory, Environment.GetEnvironmentVariable(DataDirectoryVariable));
 
     private static ServiceProvider CreateServices(MooltyZapPaths paths, ISettingsStore store)
     {
