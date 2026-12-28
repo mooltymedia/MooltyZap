@@ -3,6 +3,7 @@
 ## 1.0.0 - 2026-12-28
 
 - Première version préparée pour TestFlight, avec une tâche GitHub qui fabrique, signe et envoie l'application iPhone.
+- iPhone et Android : les images du jeu peuvent être au format WebP, environ deux fois plus léger.
 - iPhone : la demande d'accès à l'appareil photo s'affiche en français, anglais, espagnol, portugais, allemand et italien.
 
 ## 0.5.7 - 2026-12-28

@@ -2,7 +2,7 @@ namespace MooltyZap.Core.Pictures;
 
 public sealed class PictureDirectory : IMoviePictures
 {
-    private static readonly string[] Extensions = [".jpg", ".png"];
+    private static readonly string[] Extensions = [".jpg", ".png", ".webp"];
 
     private readonly Dictionary<string, string> _pictures = new(StringComparer.OrdinalIgnoreCase);
 

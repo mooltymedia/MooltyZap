@@ -33,7 +33,7 @@ jobs:
 
       - name: Count the pictures
         run: |
-          count=$(find pictures -maxdepth 1 -name '*.jpg' | wc -l | tr -d ' ')
+          count=$(find pictures -maxdepth 1 \( -name '*.jpg' -o -name '*.webp' \) | wc -l | tr -d ' ')
           [ "$count" -gt 0 ] || { echo "::error::The pictures repository is empty"; exit 1; }
           echo "PICTURES=$count" >> "$GITHUB_ENV"
 
@@ -95,7 +95,7 @@ jobs:
           mkdir "$RUNNER_TEMP/ipa"
           unzip -q "$PACKAGE" -d "$RUNNER_TEMP/ipa"
           app=$(find "$RUNNER_TEMP/ipa/Payload" -maxdepth 1 -name '*.app')
-          [ "$(find "$app/Images" -name '*.jpg' | wc -l | tr -d ' ')" = "$PICTURES" ]
+          [ "$(find "$app/Images" \( -name '*.jpg' -o -name '*.webp' \) | wc -l | tr -d ' ')" = "$PICTURES" ]
           test -f "$app/PrivacyInfo.xcprivacy"
           test -f "$app/fr.lproj/InfoPlist.strings"
           codesign --verify --deep --strict "$app"

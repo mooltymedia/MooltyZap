@@ -21,4 +21,15 @@ public sealed class PictureDirectoryTests : IDisposable
         Assert.Equal(picture, pictures.Find("Q42"));
         Assert.Null(pictures.Find("Q43"));
     }
+
+    [Theory]
+    [InlineData("Q44.png")]
+    [InlineData("Q44.webp")]
+    public void Find_ReadsTheOtherFormats(string name)
+    {
+        var picture = Path.Combine(_directory.FullName, name);
+        File.WriteAllText(picture, string.Empty);
+
+        Assert.Equal(picture, new PictureDirectory(_directory.FullName).Find("Q44"));
+    }
 }

@@ -40,6 +40,7 @@ Donner ensuite ce dossier dans un fichier `Local.props`, à la racine du dépôt
 | Propriété | Rôle |
 |---|---|
 | `MooltyZapPictures` | Le dossier des images, copiées à côté de l'application Windows et embarquées dans l'application mobile |
+| `MooltyZapMobilePictures` | Facultatif : un autre dossier d'images pour l'application mobile, en `.jpg` ou en `.webp`, plus léger |
 | `MooltyZapPublishDir` | Facultatif : le dossier où publier l'application Windows |
 
 Les images restent la propriété de leurs ayants droit : ne pas les ajouter au dépôt.

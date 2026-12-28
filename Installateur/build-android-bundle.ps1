@@ -14,9 +14,8 @@ if ($keyPath.StartsWith($root + '\', [StringComparison]::OrdinalIgnoreCase)) { t
 $localProps = Join-Path $root 'Local.props'
 if (-not (Test-Path $localProps)) { throw 'Local.props manque.' }
 $local = [xml](Get-Content $localProps -Raw -Encoding UTF8)
-foreach ($name in 'MooltyZapSyncServer', 'MooltyZapPictures') {
-    if (-not $local.SelectSingleNode("//$name").InnerText) { throw "$name manque dans Local.props." }
-}
+if (-not $local.SelectSingleNode('//MooltyZapSyncServer').InnerText) { throw 'MooltyZapSyncServer manque dans Local.props.' }
+if (-not $local.SelectSingleNode('//MooltyZapMobilePictures | //MooltyZapPictures').InnerText) { throw 'MooltyZapMobilePictures manque dans Local.props.' }
 
 $version = ([xml](Get-Content "$root\Directory.Build.props" -Raw)).SelectSingleNode('//Version').InnerText
 $output = (New-Item -ItemType Directory -Force $OutputDirectory).FullName
@@ -38,7 +37,7 @@ try {
 
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     $archive = [IO.Compression.ZipFile]::OpenRead($bundle.FullName)
-    try { $pictures = @($archive.Entries | Where-Object FullName -like 'base/assets/Images/*.jpg').Count }
+    try { $pictures = @($archive.Entries | Where-Object FullName -match '^base/assets/Images/[^/]+\.(jpg|webp)$').Count }
     finally { $archive.Dispose() }
     if ($pictures -eq 0) { throw 'Aucune image de film dans le paquet.' }
 

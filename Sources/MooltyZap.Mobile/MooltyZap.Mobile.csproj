@@ -50,8 +50,12 @@
     <PackageReference Include="ZXing.Net" />
   </ItemGroup>
 
-  <ItemGroup Condition="'$(MooltyZapPictures)' != ''">
-    <MauiAsset Include="$(MooltyZapPictures)\*.jpg" LogicalName="Images/%(Filename)%(Extension)" />
+  <PropertyGroup>
+    <MooltyZapMobilePictures Condition="'$(MooltyZapMobilePictures)' == ''">$(MooltyZapPictures)</MooltyZapMobilePictures>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(MooltyZapMobilePictures)' != ''">
+    <MauiAsset Include="$(MooltyZapMobilePictures)\*.jpg;$(MooltyZapMobilePictures)\*.webp" LogicalName="Images/%(Filename)%(Extension)" />
   </ItemGroup>
 
   <ItemGroup>
