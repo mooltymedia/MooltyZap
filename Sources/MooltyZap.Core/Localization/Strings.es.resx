@@ -45,6 +45,9 @@
   <data name="About_Privacy" xml:space="preserve">
     <value>Tus perfiles y puntuaciones se quedan en este dispositivo y nunca se envían.</value>
   </data>
+  <data name="About_PrivacyAndroid" xml:space="preserve">
+    <value>Tus perfiles y puntuaciones se quedan en este dispositivo. Si la copia de seguridad del teléfono está activada, tu cuenta de Google también guarda una copia para devolvértelos tras una reinstalación.</value>
+  </data>
   <data name="About_Tmdb" xml:space="preserve">
     <value>Este producto usa TMDB y las API de TMDB, pero no está avalado, certificado ni aprobado de ningún modo por TMDB.</value>
   </data>
@@ -79,10 +82,10 @@
     <value>{0} intentos</value>
   </data>
   <data name="Count_Points_One" xml:space="preserve">
-    <value>{0} pt</value>
+    <value>{0:N0} pt</value>
   </data>
   <data name="Count_Points_Other" xml:space="preserve">
-    <value>{0} pts</value>
+    <value>{0:N0} pts</value>
   </data>
   <data name="Game_Clear" xml:space="preserve">
     <value>Borrar</value>
@@ -112,7 +115,7 @@
     <value>Pasar</value>
   </data>
   <data name="Game_Streak" xml:space="preserve">
-    <value>Racha de {0}</value>
+    <value>Racha {0}  ·  {1}</value>
   </data>
   <data name="Game_Submit" xml:space="preserve">
     <value>Validar</value>
@@ -139,7 +142,7 @@
     <value>Niño</value>
   </data>
   <data name="Profile_ChildHint" xml:space="preserve">
-    <value>Películas infantiles, sin cronómetro y sin perder puntos.</value>
+    <value>Películas infantiles, sin cronómetro y con menos palabras.</value>
   </data>
   <data name="Profile_ChildLabel" xml:space="preserve">
     <value>Perfil infantil</value>
@@ -311,5 +314,17 @@
   </data>
   <data name="Update_StillRunning" xml:space="preserve">
     <value>la versión anterior de MooltyZap sigue abierta</value>
+  </data>
+  <data name="Gain_Movie" xml:space="preserve">
+    <value>Película {0}</value>
+  </data>
+  <data name="Gain_Speed" xml:space="preserve">
+    <value>Rapidez +{0}</value>
+  </data>
+  <data name="Gain_Attempt" xml:space="preserve">
+    <value>Intento {0} {1}</value>
+  </data>
+  <data name="Gain_Streak" xml:space="preserve">
+    <value>Racha {0}</value>
   </data>
 </root>

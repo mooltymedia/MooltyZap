@@ -70,9 +70,6 @@ public partial class GameViewModel(
     public partial string GainLabel { get; private set; } = string.Empty;
 
     [ObservableProperty]
-    public partial string PenaltyLabel { get; private set; } = string.Empty;
-
-    [ObservableProperty]
     public partial string Hint { get; private set; } = string.Empty;
 
     [ObservableProperty]
@@ -143,6 +140,7 @@ public partial class GameViewModel(
 
         SecondsLeft--;
         ShowTime();
+        ShowGain();
         if (SecondsLeft <= 0)
         {
             Session.Current.TimeOut();
@@ -187,7 +185,7 @@ public partial class GameViewModel(
         }
 
         var round = Session.Current;
-        if (round.TryAnswer(_selection))
+        if (round.TryAnswer(_selection, SecondsLeft))
         {
             IsAnswerRight = true;
             ShowRightOrder(round);
@@ -360,7 +358,6 @@ public partial class GameViewModel(
         Picture = pictures.Find(round.Movie.Id);
         Stars = new string('★', round.Stars);
         Level = TextFormat.Level(round.Stars);
-        PenaltyLabel = Session.Rules.Penalty == 0 ? string.Empty : TextFormat.Points(-Session.Rules.Penalty);
         Steps[round.Position - 1].State = StepState.Current;
         SecondsLeft = (int)(Session.Rules.TimeLimit?.TotalSeconds ?? 0);
         _isRoundOpen = true;
@@ -403,6 +400,7 @@ public partial class GameViewModel(
             movie.Cast.Count == 0 ? string.Empty : TextFormat.Fill(Strings.Card_Cast, string.Join(", ", movie.Cast)),
             pictures.Find(movie.Id),
             TextFormat.Gain(result.Points),
+            isFound ? TextFormat.Breakdown(result.Gain, result.Attempts) : string.Empty,
             isFound,
             game.Session.IsOver ? Strings.Card_Summary : Strings.Card_Next);
     }
@@ -416,7 +414,7 @@ public partial class GameViewModel(
 
         Summary = new GameSummary(
             TextFormat.Fill(TextFormat.IsSingular(found) ? Strings.Summary_Found_One : Strings.Summary_Found_Other, found, results.Count),
-            TextFormat.Fill("{0}", score),
+            TextFormat.Fill("{0:N0}", score),
             TextFormat.IsSingular(score) ? Strings.Summary_Points_One : Strings.Summary_Points_Other,
             _statsBefore is { FinishedGames: > 0 } before && score > before.BestGame,
             [
@@ -437,7 +435,7 @@ public partial class GameViewModel(
     private void ShowScore()
     {
         Score = TextFormat.Points(Session.Score);
-        StreakLabel = Session.Streak == 0 ? string.Empty : TextFormat.Fill(Strings.Game_Streak, Session.Streak);
+        StreakLabel = Session.Streak == 0 ? string.Empty : TextFormat.Fill(Strings.Game_Streak, Session.Streak, TextFormat.Multiplier(GameRules.StreakPercent(Session.Streak)));
         IsStreakHot = Session.Streak >= HotStreak;
     }
 
@@ -450,8 +448,10 @@ public partial class GameViewModel(
         }
 
         AttemptsLabel = TextFormat.Attempts(left);
-        GainLabel = TextFormat.Points(Session.Current.PossibleGain);
+        ShowGain();
     }
+
+    private void ShowGain() => GainLabel = TextFormat.Gain(Session.Current.PossibleGain(SecondsLeft).Total);
 
     private void ShowSelection()
     {

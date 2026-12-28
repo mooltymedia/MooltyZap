@@ -12,23 +12,23 @@ public sealed class GameSessionTests
     {
         var game = Create(GameRules.Standard);
 
-        Assert.Equal(3, Find(game));
+        Assert.Equal(100, Find(game));
         game.MoveNext();
-        Assert.Equal(4, Find(game));
+        Assert.Equal(110, Find(game));
         game.MoveNext();
         game.Current.Skip();
-        Assert.Equal(-1, game.Complete().Points);
+        Assert.Equal(0, game.Complete().Points);
         game.MoveNext();
-        Assert.Equal(3, Find(game));
+        Assert.Equal(100, Find(game));
 
         Assert.True(game.IsOver);
         Assert.False(game.MoveNext());
-        Assert.Equal(9, game.Score);
+        Assert.Equal(310, game.Score);
         Assert.Equal(1, game.Streak);
     }
 
     [Fact]
-    public void TryAnswer_ThreeMistakesEndTheRoundWithoutLosingPoints()
+    public void TryAnswer_ThreeMistakesEndTheRoundWithoutPoints()
     {
         var round = Create(GameRules.Standard).Current;
 
@@ -36,7 +36,7 @@ public sealed class GameSessionTests
         Assert.Equal(3, round.AttemptsLeft);
 
         Assert.False(round.TryAnswer([0]));
-        Assert.Equal(2, round.PossibleGain);
+        Assert.Equal(60, round.PossibleGain(0).Total);
         Assert.False(round.TryAnswer([0]));
         Assert.Null(round.Result);
         Assert.False(round.TryAnswer([0]));
@@ -46,26 +46,22 @@ public sealed class GameSessionTests
         Assert.Throws<InvalidOperationException>(round.Skip);
     }
 
-    [Fact]
-    public void Score_NeverGoesBelowZero()
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void Score_NeverGoesDown(bool isChild)
     {
-        var game = Create(GameRules.Standard);
-        game.Current.TimeOut();
-
-        Assert.Equal(0, game.Complete().Points);
-        Assert.Equal(0, game.Score);
-    }
-
-    [Fact]
-    public void Child_LosesNothingWhenSkipping()
-    {
-        var game = Create(GameRules.Child);
+        var game = Create(GameRules.For(isChild));
         Find(game);
+        game.MoveNext();
+        game.Current.TimeOut();
+        Assert.Equal(0, game.Complete().Points);
         game.MoveNext();
         game.Current.Skip();
 
         Assert.Equal(0, game.Complete().Points);
-        Assert.Equal(3, game.Score);
+        Assert.Equal(100, game.Score);
+        Assert.Equal(0, game.Streak);
     }
 
     [Fact]

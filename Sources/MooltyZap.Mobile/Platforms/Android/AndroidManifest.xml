@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
-	<application android:allowBackup="false" android:icon="@mipmap/appicon" android:roundIcon="@mipmap/appicon_round" android:supportsRtl="true" />
+	<application android:allowBackup="true" android:fullBackupContent="@xml/backup" android:dataExtractionRules="@xml/data_extraction" android:icon="@mipmap/appicon" android:roundIcon="@mipmap/appicon_round" android:supportsRtl="true" />
 	<uses-permission android:name="android.permission.USE_BIOMETRIC" tools:node="remove" />
 	<uses-permission android:name="android.permission.USE_FINGERPRINT" tools:node="remove" />
 </manifest>

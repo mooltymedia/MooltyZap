@@ -70,7 +70,7 @@ public sealed class ViewModelTests : IDisposable
     }
 
     [Fact]
-    public async Task ThreeMistakes_CloseTheRoundWithoutLosingPoints()
+    public async Task ThreeMistakes_CloseTheRoundWithoutPoints()
     {
         var main = await CreateWithProfileAsync();
         var game = main.Game;
@@ -99,6 +99,7 @@ public sealed class ViewModelTests : IDisposable
         var game = main.Game;
         await main.PlayAsync();
 
+        Assert.Equal("+150", game.GainLabel);
         for (var second = 0; second < 29; second++)
         {
             await game.TickAsync();
@@ -106,6 +107,7 @@ public sealed class ViewModelTests : IDisposable
 
         Assert.Equal(1, game.SecondsLeft);
         Assert.True(game.IsUrgent);
+        Assert.Equal("+100", game.GainLabel);
         Assert.Null(game.Card);
 
         await game.TickAsync();
@@ -116,7 +118,7 @@ public sealed class ViewModelTests : IDisposable
     }
 
     [Fact]
-    public async Task AChild_HasNoClockAndNoPenalty()
+    public async Task AChild_HasNoClockAndAFixedGain()
     {
         var main = await CreateWithProfileAsync(isChild: true);
         var game = main.Game;
@@ -129,7 +131,7 @@ public sealed class ViewModelTests : IDisposable
 
         Assert.Null(game.Card);
         Assert.True(game.IsChild);
-        Assert.Empty(game.PenaltyLabel);
+        Assert.Equal("+100", game.GainLabel);
     }
 
     [Fact]

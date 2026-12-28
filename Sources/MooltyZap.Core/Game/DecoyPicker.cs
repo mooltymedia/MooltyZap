@@ -6,8 +6,6 @@ namespace MooltyZap.Core.Game;
 
 public static class DecoyPicker
 {
-    public const int MaxWords = 22;
-
     private const int CandidateCount = 14;
     private const int ThemeWeight = 12;
     private const int DirectorWeight = 14;
@@ -18,35 +16,45 @@ public static class DecoyPicker
     public static IReadOnlyList<Movie> Pick(
         Movie movie,
         IReadOnlyList<Movie> pool,
-        int count,
+        CloudSize size,
         AppLanguage language,
         Random random)
     {
         ArgumentNullException.ThrowIfNull(movie);
         ArgumentNullException.ThrowIfNull(pool);
+        ArgumentNullException.ThrowIfNull(size);
         ArgumentNullException.ThrowIfNull(language);
         ArgumentNullException.ThrowIfNull(random);
 
         var culture = CultureInfo.GetCultureInfo(language.CultureName);
         var answer = Split(movie);
-        var budget = MaxWords - answer.Count;
+        IReadOnlyList<IReadOnlyList<string>> accepted =
+            [.. movie.ShortTitlesIn(language.Code).Select(title => TitleWords.Split(title, culture)).Prepend(answer).Select(words => TitleWords.Main(words, culture))];
+        var budget = size.MaxWordsFor(answer.Count) - answer.Count;
+        var missing = size.MinWords - answer.Count;
 
         var candidates = pool
             .Where(other => other.Id != movie.Id && !movie.IsFromTheSameSagaAs(other))
             .Select(other => (Movie: other, Words: Split(other)))
-            .Where(other => !TitleWords.AreSame(other.Words, answer))
+            .Where(other => !accepted.Any(words => TitleWords.AreSame(TitleWords.Main(other.Words, culture), words)))
             .OrderByDescending(other => Similarity(movie, other.Movie))
             .ThenBy(other => other.Movie.Id, StringComparer.Ordinal)
             .ToList();
 
         var decoys = new List<Movie>();
-        while (decoys.Count < count)
+        while (decoys.Count < size.MinDecoys || (missing > 0 && decoys.Count < CloudSize.MaxDecoys))
         {
-            var remaining = count - decoys.Count;
-            var closest = candidates
-                .Where(other => other.Words.Count <= Math.Max(budget - (remaining - 1), 1))
-                .Take(CandidateCount)
-                .ToArray();
+            var remaining = Math.Max(size.MinDecoys - decoys.Count, 1);
+            var fitting = candidates.Where(other => other.Words.Count <= budget - (remaining - 1)).ToList();
+            var shortest = (int)Math.Ceiling((double)missing / (CloudSize.MaxDecoys - decoys.Count));
+            var preferred = decoys.Count == 0
+                ? fitting.Where(other => Math.Abs(other.Words.Count - answer.Count) <= 1)
+                : fitting.Where(other => other.Words.Count >= shortest);
+            var closest = preferred.Take(CandidateCount).ToArray();
+            if (closest.Length == 0)
+            {
+                closest = [.. fitting.Take(CandidateCount)];
+            }
 
             if (closest.Length == 0)
             {
@@ -57,6 +65,7 @@ public static class DecoyPicker
             decoys.Add(decoy.Movie);
             candidates.Remove(decoy);
             budget -= decoy.Words.Count;
+            missing -= decoy.Words.Count;
         }
 
         return decoys;

@@ -1,5 +1,6 @@
 using System.Globalization;
 using MooltyZap.Core.Catalog;
+using MooltyZap.Core.Game;
 
 namespace MooltyZap.Core.Localization;
 
@@ -28,7 +29,32 @@ public static class TextFormat
 
     public static string Attempts(int count) => Count(count, Strings.Count_Attempts_One, Strings.Count_Attempts_Other);
 
-    public static string Gain(int points) => points > 0 ? Fill("+{0}", points) : Fill("{0}", points);
+    public static string Gain(int points) => points > 0 ? Fill("+{0:N0}", points) : Fill("{0:N0}", points);
+
+    public static string Multiplier(int percent) => Fill("×{0:0.#}", percent / 100.0);
+
+    public static string Breakdown(RoundGain gain, int attempts)
+    {
+        ArgumentNullException.ThrowIfNull(gain);
+
+        List<string> parts = [Fill(Strings.Gain_Movie, gain.Base)];
+        if (gain.Speed > 0)
+        {
+            parts.Add(Fill(Strings.Gain_Speed, gain.Speed));
+        }
+
+        if (gain.AttemptPercent < 100)
+        {
+            parts.Add(Fill(Strings.Gain_Attempt, attempts, Multiplier(gain.AttemptPercent)));
+        }
+
+        if (gain.StreakPercent > 100)
+        {
+            parts.Add(Fill(Strings.Gain_Streak, Multiplier(gain.StreakPercent)));
+        }
+
+        return string.Join("  ·  ", parts);
+    }
 
     public static string Level(int stars) => stars switch
     {

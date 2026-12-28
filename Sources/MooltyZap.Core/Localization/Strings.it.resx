@@ -45,6 +45,9 @@
   <data name="About_Privacy" xml:space="preserve">
     <value>I tuoi profili e punteggi restano su questo dispositivo e non vengono mai inviati.</value>
   </data>
+  <data name="About_PrivacyAndroid" xml:space="preserve">
+    <value>I tuoi profili e punteggi restano su questo dispositivo. Se il backup del telefono è attivo, anche il tuo account Google ne conserva una copia, per ridarteli dopo una reinstallazione.</value>
+  </data>
   <data name="About_Tmdb" xml:space="preserve">
     <value>Questo prodotto usa TMDB e le API di TMDB, ma non è sostenuto, certificato o approvato in alcun modo da TMDB.</value>
   </data>
@@ -79,10 +82,10 @@
     <value>{0} tentativi</value>
   </data>
   <data name="Count_Points_One" xml:space="preserve">
-    <value>{0} pt</value>
+    <value>{0:N0} pt</value>
   </data>
   <data name="Count_Points_Other" xml:space="preserve">
-    <value>{0} pt</value>
+    <value>{0:N0} pt</value>
   </data>
   <data name="Game_Clear" xml:space="preserve">
     <value>Cancella</value>
@@ -112,7 +115,7 @@
     <value>Salta</value>
   </data>
   <data name="Game_Streak" xml:space="preserve">
-    <value>Serie di {0}</value>
+    <value>Serie {0}  ·  {1}</value>
   </data>
   <data name="Game_Submit" xml:space="preserve">
     <value>Conferma</value>
@@ -139,7 +142,7 @@
     <value>Bambino</value>
   </data>
   <data name="Profile_ChildHint" xml:space="preserve">
-    <value>Film per bambini, senza cronometro e senza perdere punti.</value>
+    <value>Film per bambini, senza cronometro e con meno parole.</value>
   </data>
   <data name="Profile_ChildLabel" xml:space="preserve">
     <value>Profilo bambino</value>
@@ -311,5 +314,17 @@
   </data>
   <data name="Update_StillRunning" xml:space="preserve">
     <value>la versione precedente di MooltyZap è ancora aperta</value>
+  </data>
+  <data name="Gain_Movie" xml:space="preserve">
+    <value>Film {0}</value>
+  </data>
+  <data name="Gain_Speed" xml:space="preserve">
+    <value>Velocità +{0}</value>
+  </data>
+  <data name="Gain_Attempt" xml:space="preserve">
+    <value>Tentativo {0} {1}</value>
+  </data>
+  <data name="Gain_Streak" xml:space="preserve">
+    <value>Serie {0}</value>
   </data>
 </root>

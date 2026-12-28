@@ -45,6 +45,9 @@
   <data name="About_Privacy" xml:space="preserve">
     <value>Your profiles and scores stay on this device and are never sent anywhere.</value>
   </data>
+  <data name="About_PrivacyAndroid" xml:space="preserve">
+    <value>Your profiles and scores stay on this device. If your phone's backup is turned on, your Google Account also keeps a copy, so you get them back after reinstalling.</value>
+  </data>
   <data name="About_Tmdb" xml:space="preserve">
     <value>This product uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.</value>
   </data>
@@ -79,10 +82,10 @@
     <value>{0} tries</value>
   </data>
   <data name="Count_Points_One" xml:space="preserve">
-    <value>{0} pt</value>
+    <value>{0:N0} pt</value>
   </data>
   <data name="Count_Points_Other" xml:space="preserve">
-    <value>{0} pts</value>
+    <value>{0:N0} pts</value>
   </data>
   <data name="Game_Clear" xml:space="preserve">
     <value>Clear</value>
@@ -112,7 +115,7 @@
     <value>Skip</value>
   </data>
   <data name="Game_Streak" xml:space="preserve">
-    <value>Streak of {0}</value>
+    <value>Streak {0}  ·  {1}</value>
   </data>
   <data name="Game_Submit" xml:space="preserve">
     <value>Submit</value>
@@ -139,7 +142,7 @@
     <value>Child</value>
   </data>
   <data name="Profile_ChildHint" xml:space="preserve">
-    <value>Family films, no timer and no lost points.</value>
+    <value>Family films, no timer and fewer words.</value>
   </data>
   <data name="Profile_ChildLabel" xml:space="preserve">
     <value>Child profile</value>
@@ -311,5 +314,17 @@
   </data>
   <data name="Update_StillRunning" xml:space="preserve">
     <value>the previous version of MooltyZap is still open</value>
+  </data>
+  <data name="Gain_Movie" xml:space="preserve">
+    <value>Film {0}</value>
+  </data>
+  <data name="Gain_Speed" xml:space="preserve">
+    <value>Speed +{0}</value>
+  </data>
+  <data name="Gain_Attempt" xml:space="preserve">
+    <value>Try {0} {1}</value>
+  </data>
+  <data name="Gain_Streak" xml:space="preserve">
+    <value>Streak {0}</value>
   </data>
 </root>

@@ -1,5 +1,13 @@
 # Historique des versions
 
+## 0.3.0 - 2026-12-28
+
+- Nuages de mots mieux équilibrés : entre 12 et 19 mots en général, un peu moins pour les enfants. Fini les nuages de deux ou trois mots.
+- Réponses acceptées plus largement : les petits mots oubliés ou en trop ("le", "la", "l'", "dans", "sur"...) ne comptent plus comme une erreur, et un titre court ou un sous-titre suffit ("Star Wars" ou "La Menace fantôme").
+- Nouveaux points : 100, 200 ou 300 selon la difficulté, un bonus de rapidité, puis un multiplicateur de série. On n'en perd plus jamais. Les anciennes parties sont converties.
+- Le bouton Valider montre les points à gagner, et la fiche du film explique le calcul.
+- Android : les profils et les scores reviennent après une réinstallation si la sauvegarde du téléphone est activée.
+
 ## 0.2.0 - 2026-12-28
 
 - Windows : MooltyZap cherche les mises à jour au lancement et propose de les installer. Les profils et les scores sont gardés. Un réglage permet de ne pas chercher.

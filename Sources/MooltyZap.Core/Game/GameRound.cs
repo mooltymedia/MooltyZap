@@ -6,9 +6,8 @@ public sealed class GameRound
 {
     private readonly GameRules _rules;
     private readonly int _streak;
-    private readonly int _score;
 
-    internal GameRound(Movie movie, int position, int stars, WordCloud cloud, GameRules rules, int streak, int score)
+    internal GameRound(Movie movie, int position, int stars, WordCloud cloud, GameRules rules, int streak)
     {
         Movie = movie;
         Position = position;
@@ -17,7 +16,6 @@ public sealed class GameRound
         AttemptsLeft = rules.AttemptCount;
         _rules = rules;
         _streak = streak;
-        _score = score;
     }
 
     public Movie Movie { get; }
@@ -32,9 +30,9 @@ public sealed class GameRound
 
     public RoundResult? Result { get; private set; }
 
-    public int PossibleGain => _rules.Gain(Stars, AttemptsLeft, _streak);
+    public RoundGain PossibleGain(int secondsLeft) => _rules.Gain(Stars, AttemptsLeft, _streak, secondsLeft);
 
-    public bool TryAnswer(IReadOnlyCollection<int> selection)
+    public bool TryAnswer(IReadOnlyCollection<int> selection, int secondsLeft = 0)
     {
         ArgumentNullException.ThrowIfNull(selection);
         EnsureIsOpen();
@@ -46,14 +44,14 @@ public sealed class GameRound
 
         if (Cloud.IsAnswer(selection))
         {
-            Finish(RoundOutcome.Found, _rules.AttemptCount - AttemptsLeft + 1, PossibleGain);
+            Finish(RoundOutcome.Found, _rules.AttemptCount - AttemptsLeft + 1, PossibleGain(secondsLeft));
             return true;
         }
 
         AttemptsLeft--;
         if (AttemptsLeft == 0)
         {
-            Finish(RoundOutcome.Failed, _rules.AttemptCount, 0);
+            Finish(RoundOutcome.Failed, _rules.AttemptCount, RoundGain.None);
         }
 
         return false;
@@ -66,11 +64,11 @@ public sealed class GameRound
     private void GiveUp(RoundOutcome outcome)
     {
         EnsureIsOpen();
-        Finish(outcome, _rules.AttemptCount - AttemptsLeft, -Math.Min(_rules.Penalty, _score));
+        Finish(outcome, _rules.AttemptCount - AttemptsLeft, RoundGain.None);
     }
 
-    private void Finish(RoundOutcome outcome, int attempts, int points) =>
-        Result = new RoundResult(Movie, Position, Stars, outcome, attempts, points);
+    private void Finish(RoundOutcome outcome, int attempts, RoundGain gain) =>
+        Result = new RoundResult(Movie, Position, Stars, outcome, attempts, gain);
 
     private void EnsureIsOpen()
     {

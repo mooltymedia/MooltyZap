@@ -184,20 +184,10 @@
                             <ColumnDefinition Width="Auto" />
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
-                        <Button Style="{StaticResource PillButton}" Padding="18,13" Command="{Binding SkipCommand}" AutomationProperties.Name="{x:Static l:Strings.Game_Skip}">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="{x:Static l:Strings.Game_Skip}" />
-                                <TextBlock Text="{Binding PenaltyLabel}" FontSize="13" FontWeight="Normal" Opacity="0.75" Margin="6,0,0,1" VerticalAlignment="Bottom"
-                                           Visibility="{Binding PenaltyLabel, Converter={StaticResource Visible}}" />
-                            </StackPanel>
-                        </Button>
-                        <Button Grid.Column="1" Margin="10,0" Padding="18,13" Style="{StaticResource PillButton}" Content="{x:Static l:Strings.Game_Clear}" Command="{Binding ClearCommand}" />
-                        <Button Grid.Column="2" Padding="10,13" Style="{StaticResource MainButton}" Command="{Binding SubmitCommand}" AutomationProperties.Name="{x:Static l:Strings.Game_Submit}">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="{x:Static l:Strings.Game_Submit}" />
-                                <TextBlock Text="{Binding GainLabel}" FontSize="13" FontWeight="SemiBold" Opacity="0.8" Margin="7,0,0,1" VerticalAlignment="Bottom" />
-                            </StackPanel>
-                        </Button>
+                        <Button Style="{StaticResource PillButton}" Padding="20,17" Content="{x:Static l:Strings.Game_Skip}" Command="{Binding SkipCommand}" />
+                        <Button Grid.Column="1" Margin="10,0" Padding="20,17" Style="{StaticResource PillButton}" Content="{x:Static l:Strings.Game_Clear}" Command="{Binding ClearCommand}" />
+                        <Button Grid.Column="2" Style="{StaticResource SubmitButton}" Content="{x:Static l:Strings.Game_Submit}" Tag="{Binding GainLabel}" Command="{Binding SubmitCommand}"
+                                AutomationProperties.Name="{x:Static l:Strings.Game_Submit}" AutomationProperties.HelpText="{Binding GainLabel}" />
                     </Grid>
                 </Grid>
             </Grid>

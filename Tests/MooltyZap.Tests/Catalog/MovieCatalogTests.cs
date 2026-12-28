@@ -48,7 +48,7 @@ public sealed class MovieCatalogTests
         var random = new Random(4);
 
         Assert.All(pool.Where(movie => movie.Saga is not null), movie => Assert.All(Enumerable.Range(0, 30), _ =>
-            Assert.DoesNotContain(DecoyPicker.Pick(movie, pool, 3, TestMovies.French, random), movie.IsFromTheSameSagaAs)));
+            Assert.DoesNotContain(DecoyPicker.Pick(movie, pool, GameRules.Standard.CloudSizeFor(3), TestMovies.French, random), movie.IsFromTheSameSagaAs)));
     }
 
     [Theory]
@@ -78,9 +78,10 @@ public sealed class MovieCatalogTests
                 var game = new GameSession([movie], pool, region, language, rules, random);
                 var cloud = game.Current.Cloud;
 
-                Assert.InRange(cloud.Words.Count, cloud.Answer.Count + 1, DecoyPicker.MaxWords);
+                var size = rules.CloudSizeFor(movie.StarsIn(region));
+                Assert.InRange(cloud.Words.Count, size.MinWords, size.MaxWordsFor(cloud.Answer.Count));
                 Assert.True(game.Current.TryAnswer(Answers.Select(cloud)));
-                Assert.Equal(movie.StarsIn(region) * 3, game.Complete().Points);
+                Assert.Equal(movie.StarsIn(region) * 100, game.Complete().Points);
             }));
         }
     }

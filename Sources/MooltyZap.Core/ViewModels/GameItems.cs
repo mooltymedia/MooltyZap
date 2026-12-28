@@ -58,6 +58,7 @@ public sealed record RoundCard(
     string Cast,
     string? Picture,
     string Points,
+    string Breakdown,
     bool IsFound,
     string NextLabel);
 

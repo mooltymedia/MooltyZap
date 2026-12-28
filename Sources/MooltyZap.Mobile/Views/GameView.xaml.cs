@@ -1,5 +1,4 @@
 using System.ComponentModel;
-using MooltyZap.Core.Localization;
 using MooltyZap.Core.ViewModels;
 using MooltyZap.Mobile.Controls;
 
@@ -87,19 +86,11 @@ public partial class GameView : ContentView
     {
         switch (e.PropertyName)
         {
-            case nameof(GameViewModel.PenaltyLabel):
-                ShowSkip();
-                break;
-            case nameof(GameViewModel.GainLabel):
-                SubmitButton.Text = $"{Strings.Game_Submit}  {_game?.GainLabel}";
-                break;
             case nameof(GameViewModel.Card) when _game?.Card is not null:
                 _ = PopInAsync(CardPopup);
                 break;
         }
     }
-
-    private void ShowSkip() => SkipButton.Text = $"{Strings.Game_Skip}  {_game?.PenaltyLabel}".TrimEnd();
 
     private async void OnTick(object? sender, EventArgs e)
     {
@@ -144,7 +135,6 @@ public partial class GameView : ContentView
 
         _timer.Stop();
         _timer.Start();
-        ShowSkip();
         if (Motion.IsEnabled)
         {
             Cloud.TranslationY = 18;
