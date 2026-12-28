@@ -10,7 +10,6 @@
                     DataContext="{Binding DataContext, RelativeSource={RelativeSource AncestorType=Window}}">
             <Button Style="{StaticResource LinkButton}" Content="{x:Static l:Strings.Nav_Scores}" Command="{Binding NavigateCommand}" CommandParameter="{x:Static vm:AppScreen.Scores}" />
             <Button Style="{StaticResource LinkButton}" Content="{x:Static l:Strings.Nav_Settings}" Command="{Binding NavigateCommand}" CommandParameter="{x:Static vm:AppScreen.Settings}" />
-            <Button Style="{StaticResource LinkButton}" Content="{x:Static l:Strings.Nav_About}" Command="{Binding OpenAboutCommand}" />
         </StackPanel>
         <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,36,0,0">
             <Image Source="/Assets/logo.png" Width="540" RenderOptions.BitmapScalingMode="HighQuality" />
@@ -67,7 +66,7 @@
             </Grid>
             <TextBlock Text="{x:Static l:Strings.Home_NoPictures}" Style="{StaticResource Hint}" HorizontalAlignment="Center" Margin="0,0,0,12"
                        Visibility="{Binding HasPictures, Converter={StaticResource Hidden}}" />
-            <ItemsControl ItemsSource="{Binding Players.Items}" ItemTemplate="{StaticResource ProfileChip}" HorizontalAlignment="Center" Focusable="False" MaxWidth="900">
+            <ItemsControl ItemsSource="{Binding Players.Items}" ItemTemplate="{StaticResource ProfileChip}" Tag="{Binding DataContext.OpenProfileCommand, RelativeSource={RelativeSource AncestorType=Window}}" HorizontalAlignment="Center" Focusable="False" MaxWidth="900">
                 <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>
                         <c:CenteredWrapPanel Spacing="0" />

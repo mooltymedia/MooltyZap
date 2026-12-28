@@ -19,11 +19,11 @@ public partial class HomeView : ContentView
         }
     }
 
-    private void OnProfileTapped(object? sender, TappedEventArgs e)
+    private async void OnProfileTapped(object? sender, TappedEventArgs e)
     {
         if (sender is BindableObject { BindingContext: ProfileItem item } && BindingContext is MainViewModel model)
         {
-            model.Players.Select(item);
+            await model.OpenProfileCommand.ExecuteAsync(item);
         }
     }
 }

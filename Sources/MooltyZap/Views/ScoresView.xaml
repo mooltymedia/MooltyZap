@@ -26,7 +26,7 @@
         <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,20,-20,0" Padding="0,0,20,0" Focusable="False">
             <StackPanel MaxWidth="1180">
                 <TextBlock Text="{x:Static l:Strings.Nav_Scores}" Style="{StaticResource Title}" />
-                <ItemsControl ItemsSource="{Binding Players.Items}" ItemTemplate="{StaticResource ProfileChip}" Margin="-6,12,0,18" Focusable="False">
+                <ItemsControl ItemsSource="{Binding Players.Items}" ItemTemplate="{StaticResource ProfileChip}" Tag="{Binding Players.SelectCommand}" Margin="-6,12,0,18" Focusable="False">
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate>
                             <WrapPanel />

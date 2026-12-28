@@ -109,6 +109,19 @@ public partial class MainViewModel : ObservableObject
     }
 
     [RelayCommand]
+    public async Task OpenProfileAsync(ProfileItem? item)
+    {
+        if (item is { IsActive: false })
+        {
+            Players.Select(item);
+        }
+        else if (item is not null)
+        {
+            await NavigateAsync(AppScreen.Settings);
+        }
+    }
+
+    [RelayCommand]
     public void OpenAbout() => IsAboutVisible = true;
 
     [RelayCommand]

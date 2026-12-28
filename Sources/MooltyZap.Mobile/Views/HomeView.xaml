@@ -11,7 +11,6 @@
         <HorizontalStackLayout HorizontalOptions="Center" Margin="0,6,0,0">
             <Button Style="{StaticResource LinkButton}" Text="{x:Static l:Strings.Nav_Scores}" Command="{Binding NavigateCommand}" CommandParameter="{x:Static vm:AppScreen.Scores}" />
             <Button Style="{StaticResource LinkButton}" Text="{x:Static l:Strings.Nav_Settings}" Command="{Binding NavigateCommand}" CommandParameter="{x:Static vm:AppScreen.Settings}" />
-            <Button Style="{StaticResource LinkButton}" Text="{x:Static l:Strings.Nav_About}" Command="{Binding OpenAboutCommand}" />
         </HorizontalStackLayout>
         <ScrollView Grid.Row="1">
             <VerticalStackLayout VerticalOptions="Center" Padding="18,0,18,24" Spacing="10">
@@ -58,6 +57,7 @@
                                         <Label Text="{Binding Name}" FontAttributes="Bold" FontSize="15" />
                                         <Label Text="{Binding Description}" Style="{StaticResource Hint}" FontSize="12" />
                                     </VerticalStackLayout>
+                                    <Path Data="M1,1 L7,7 L1,13" Stroke="{StaticResource Soft}" StrokeThickness="2" StrokeLineCap="Round" StrokeLineJoin="Round" WidthRequest="8" HeightRequest="14" VerticalOptions="Center" IsVisible="{Binding IsActive}" />
                                 </HorizontalStackLayout>
                             </Border>
                         </DataTemplate>

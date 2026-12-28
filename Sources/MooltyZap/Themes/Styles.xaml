@@ -389,7 +389,7 @@
 
     <DataTemplate x:Key="ProfileChip">
         <Button Style="{StaticResource PlainButton}" Margin="6"
-                Command="{Binding DataContext.Players.SelectCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                Command="{Binding Tag, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                 CommandParameter="{Binding}" AutomationProperties.Name="{Binding Name}">
             <Border x:Name="Frame" Background="{StaticResource Glass}" BorderBrush="Transparent" BorderThickness="2" CornerRadius="30" Padding="8,8,20,8">
                 <StackPanel Orientation="Horizontal">

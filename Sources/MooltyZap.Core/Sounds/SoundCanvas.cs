@@ -113,19 +113,6 @@ internal sealed class SoundCanvas(int durationMilliseconds)
         }
     }
 
-    public void Heartbeat(int start, double gain)
-    {
-        foreach (var (offset, level) in new[] { (0, 1.0), (190, 0.65) })
-        {
-            Render(start + offset, 420, 0, (_, time) =>
-            {
-                var turn = 2 * Math.PI * ((56 * time) + (0.9 * (1 - Math.Exp(-time * 30))));
-                return (Math.Sin(turn) + (0.45 * Math.Sin(turn * 2)) + (0.18 * Math.Sin(turn * 3)))
-                    * Math.Min(1, time / 0.008) * Math.Exp(-time / 0.085) * gain * level;
-            });
-        }
-    }
-
     public void Cymbal(int start, int duration, double gain, bool isSwell)
     {
         foreach (var pan in new[] { -0.7, 0.7 })
@@ -144,25 +131,6 @@ internal sealed class SoundCanvas(int durationMilliseconds)
                     : Math.Min(1, time / 0.002) * ((0.6 * Math.Exp(-time / 0.12)) + (0.4 * Math.Exp(-time / (duration / 4500.0)))) * Smooth((1 - progress) / 0.3);
                 return smoothed * envelope * gain;
             });
-        }
-    }
-
-    public void Whoosh(int start, int duration, double fromFrequency, double toFrequency, double gain, double fromPan = 0, double toPan = 0)
-    {
-        double low = 0;
-        double band = 0;
-        var first = ToSample(start);
-        var count = ToSample(duration);
-        for (var index = 0; index < count && first + index < _left.Length; index++)
-        {
-            var progress = (double)index / count;
-            var frequency = fromFrequency * Math.Pow(toFrequency / fromFrequency, progress);
-            var tuning = 2 * Math.Sin(Math.PI * frequency / Rate);
-            low += tuning * band;
-            var high = ((_random.NextDouble() * 2) - 1) - low - (0.9 * band);
-            band += tuning * high;
-            var envelope = Math.Pow(Math.Sin(Math.PI * progress), 2);
-            Mix(first + index, band * envelope * gain, fromPan + ((toPan - fromPan) * progress));
         }
     }
 
@@ -212,6 +180,22 @@ internal sealed class SoundCanvas(int durationMilliseconds)
             return hammer * Math.Exp(-time / 0.007) * gain * 0.35;
         });
     }
+
+    public void Bell(double frequency, int start) =>
+        Render(start, 1500, 0, (_, time) =>
+            Math.Min(1, time / 0.003)
+            * ((Math.Sin(2 * Math.PI * frequency * time) * Math.Exp(-time * 6)) + (0.3 * Math.Sin(8 * Math.PI * frequency * time) * Math.Exp(-time * 20))));
+
+    public void Click(double frequency, int start) =>
+        Render(start, 200, 0, (_, time) =>
+            Math.Min(1, time / 0.003) * Math.Sin(2 * Math.PI * frequency * time) * Math.Exp(-time * 42));
+
+    public void Buzz(double frequency, int start) =>
+        Render(start, 600, 0, (_, time) =>
+        {
+            var phase = 2 * Math.PI * frequency * time;
+            return Math.Min(1, time / 0.003) * (Math.Sin(phase) + (Math.Sin(3 * phase) / 3) + (Math.Sin(5 * phase) / 5)) * Math.Exp(-time * 11);
+        });
 
     public void Boom(int start, double gain) =>
         Render(start, 1500, 0, (_, time) =>
@@ -279,11 +263,5 @@ internal sealed class SoundCanvas(int durationMilliseconds)
             _left[first + index] += (float)(value * leftLevel);
             _right[first + index] += (float)(value * rightLevel);
         }
-    }
-
-    private void Mix(int index, double value, double pan)
-    {
-        _left[index] += (float)(value * Math.Sqrt((1 - pan) / 2));
-        _right[index] += (float)(value * Math.Sqrt((1 + pan) / 2));
     }
 }

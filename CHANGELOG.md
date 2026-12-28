@@ -1,5 +1,11 @@
 # Historique des versions
 
+## 1.0.3 - 2026-12-28
+
+- Nouveaux sons : les clochettes et les petits clics du début reviennent, l'orchestre est gardé pour les séries, le temps écoulé et le bilan.
+- Sur l'accueil, toucher la carte du profil choisi ouvre les réglages.
+- "À propos" se trouve maintenant uniquement dans les réglages.
+
 ## 1.0.2 - 2026-12-28
 
 - Fermer complètement l'application pendant une image ne protège plus la cote : l'image compte comme passée au lancement suivant.

@@ -5,18 +5,11 @@ public static class SoundSynthesizer
     public const int SampleRate = 44100;
     public const int ChannelCount = 2;
 
-    private static readonly (int Low, int High)[] WordNotes =
-    [
-        (50, 66), (57, 69), (54, 62), (57, 66),
-        (47, 66), (54, 62), (50, 59), (54, 66),
-        (55, 67), (50, 62), (47, 59), (55, 62),
-        (52, 64), (57, 61), (52, 69), (57, 64),
-    ];
+    private const double Bright = 14000;
+
+    private static readonly int[] WordNotes = [76, 79, 74, 72, 81];
 
     private static readonly int[] Roots = [38, 36];
-    private static readonly int[] ClockMotif = [0, 7, 8, 7];
-    private static readonly int[] RiseNotes = [24, 28, 31, 36];
-
     private static readonly (int[] Notes, int Melody) Sixth = ([-4, 8, 20, 24, 27], 32);
     private static readonly (int[] Notes, int Melody) Seventh = ([-2, 10, 17, 22, 26], 34);
     private static readonly (int[] Notes, int Melody) Triumph = ([0, 12, 19, 24, 28], 36);
@@ -24,8 +17,7 @@ public static class SoundSynthesizer
     public static int GetVariantCount(SoundEffect effect) => effect switch
     {
         SoundEffect.Word => WordNotes.Length,
-        SoundEffect.Clock => ClockMotif.Length,
-        SoundEffect.Found or SoundEffect.Streak or SoundEffect.Finish => Roots.Length,
+        SoundEffect.Finish => Roots.Length,
         _ => 1,
     };
 
@@ -37,10 +29,10 @@ public static class SoundSynthesizer
         return effect switch
         {
             SoundEffect.Word => CreateWord(variant),
-            SoundEffect.Found => CreateFound(Roots[variant]),
-            SoundEffect.Streak => CreateStreak(Roots[variant]),
+            SoundEffect.Found => CreateFound(),
+            SoundEffect.Streak => CreateStreak(),
             SoundEffect.Mistake => CreateMistake(),
-            SoundEffect.Clock => CreateClock(variant),
+            SoundEffect.Clock => CreateClock(),
             SoundEffect.TimedOut => CreateTimedOut(),
             SoundEffect.Skip => CreateSkip(),
             SoundEffect.Finish => CreateFinish(Roots[variant]),
@@ -52,34 +44,32 @@ public static class SoundSynthesizer
 
     private static float[] CreateWord(int variant)
     {
-        var (low, high) = WordNotes[variant];
-        var canvas = new SoundCanvas(1100);
-        canvas.Piano(Note(low), 0, 0.22, 0.5);
-        canvas.Piano(Note(high), 60, 0.26, 0.45);
-        return canvas.Finish(0.13, 0.3, 850);
+        var canvas = new SoundCanvas(340);
+        canvas.Click(Note(WordNotes[variant]), 0);
+        return canvas.Finish(0.2, 0, Bright);
     }
 
     private static float[] CreateSkip()
     {
-        var canvas = new SoundCanvas(480);
-        canvas.Whoosh(0, 320, 900, 350, 0.6, -0.4, 0.4);
-        return canvas.Finish(0.11, 0.25, 1400);
+        var canvas = new SoundCanvas(420);
+        canvas.Click(330, 0);
+        canvas.Click(262, 80);
+        return canvas.Finish(0.22, 0, Bright);
     }
 
     private static float[] CreateMistake()
     {
-        var canvas = new SoundCanvas(900);
-        canvas.Piano(Note(57), 0, 0.35, 0.4);
-        canvas.Piano(Note(50), 110, 0.4, 0.5);
-        return canvas.Finish(0.18, 0.3, 1400);
+        var canvas = new SoundCanvas(700);
+        canvas.Buzz(170, 0);
+        canvas.Buzz(120, 130);
+        return canvas.Finish(0.3, 0, Bright);
     }
 
-    private static float[] CreateClock(int variant)
+    private static float[] CreateClock()
     {
-        var canvas = new SoundCanvas(900);
-        canvas.Heartbeat(0, 0.4);
-        canvas.Piano(Note(62 + ClockMotif[variant]), 0, 0.2, 0.4);
-        return canvas.Finish(0.14, 0.25, 1100);
+        var canvas = new SoundCanvas(340);
+        canvas.Click(Note(84), 0);
+        return canvas.Finish(0.14, 0, Bright);
     }
 
     private static float[] CreateTimedOut()
@@ -92,28 +82,44 @@ public static class SoundSynthesizer
         return canvas.Finish(0.22, 0.35, 1400);
     }
 
-    private static float[] CreateFound(int root)
+    private static float[] CreateFound()
     {
-        const int arrival = 270;
-        var canvas = new SoundCanvas(2200);
-        AddRise(canvas, root, 65);
-        canvas.Piano(Note(root + 12), arrival, 0.5, 1.2);
-        canvas.Ensemble(Instrument.Strings, [Note(root + 12), Note(root + 24), Note(root + 31), Note(root + 28)], arrival, 1100, 0.34, 90, 800);
-        return canvas.Finish(0.26, 0.4, 2200, true);
+        var canvas = new SoundCanvas(1300);
+        AddBells(canvas, [72, 76, 79, 84], 70);
+        return canvas.Finish(0.38, 0.12, Bright);
     }
 
-    private static float[] CreateStreak(int root)
+    private static float[] CreateStreak()
     {
-        const int arrival = 300;
-        var canvas = new SoundCanvas(3000);
-        AddRise(canvas, root, 75);
-        canvas.Piano(Note(root), arrival, 0.6, 1.8);
-        canvas.Ensemble(Instrument.Brass, [Note(root + 12), Note(root + 19), Note(root + 24), Note(root + 28)], arrival, 1500, 0.34, 70, 1000);
-        canvas.Ensemble(Instrument.Strings, [Note(root + 12), Note(root + 24), Note(root + 31), Note(root + 28)], arrival, 1700, 0.42, 110, 1100);
-        canvas.Ensemble(Instrument.Choir, [Note(root + 24), Note(root + 28), Note(root + 31)], arrival, 1700, 0.24, 140, 1100);
-        canvas.Timpani(Note(root), arrival, 0.5);
-        canvas.Cymbal(arrival, 1800, 0.06, false);
-        return canvas.Finish(0.34, 0.45, 2400, true);
+        const int duration = 2800;
+        const int arrival = 340;
+        const int root = 36;
+        var bells = new SoundCanvas(duration);
+        AddBells(bells, [79, 84, 88, 91], 60);
+        bells.Bell(Note(88), 270);
+        bells.Bell(Note(91), arrival);
+
+        var orchestra = new SoundCanvas(duration);
+        orchestra.Piano(Note(root), arrival, 0.6, 1.8);
+        orchestra.Ensemble(Instrument.Brass, [Note(root + 12), Note(root + 19), Note(root + 24), Note(root + 28)], arrival, 1400, 0.3, 70, 1000);
+        orchestra.Ensemble(Instrument.Strings, [Note(root + 12), Note(root + 24), Note(root + 31), Note(root + 28)], arrival, 1600, 0.42, 110, 1100);
+        orchestra.Timpani(Note(root), arrival, 0.5);
+
+        var samples = orchestra.Finish(0.24, 0.4, 2400, true);
+        foreach (var (index, sample) in bells.Finish(0.24, 0.15, Bright).Index())
+        {
+            samples[index] += sample;
+        }
+
+        return samples;
+    }
+
+    private static void AddBells(SoundCanvas canvas, int[] notes, int step)
+    {
+        foreach (var (index, note) in notes.Index())
+        {
+            canvas.Bell(Note(note), index * step);
+        }
     }
 
     private static float[] CreateFinish(int root)
@@ -129,14 +135,6 @@ public static class SoundSynthesizer
         canvas.Boom(arrival, 0.3);
         canvas.Cymbal(arrival, 2200, 0.07, false);
         return canvas.Finish(0.38, 0.45, 2400, true);
-    }
-
-    private static void AddRise(SoundCanvas canvas, int root, int step)
-    {
-        foreach (var (index, note) in RiseNotes.Index())
-        {
-            canvas.Piano(Note(root + note), index * step, 0.35 + (0.08 * index), 1.2);
-        }
     }
 
     private static void AddChord(SoundCanvas canvas, int root, (int[] Notes, int Melody) chord, int start, int duration, double power)

@@ -354,6 +354,22 @@ public sealed class ViewModelTests : IDisposable
     }
 
     [Fact]
+    public async Task ProfileCard_ChoosesTheProfileThenOpensTheSettings()
+    {
+        var main = await CreateWithProfileAsync();
+        main.Settings.AddCommand.Execute(null);
+        await AddProfileAsync(main, "Sam");
+        var other = main.Players.Items.Single(item => !item.IsActive);
+
+        await main.OpenProfileAsync(other);
+        Assert.Equal(AppScreen.Home, main.Screen);
+        Assert.True(other.IsActive);
+
+        await main.OpenProfileAsync(other);
+        Assert.Equal(AppScreen.Settings, main.Screen);
+    }
+
+    [Fact]
     public async Task AChild_HasNoRating()
     {
         var main = await CreateWithProfileAsync(isChild: true);
