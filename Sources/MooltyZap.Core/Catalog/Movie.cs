@@ -10,6 +10,10 @@ public sealed record Movie
 
     public required LocalizedText Title { get; init; }
 
+    public IReadOnlyDictionary<string, IReadOnlyList<string>> ShortTitles { get; init; } = new Dictionary<string, IReadOnlyList<string>>();
+
+    public string? Saga { get; init; }
+
     public required int Year { get; init; }
 
     public required IReadOnlyList<string> Directors { get; init; }
@@ -25,6 +29,11 @@ public sealed record Movie
     public required IReadOnlyList<string> Themes { get; init; }
 
     public bool IsForChildren => Themes.Contains(ChildTheme, StringComparer.Ordinal);
+
+    public IReadOnlyList<string> ShortTitlesIn(string language) =>
+        ShortTitles.TryGetValue(language, out var titles) ? titles : [];
+
+    public bool IsFromTheSameSagaAs(Movie other) => Saga is not null && Saga == other?.Saga;
 
     public int StarsIn(string region)
     {

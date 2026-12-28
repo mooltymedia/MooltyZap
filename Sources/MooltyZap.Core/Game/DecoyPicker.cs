@@ -32,7 +32,7 @@ public static class DecoyPicker
         var budget = MaxWords - answer.Count;
 
         var candidates = pool
-            .Where(other => other.Id != movie.Id)
+            .Where(other => other.Id != movie.Id && !movie.IsFromTheSameSagaAs(other))
             .Select(other => (Movie: other, Words: Split(other)))
             .Where(other => !TitleWords.AreSame(other.Words, answer))
             .OrderByDescending(other => Similarity(movie, other.Movie))

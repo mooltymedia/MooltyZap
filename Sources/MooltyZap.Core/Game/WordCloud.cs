@@ -6,10 +6,16 @@ namespace MooltyZap.Core.Game;
 
 public sealed class WordCloud
 {
-    public WordCloud(IReadOnlyList<string> answer, IReadOnlyList<string> words)
+    private readonly IReadOnlyList<IReadOnlyList<string>> _sufficient;
+
+    public WordCloud(
+        IReadOnlyList<string> answer,
+        IReadOnlyList<string> words,
+        IReadOnlyList<IReadOnlyList<string>>? sufficient = null)
     {
         Answer = answer;
         Words = words;
+        _sufficient = sufficient ?? [answer];
     }
 
     public IReadOnlyList<string> Answer { get; }
@@ -20,7 +26,8 @@ public sealed class WordCloud
     {
         ArgumentNullException.ThrowIfNull(selection);
 
-        return TitleWords.AreSame(selection.Distinct().Select(index => Words[index]), Answer);
+        var chosen = selection.Distinct().Select(index => Words[index]).ToArray();
+        return TitleWords.Contains(Answer, chosen) && _sufficient.Any(words => TitleWords.Contains(chosen, words));
     }
 
     public IReadOnlyList<string> Compose(IEnumerable<int> selection)
@@ -30,7 +37,11 @@ public sealed class WordCloud
         return [.. selection.Distinct().Order().Select(index => Words[index])];
     }
 
-    public static WordCloud Mix(IReadOnlyList<string> answer, IReadOnlyList<IReadOnlyList<string>> others, Random random)
+    public static WordCloud Mix(
+        IReadOnlyList<string> answer,
+        IReadOnlyList<IReadOnlyList<string>> others,
+        Random random,
+        IReadOnlyList<IReadOnlyList<string>>? sufficient = null)
     {
         ArgumentNullException.ThrowIfNull(answer);
         ArgumentNullException.ThrowIfNull(others);
@@ -41,7 +52,7 @@ public sealed class WordCloud
         random.Shuffle(order);
 
         var positions = new int[titles.Count];
-        return new WordCloud(answer, [.. order.Select(title => titles[title][positions[title]++])]);
+        return new WordCloud(answer, [.. order.Select(title => titles[title][positions[title]++])], sufficient);
     }
 
     public static WordCloud For(Movie movie, IReadOnlyList<Movie> others, AppLanguage language, Random random)
@@ -51,8 +62,12 @@ public sealed class WordCloud
         ArgumentNullException.ThrowIfNull(language);
 
         var culture = CultureInfo.GetCultureInfo(language.CultureName);
-        return Mix(Split(movie), [.. others.Select(Split)], random);
+        var title = movie.Title.In(language.Code);
+        IReadOnlyList<IReadOnlyList<string>> sufficient =
+            [.. movie.ShortTitlesIn(language.Code).Prepend(title).Select(text => TitleWords.Main(Split(text), culture))];
 
-        IReadOnlyList<string> Split(Movie item) => TitleWords.Split(item.Title.In(language.Code), culture);
+        return Mix(Split(title), [.. others.Select(other => Split(other.Title.In(language.Code)))], random, sufficient);
+
+        IReadOnlyList<string> Split(string text) => TitleWords.Split(text, culture);
     }
 }

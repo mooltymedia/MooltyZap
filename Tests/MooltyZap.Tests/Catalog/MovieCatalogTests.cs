@@ -30,6 +30,27 @@ public sealed class MovieCatalogTests
         });
     });
 
+    [Fact]
+    public void EveryShortTitle_IsMadeOfWordsOfTheTitle() => Assert.All(Catalog.Movies, movie =>
+        Assert.All(movie.ShortTitles, item =>
+        {
+            var culture = CultureInfo.GetCultureInfo(AppLanguages.FromCode(item.Key).CultureName);
+            var words = TitleWords.Split(movie.Title[item.Key], culture);
+
+            Assert.NotEmpty(item.Value);
+            Assert.All(item.Value, title => Assert.True(TitleWords.Contains(words, TitleWords.Split(title, culture)), $"{movie.Id} {title}"));
+        }));
+
+    [Fact]
+    public void Decoys_NeverComeFromTheSameSaga()
+    {
+        var pool = Catalog.For(MovieRegions.World, forChildren: false);
+        var random = new Random(4);
+
+        Assert.All(pool.Where(movie => movie.Saga is not null), movie => Assert.All(Enumerable.Range(0, 30), _ =>
+            Assert.DoesNotContain(DecoyPicker.Pick(movie, pool, 3, TestMovies.French, random), movie.IsFromTheSameSagaAs)));
+    }
+
     [Theory]
     [MemberData(nameof(Regions))]
     public void EveryRegion_HasEnoughMovies(string region)

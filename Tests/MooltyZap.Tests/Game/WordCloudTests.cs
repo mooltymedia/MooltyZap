@@ -1,4 +1,6 @@
+using MooltyZap.Core.Catalog;
 using MooltyZap.Core.Game;
+using MooltyZap.Core.Localization;
 
 namespace MooltyZap.Tests.Game;
 
@@ -30,6 +32,39 @@ public sealed class WordCloudTests
         Assert.False(cloud.IsAnswer([0, 1]));
         Assert.False(cloud.IsAnswer([0, 2, 3]));
         Assert.False(cloud.IsAnswer([2]));
+    }
+
+    [Theory]
+    [InlineData("Q165713", "fr", "STAR WARS", true)]
+    [InlineData("Q165713", "fr", "STAR WARS ÉPISODE I LA MENACE FANTÔME", true)]
+    [InlineData("Q165713", "fr", "STAR WARS MENACE FANTÔME", true)]
+    [InlineData("Q165713", "fr", "STAR", false)]
+    [InlineData("Q165713", "fr", "MENACE FANTÔME", false)]
+    [InlineData("Q165713", "fr", "STAR WARS INTRUS", false)]
+    [InlineData("Q165713", "de", "STAR WARS", true)]
+    [InlineData("Q102438", "fr", "HARRY POTTER", true)]
+    [InlineData("Q102438", "it", "HARRY POTTER", true)]
+    [InlineData("Q127367", "fr", "SEIGNEUR ANNEAUX", true)]
+    [InlineData("Q109331", "en", "BACK TO THE FUTURE", true)]
+    [InlineData("Q221202", "fr", "MAMAN J' AI RATÉ L' AVION", true)]
+    [InlineData("Q41483", "fr", "BON BRUTE TRUAND", true)]
+    [InlineData("Q41483", "fr", "LE BON", false)]
+    [InlineData("Q1741232", "en", "MISSION", false)]
+    [InlineData("Q25136484", "en", "IT", true)]
+    public void IsAnswer_AcceptsAShortTitle(string id, string code, string words, bool expected)
+    {
+        var movie = MovieCatalog.Embedded.Movies.Single(item => item.Id == id);
+        var intruder = TestMovies.Create("intrus", "Intrus");
+        var cloud = WordCloud.For(movie, [intruder], AppLanguages.FromCode(code), new Random(1));
+        var available = cloud.Words.Index().ToList();
+        var selection = words.Split(' ').Select(word =>
+        {
+            var item = available.First(candidate => candidate.Item == word);
+            available.Remove(item);
+            return item.Index;
+        });
+
+        Assert.Equal(expected, cloud.IsAnswer([.. selection]));
     }
 
     [Fact]

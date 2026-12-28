@@ -48,7 +48,7 @@
                     <ColumnDefinition Width="40" />
                     <ColumnDefinition Width="*" MinWidth="380" />
                 </Grid.ColumnDefinitions>
-                <Grid x:Name="Scene" HorizontalAlignment="Center" VerticalAlignment="Top" RenderTransformOrigin="0.5,0.5" Margin="0,8,16,0">
+                <Grid x:Name="Scene" HorizontalAlignment="Center" VerticalAlignment="Top" RenderTransformOrigin="0.5,0.5" Margin="0,46,16,0">
                     <Border Background="#0A0909" CornerRadius="22">
                         <Border.Effect>
                             <DropShadowEffect BlurRadius="60" ShadowDepth="22" Direction="270" Opacity="0.55" />
