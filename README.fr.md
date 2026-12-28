@@ -10,7 +10,7 @@
 
 Les mots du titre sont sous tes yeux, mélangés à ceux d'autres films.<br>Tu as trente secondes et trois essais.
 
-**[Jouer dans ton navigateur](https://mooltyzap.mooltymedia.com/)** · [Confidentialité](https://mooltyzap.mooltymedia.com/confidentialite) · [Nouveautés](CHANGELOG.md)
+**[Jouer dans ton navigateur](https://mooltyzap.mooltymedia.com/)** · [Confidentialité](https://mooltyzap.mooltymedia.com/confidentialite) · [Développer MooltyZap](Documentation/D%C3%A9veloppement.md) · [Nouveautés](CHANGELOG.md)
 
 <br>
 
@@ -52,6 +52,7 @@ MooltyZap arrive d'abord sur Windows, puis sur Android et iPhone. Il n'est pas e
 
 - [Site](https://mooltyzap.mooltymedia.com/) : une partie de cinq films, tout de suite
 - [Confidentialité](https://mooltyzap.mooltymedia.com/confidentialite) : ce que MooltyZap garde et quand il utilise internet
+- [Développer MooltyZap](Documentation/D%C3%A9veloppement.md) : organisation, compilation, images et publication
 - [Historique des versions](CHANGELOG.md)
 
 ---

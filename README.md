@@ -10,7 +10,7 @@
 
 The words of the title are right in front of you, mixed with those of other movies.<br>You have thirty seconds and three tries.
 
-**[Play in your browser](https://mooltyzap.mooltymedia.com/en/)** · [Privacy](https://mooltyzap.mooltymedia.com/en/privacy) · [What's new (in French)](CHANGELOG.md)
+**[Play in your browser](https://mooltyzap.mooltymedia.com/en/)** · [Privacy](https://mooltyzap.mooltymedia.com/en/privacy) · [Developing MooltyZap (in French)](Documentation/D%C3%A9veloppement.md) · [What's new (in French)](CHANGELOG.md)
 
 <br>
 
@@ -52,6 +52,7 @@ MooltyZap is coming to Windows first, then to Android and iPhone. It can't be do
 
 - [Website](https://mooltyzap.mooltymedia.com/en/): a five-movie game, right now
 - [Privacy](https://mooltyzap.mooltymedia.com/en/privacy): what MooltyZap keeps and when it uses the internet
+- [Developing MooltyZap](Documentation/D%C3%A9veloppement.md) (in French): structure, build, pictures and publishing
 - [Version history](CHANGELOG.md) (in French)
 
 ---
