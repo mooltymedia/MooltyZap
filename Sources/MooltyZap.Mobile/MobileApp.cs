@@ -14,6 +14,10 @@ public static class MobileApp
     public static string Copyright { get; } =
         typeof(MobileApp).Assembly.GetCustomAttribute<AssemblyCopyrightAttribute>()?.Copyright ?? $"© {Author}";
 
+    public static string? SyncServer { get; } =
+        typeof(MobileApp).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>()
+            .FirstOrDefault(metadata => metadata.Key == "MooltyZapSyncServer")?.Value;
+
     public static string Version { get; } =
         typeof(MobileApp).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion.Split('+')[0]
         ?? "0.0.0";

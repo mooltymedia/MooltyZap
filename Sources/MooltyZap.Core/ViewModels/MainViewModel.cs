@@ -1,6 +1,7 @@
 using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using MooltyZap.Core.Sync;
 
 namespace MooltyZap.Core.ViewModels;
 
@@ -13,7 +14,8 @@ public partial class MainViewModel : ObservableObject
         GameViewModel game,
         ScoresViewModel scores,
         SettingsViewModel settings,
-        AboutViewModel about)
+        AboutViewModel about,
+        DeviceLinkViewModel devices)
     {
         ArgumentNullException.ThrowIfNull(players);
 
@@ -24,6 +26,7 @@ public partial class MainViewModel : ObservableObject
         Scores = scores;
         Settings = settings;
         About = about;
+        Devices = devices;
         Players.ActiveChanged += OnActiveProfileChanged;
     }
 
@@ -41,6 +44,8 @@ public partial class MainViewModel : ObservableObject
 
     public AboutViewModel About { get; }
 
+    public DeviceLinkViewModel Devices { get; }
+
     [ObservableProperty]
     public partial AppScreen Screen { get; private set; }
 
@@ -53,17 +58,20 @@ public partial class MainViewModel : ObservableObject
     public async Task InitializeAsync(CancellationToken cancellationToken = default)
     {
         await Players.ReloadAsync(cancellationToken);
-        if (Players.Items.Count == 0)
-        {
-            Settings.Editor.PrepareNew([], RegionInfo.CurrentRegion);
-            IsWelcomeVisible = true;
-        }
-
+        WelcomeIfEmpty();
         await RefreshAsync(cancellationToken);
+    }
+
+    public async Task ApplyRemoteChangesAsync(IReadOnlyDictionary<string, string> replacedProfileIds, CancellationToken cancellationToken = default)
+    {
+        Players.Follow(replacedProfileIds);
+        await Players.ReloadAsync(cancellationToken);
+        WelcomeIfEmpty();
     }
 
     public async Task RefreshAsync(CancellationToken cancellationToken = default)
     {
+        Devices.Refresh();
         await Home.RefreshAsync(cancellationToken);
         if (Screen == AppScreen.Scores)
         {
@@ -95,6 +103,7 @@ public partial class MainViewModel : ObservableObject
         await Game.QuitAsync();
         Settings.Close();
         Screen = screen;
+        WelcomeIfEmpty();
         await RefreshAsync();
     }
 
@@ -103,6 +112,15 @@ public partial class MainViewModel : ObservableObject
 
     [RelayCommand]
     public void CloseAbout() => IsAboutVisible = false;
+
+    private void WelcomeIfEmpty()
+    {
+        if (Players.Items.Count == 0 && !IsWelcomeVisible && Screen != AppScreen.Game)
+        {
+            Settings.Editor.PrepareNew([], RegionInfo.CurrentRegion);
+            IsWelcomeVisible = true;
+        }
+    }
 
     private async void OnActiveProfileChanged(object? sender, EventArgs e)
     {

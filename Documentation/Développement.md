@@ -1,6 +1,6 @@
 # Développer MooltyZap
 
-MooltyZap est un jeu : une image de film, un nuage de mots où le titre est mélangé à ceux de films du même genre, et trente secondes pour le retrouver. Il se compose d'une application Windows et d'une application mobile (Android et iPhone) qui partagent les mêmes règles, les mêmes textes et la même base. Tout se passe sur l'appareil : il n'y a ni compte ni serveur.
+MooltyZap est un jeu : une image de film, un nuage de mots où le titre est mélangé à ceux de films du même genre, et trente secondes pour le retrouver. Il se compose d'une application Windows et d'une application mobile (Android et iPhone) qui partagent les mêmes règles, les mêmes textes et la même base. Tout se passe sur l'appareil, sans compte. Un petit serveur, facultatif, sert seulement à relier plusieurs appareils.
 
 ## Organisation
 
@@ -10,6 +10,9 @@ MooltyZap est un jeu : une image de film, un nuage de mots où le titre est mél
 | `Sources/MooltyZap.Core/Catalog` | `catalog.json` : les films, leurs titres dans les six langues, leur pays et leur notoriété |
 | `Sources/MooltyZap.Core/Game` | Le choix des films, le nuage de mots, la vérification de la réponse et les points |
 | `Sources/MooltyZap.Core/Updates` | La mise à jour de l'application Windows : recherche sur GitHub, téléchargement vérifié, remplacement des fichiers |
+| `Sources/MooltyZap.Core/Sync` | La liaison entre appareils : invitation, chiffrement, fusion |
+| `Sources/MooltyZap.Core/Cloud` | La copie dans iCloud, pour retrouver ses scores après une réinstallation sur iPhone |
+| `Sources/MooltyZap.Server` | Le serveur de synchronisation, qui ne garde que des données chiffrées |
 | `Sources/MooltyZap` | L'application Windows (WPF) |
 | `Sources/MooltyZap.Mobile` | L'application mobile (.NET MAUI) |
 | `Installateur` | L'installateur Windows (Inno Setup) et le script qui fabrique les fichiers d'une version |
@@ -87,6 +90,25 @@ Le script s'arrête s'il n'y a aucune image ou si un fichier de cette version ex
 
 Joindre les trois fichiers, sans changer leur nom, à une version GitHub étiquetée `v<version>`. Au démarrage, l'application demande à GitHub la dernière version publiée. Si elle est plus récente, un bandeau propose de l'installer. Le fichier téléchargé est comparé à l'empreinte donnée par GitHub. Les données ne sont jamais remplacées ; le dossier `Images` est renouvelé. La recherche se coupe dans les réglages.
 
+## La synchronisation
+
+Relier deux appareils partage les profils et les manches jouées. Les données sont chiffrées sur l'appareil ; le serveur ne reçoit jamais la clé. Sans adresse de serveur, tout ce qui concerne la liaison est caché dans l'application.
+
+L'adresse se donne à la compilation, dans `Local.props` :
+
+```xml
+<MooltyZapSyncServer>https://sync.example.com</MooltyZapSyncServer>
+```
+
+Sur Windows, la variable d'environnement `MooltyZap__SyncServer` la remplace pour un essai :
+
+```powershell
+$env:ASPNETCORE_URLS = 'http://127.0.0.1:5082'
+dotnet run --project Sources/MooltyZap.Server
+```
+
+Pour l'installer, publier `Sources/MooltyZap.Server` dans un dossier `app`, à côté d'un dossier `data` et du fichier `docker-compose.yml` du projet. Le serveur écoute seulement sur la machine : placer devant lui un accès https.
+
 ## L'application mobile
 
 | Cible | Usage |
@@ -105,4 +127,4 @@ Sur un PC, le code iPhone peut être vérifié sans fabriquer l'application :
 dotnet build Sources/MooltyZap.Mobile -f net11.0-ios -p:MooltyZapIos=true
 ```
 
-L'application mobile ne demande pas l'accès à internet et ne cherche pas de mise à jour : les magasins s'en chargent. Son numéro interne est calculé à partir de `Version`.
+L'accès à internet et à l'appareil photo ne servent qu'à relier des appareils. L'application mobile ne cherche pas de mise à jour : les magasins s'en chargent. Son numéro interne est calculé à partir de `Version`.

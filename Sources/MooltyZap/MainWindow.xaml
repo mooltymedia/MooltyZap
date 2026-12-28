@@ -25,6 +25,9 @@
             <Rectangle Fill="{StaticResource RoomGlow}" IsHitTestVisible="False" />
             <views:WelcomeView DataContext="{Binding Settings.Editor}" />
         </Grid>
+        <Grid Background="{StaticResource Veil}" Visibility="{Binding Devices.IsOpen, Converter={StaticResource Visible}}">
+            <views:DevicesView DataContext="{Binding Devices}" s:Motion.PopIn="True" />
+        </Grid>
         <Grid Background="{StaticResource Veil}" Visibility="{Binding IsAboutVisible, Converter={StaticResource Visible}}">
             <views:AboutView DataContext="{Binding About}" s:Motion.PopIn="True" />
         </Grid>

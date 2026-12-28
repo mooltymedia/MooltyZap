@@ -10,6 +10,7 @@
     <Project Path="Sources/MooltyZap/MooltyZap.csproj" />
     <Project Path="Sources/MooltyZap.Mobile/MooltyZap.Mobile.csproj" />
     <Project Path="Sources/MooltyZap.Core/MooltyZap.Core.csproj" />
+    <Project Path="Sources/MooltyZap.Server/MooltyZap.Server.csproj" />
   </Folder>
   <Folder Name="/Tests/">
     <Project Path="Tests/MooltyZap.Tests/MooltyZap.Tests.csproj" />

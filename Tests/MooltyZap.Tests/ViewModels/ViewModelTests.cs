@@ -6,6 +6,7 @@ using MooltyZap.Core.Game;
 using MooltyZap.Core.Profiles;
 using MooltyZap.Core.Sounds;
 using MooltyZap.Core.Stats;
+using MooltyZap.Core.Sync;
 using MooltyZap.Core.ViewModels;
 using MooltyZap.Tests.Data;
 
@@ -291,6 +292,38 @@ public sealed class ViewModelTests : IDisposable
         return main;
     }
 
+    [Fact]
+    public async Task ProfilesReceivedFromAnotherDevice_CloseTheWelcomeAndKeepTheChosenOne()
+    {
+        var main = await CreateAsync();
+        var repository = new ProfileRepository(_database.ConnectionFactory, TimeProvider.System);
+        await repository.AddAsync(new ProfileDraft("Alex", "red", false, MovieRegions.France), TestContext.Current.CancellationToken);
+        var sam = await repository.AddAsync(new ProfileDraft("Sam", "blue", false, MovieRegions.France), TestContext.Current.CancellationToken);
+        _settings.ActiveProfileId = "ancien";
+
+        await main.ApplyRemoteChangesAsync(new Dictionary<string, string> { ["ancien"] = sam.Id }, TestContext.Current.CancellationToken);
+
+        Assert.False(main.IsWelcomeVisible);
+        Assert.Equal("Sam", main.Players.Active!.Name);
+        Assert.Equal(sam.Id, _settings.ActiveProfileId);
+    }
+
+    [Fact]
+    public async Task ProfilesDeletedOnAnotherDevice_BringTheWelcomeBackAfterTheGame()
+    {
+        var main = await CreateWithProfileAsync();
+        await main.PlayAsync();
+        await _database.ExecuteAsync("DELETE FROM profiles");
+
+        await main.ApplyRemoteChangesAsync(new Dictionary<string, string>(), TestContext.Current.CancellationToken);
+        Assert.Equal(AppScreen.Game, main.Screen);
+        Assert.False(main.IsWelcomeVisible);
+        await AnswerAsync(main.Game);
+
+        await main.NavigateAsync(AppScreen.Home);
+        Assert.True(main.IsWelcomeVisible);
+    }
+
     private async Task<MainViewModel> CreateAsync()
     {
         await new DatabaseMigrator(_database.ConnectionFactory, _database.BackupsDirectory, TimeProvider.System).MigrateAsync();
@@ -308,7 +341,8 @@ public sealed class ViewModelTests : IDisposable
             game,
             new ScoresViewModel(players, stats, _catalog, _pictures),
             new SettingsViewModel(players, preferences, new ProfileEditorViewModel(repository)),
-            new AboutViewModel(new AppDetails("MooltyZap", "1.0", "MooltyMedia", "©", ".NET"), new MooltyZapPaths(AppContext.BaseDirectory), new NoLauncher()));
+            new AboutViewModel(new AppDetails("MooltyZap", "1.0", "MooltyMedia", "©", ".NET"), new MooltyZapPaths(AppContext.BaseDirectory), new NoLauncher()),
+            new DeviceLinkViewModel(new SyncService(new SyncStore(_database.ConnectionFactory, TimeProvider.System), null, _database.BackupsDirectory, TimeProvider.System), TimeProvider.System));
 
         await main.InitializeAsync();
         return main;

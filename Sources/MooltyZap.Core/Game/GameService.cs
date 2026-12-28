@@ -70,7 +70,8 @@ public sealed class GameService(
         await connection.ExecuteAsync(new CommandDefinition(
             """
             INSERT INTO rounds (game_id, position, movie_id, stars, outcome, attempts, points, played_at)
-            VALUES (@GameId, @Position, @MovieId, @Stars, @Outcome, @Attempts, @Points, @Timestamp);
+            SELECT @GameId, @Position, @MovieId, @Stars, @Outcome, @Attempts, @Points, @Timestamp
+            WHERE EXISTS (SELECT 1 FROM games WHERE id = @GameId);
             """,
             new
             {

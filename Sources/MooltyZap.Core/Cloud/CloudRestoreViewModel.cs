@@ -1,0 +1,120 @@
+using System.Diagnostics;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using MooltyZap.Core.Configuration;
+using MooltyZap.Core.Localization;
+using MooltyZap.Core.Sync;
+
+namespace MooltyZap.Core.Cloud;
+
+public sealed partial class CloudRestoreViewModel(CloudBackup backup, ICloudStore store, DeviceSync sync, ISettingsStore settings) : ObservableObject
+{
+    private const int NewInstallationMovieCount = 50;
+
+    private CloudBackupEntry? _entry;
+
+    [ObservableProperty]
+    public partial bool IsVisible { get; private set; }
+
+    [ObservableProperty]
+    public partial string Message { get; private set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string ErrorMessage { get; private set; } = string.Empty;
+
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(AcceptCommand), nameof(DeclineCommand))]
+    public partial bool IsBusy { get; private set; }
+
+    public async Task StartAsync()
+    {
+        var context = SynchronizationContext.Current;
+        store.Changed += (_, _) =>
+        {
+            if (context is null)
+            {
+                _ = CheckAsync();
+            }
+            else
+            {
+                context.Post(_ => _ = CheckAsync(), null);
+            }
+        };
+        await CheckAsync();
+    }
+
+    public async Task CheckAsync()
+    {
+        if (IsVisible || settings.Settings.IsBackupAnswered || sync.IsLinked)
+        {
+            return;
+        }
+
+        try
+        {
+            if (backup.FindOther() is not { } entry)
+            {
+                return;
+            }
+
+            var movieCount = await backup.CountMoviesAsync();
+            if (movieCount < NewInstallationMovieCount && entry.Info.MovieCount > movieCount)
+            {
+                _entry = entry;
+                Message = TextFormat.Fill(
+                    Strings.Restore_Message,
+                    entry.Info.SavedAt.ToLocalTime().ToString("d", TextFormat.Culture),
+                    TextFormat.Movies(entry.Info.MovieCount));
+                IsVisible = true;
+            }
+        }
+        catch (Exception exception)
+        {
+            Trace.TraceError(exception.ToString());
+        }
+    }
+
+    public async Task SaveAsync()
+    {
+        try
+        {
+            await Task.Run(() => backup.SaveAsync()).ConfigureAwait(false);
+        }
+        catch (Exception exception)
+        {
+            Trace.TraceError(exception.ToString());
+        }
+    }
+
+    private bool IsReady() => !IsBusy;
+
+    [RelayCommand(CanExecute = nameof(IsReady))]
+    private async Task AcceptAsync()
+    {
+        IsBusy = true;
+        ErrorMessage = string.Empty;
+        try
+        {
+            await sync.ReplaceDatabaseAsync(() => Task.Run(() => backup.RestoreAsync(_entry!)));
+            Close();
+        }
+        catch (Exception exception)
+        {
+            ErrorMessage = TextFormat.Fill(Strings.Startup_Failed, exception.Message);
+        }
+        finally
+        {
+            IsBusy = false;
+        }
+    }
+
+    [RelayCommand(CanExecute = nameof(IsReady))]
+    private void Decline() => Close();
+
+    private void Close()
+    {
+        settings.Settings.IsBackupAnswered = true;
+        settings.Save();
+        IsVisible = false;
+    }
+}

@@ -43,7 +43,7 @@
     <value>Imagens de filmes</value>
   </data>
   <data name="About_Privacy" xml:space="preserve">
-    <value>Seus perfis e pontuações ficam neste aparelho e nunca são enviados.</value>
+    <value>Seus perfis e pontuações ficam neste aparelho.</value>
   </data>
   <data name="About_PrivacyAndroid" xml:space="preserve">
     <value>Seus perfis e pontuações ficam neste aparelho. Se o backup do telefone estiver ativado, sua Conta do Google também guarda uma cópia para devolvê-los após uma reinstalação.</value>
@@ -338,5 +338,141 @@
   </data>
   <data name="Rating_Explanation" xml:space="preserve">
     <value>Seu nível sobe e desce conforme a dificuldade dos filmes. Não basta jogar mais, e cada filme só conta na primeira vez.</value>
+  </data>
+  <data name="Devices_Title" xml:space="preserve">
+    <value>Conectar um aparelho</value>
+  </data>
+  <data name="Devices_LinkedDevices" xml:space="preserve">
+    <value>Aparelhos conectados</value>
+  </data>
+  <data name="Devices_HaveApp" xml:space="preserve">
+    <value>Já tenho o MooltyZap em outro aparelho</value>
+  </data>
+  <data name="Devices_InviteHelp" xml:space="preserve">
+    <value>No outro aparelho, abra o MooltyZap, depois Ajustes, "Conectar um aparelho" e "Já tenho um código". Se ele ainda não tiver perfil, escolha "Já tenho o MooltyZap em outro aparelho".
+
+Escaneie este código com um celular ou digite-o.</value>
+  </data>
+  <data name="Devices_JoinHelp" xml:space="preserve">
+    <value>Digite o código mostrado pelo outro aparelho. Deixe-o na tela durante a conexão.</value>
+  </data>
+  <data name="Devices_JoinScanHelp" xml:space="preserve">
+    <value>Escaneie o QR code mostrado pelo outro aparelho ou digite o código. Deixe-o na tela durante a conexão.</value>
+  </data>
+  <data name="Devices_PlaceHelp" xml:space="preserve">
+    <value>Este aparelho já tem perfis. Onde colocá-los?</value>
+  </data>
+  <data name="Devices_LinkedHelp" xml:space="preserve">
+    <value>Seus perfis e pontuações acompanham você em todos os seus aparelhos, sozinhos. Tudo é criptografado antes de sair.</value>
+  </data>
+  <data name="Devices_LeaveHelp" xml:space="preserve">
+    <value>Este aparelho mantém seus perfis e pontuações, mas eles não acompanharão mais os outros.
+
+"Apagar tudo do servidor" desconecta todos os seus aparelhos e exclui a cópia criptografada que os une. Cada um mantém suas pontuações.</value>
+  </data>
+  <data name="Devices_AddToProfile" xml:space="preserve">
+    <value>Juntar com "{0}" ({1})</value>
+  </data>
+  <data name="Devices_KeepApart" xml:space="preserve">
+    <value>Manter um perfil separado</value>
+  </data>
+  <data name="Devices_CodeName" xml:space="preserve">
+    <value>Código de conexão</value>
+  </data>
+  <data name="Devices_QrName" xml:space="preserve">
+    <value>QR code para escanear</value>
+  </data>
+  <data name="Devices_CodeValidity" xml:space="preserve">
+    <value>Válido até {0}, para um só aparelho.</value>
+  </data>
+  <data name="Devices_CodeExpired" xml:space="preserve">
+    <value>Este código não vale mais. Mostre um novo para continuar.</value>
+  </data>
+  <data name="Devices_PreparingCode" xml:space="preserve">
+    <value>Preparando o código...</value>
+  </data>
+  <data name="Devices_NewCode" xml:space="preserve">
+    <value>Novo código</value>
+  </data>
+  <data name="Devices_ShowCode" xml:space="preserve">
+    <value>Mostrar um código aqui</value>
+  </data>
+  <data name="Devices_HaveCode" xml:space="preserve">
+    <value>Já tenho um código</value>
+  </data>
+  <data name="Devices_Join" xml:space="preserve">
+    <value>Conectar</value>
+  </data>
+  <data name="Devices_Joining" xml:space="preserve">
+    <value>Conectando...</value>
+  </data>
+  <data name="Devices_LinkedNow" xml:space="preserve">
+    <value>Conectado!</value>
+  </data>
+  <data name="Devices_LinkAnother" xml:space="preserve">
+    <value>Conectar outro aparelho</value>
+  </data>
+  <data name="Devices_Unlink" xml:space="preserve">
+    <value>Desconectar este aparelho</value>
+  </data>
+  <data name="Devices_EraseServer" xml:space="preserve">
+    <value>Apagar tudo do servidor</value>
+  </data>
+  <data name="Devices_UnknownCode" xml:space="preserve">
+    <value>Código não reconhecido. Confira ou mostre um novo no outro aparelho.</value>
+  </data>
+  <data name="Devices_NoAnswer" xml:space="preserve">
+    <value>O outro aparelho não respondeu. Veja se o código ainda está na tela.</value>
+  </data>
+  <data name="Devices_Offline" xml:space="preserve">
+    <value>Não foi possível acessar o servidor. Verifique sua conexão e tente de novo.</value>
+  </data>
+  <data name="Devices_Failed" xml:space="preserve">
+    <value>A conexão falhou. Tente de novo com um novo código.</value>
+  </data>
+  <data name="Devices_StatusNotLinked" xml:space="preserve">
+    <value>Jogue no PC e no celular com o mesmo perfil.</value>
+  </data>
+  <data name="Devices_StatusUpToDate" xml:space="preserve">
+    <value>Em dia</value>
+  </data>
+  <data name="Devices_StatusWaiting" xml:space="preserve">
+    <value>Aguardando a rede</value>
+  </data>
+  <data name="Devices_StatusFull" xml:space="preserve">
+    <value>Não há mais espaço no servidor: suas pontuações ficam neste aparelho.</value>
+  </data>
+  <data name="Devices_Manage" xml:space="preserve">
+    <value>Gerenciar</value>
+  </data>
+  <data name="Devices_CameraRefused" xml:space="preserve">
+    <value>O MooltyZap não pode usar a câmera. Digite o código ou permita o acesso nos ajustes do celular.</value>
+  </data>
+  <data name="Devices_OpenSystemSettings" xml:space="preserve">
+    <value>Abrir os ajustes</value>
+  </data>
+  <data name="Count_Movies_One" xml:space="preserve">
+    <value>{0} filme</value>
+  </data>
+  <data name="Count_Movies_Other" xml:space="preserve">
+    <value>{0} filmes</value>
+  </data>
+  <data name="About_PrivacySync" xml:space="preserve">
+    <value>Se você conectar aparelhos, seus perfis e pontuações passam pelo servidor da MooltyMedia. Eles são criptografados antes de sair: só os seus aparelhos conseguem lê-los.</value>
+  </data>
+  <data name="About_PrivacyApple" xml:space="preserve">
+    <value>Seus perfis e pontuações ficam neste aparelho. Se o iCloud estiver ativado, sua conta Apple também guarda uma cópia, para devolvê-los depois de uma reinstalação.</value>
+  </data>
+  <data name="Restore_Title" xml:space="preserve">
+    <value>Suas pontuações estão aqui</value>
+  </data>
+  <data name="Restore_Message" xml:space="preserve">
+    <value>Um backup do iCloud de {0} foi encontrado: {1}.</value>
+  </data>
+  <data name="Restore_Accept" xml:space="preserve">
+    <value>Recuperar</value>
+  </data>
+  <data name="Restore_Decline" xml:space="preserve">
+    <value>Começar do zero</value>
   </data>
 </root>

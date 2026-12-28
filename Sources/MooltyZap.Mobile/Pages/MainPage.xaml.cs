@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using MooltyZap.Core.Cloud;
 using MooltyZap.Core.ViewModels;
 
 namespace MooltyZap.Mobile.Pages;
@@ -7,31 +8,46 @@ public partial class MainPage : ContentPage
 {
     private readonly MainViewModel _main;
 
-    public MainPage(MainViewModel main)
+    public MainPage(MainViewModel main, CloudRestoreViewModel restore)
     {
         ArgumentNullException.ThrowIfNull(main);
 
         _main = main;
         InitializeComponent();
         BindingContext = main;
+        RestoreSheet.BindingContext = restore;
+        SettingsScreen.ShowDevices(main.Devices);
         main.PropertyChanged += OnMainChanged;
         ShowScreen();
     }
 
-    public void Pause() => GameScreen.Pause();
+    public void Pause()
+    {
+        GameScreen.Pause();
+        DevicesScreen.Pause();
+    }
 
-    public void Resume() => GameScreen.Resume();
+    public void Resume()
+    {
+        GameScreen.Resume();
+        DevicesScreen.Resume();
+    }
 
     public void Detach()
     {
         _main.PropertyChanged -= OnMainChanged;
         GameScreen.Detach();
         SettingsScreen.Detach();
+        DevicesScreen.Detach();
     }
 
     protected override bool OnBackButtonPressed()
     {
-        if (_main.IsAboutVisible)
+        if (_main.Devices.IsOpen)
+        {
+            _main.Devices.Close();
+        }
+        else if (_main.IsAboutVisible)
         {
             _main.CloseAbout();
         }

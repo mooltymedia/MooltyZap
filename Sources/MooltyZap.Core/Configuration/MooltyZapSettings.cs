@@ -13,4 +13,6 @@ public sealed class MooltyZapSettings
     public bool CheckForUpdates { get; set; } = true;
 
     public string ActiveProfileId { get; set; } = string.Empty;
+
+    public bool IsBackupAnswered { get; set; }
 }

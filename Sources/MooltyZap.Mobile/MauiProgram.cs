@@ -1,5 +1,6 @@
 using System.Globalization;
 using MooltyZap.Core.Catalog;
+using MooltyZap.Core.Cloud;
 using MooltyZap.Core.Configuration;
 using MooltyZap.Core.Data;
 using MooltyZap.Core.Data.Migrations;
@@ -8,6 +9,7 @@ using MooltyZap.Core.Localization;
 using MooltyZap.Core.Profiles;
 using MooltyZap.Core.Sounds;
 using MooltyZap.Core.Stats;
+using MooltyZap.Core.Sync;
 using MooltyZap.Core.ViewModels;
 using MooltyZap.Mobile.Services;
 
@@ -19,6 +21,9 @@ public static class MauiProgram
     {
         var builder = MauiApp.CreateBuilder();
         builder.UseMauiApp<App>();
+#if ANDROID || IOS
+        builder.ConfigureMauiHandlers(handlers => handlers.AddHandler<Controls.QrScannerView, Controls.QrScannerHandler>());
+#endif
 
         Microsoft.Maui.Handlers.EntryHandler.Mapper.AppendToMapping("Borderless", (handler, _) =>
         {
@@ -78,8 +83,51 @@ public static class MauiProgram
         services.AddSingleton<SettingsViewModel>();
         services.AddSingleton<AboutViewModel>();
         services.AddSingleton<MainViewModel>();
+        AddSync(services, paths);
+        AddCloudBackup(services, paths);
 
         return builder.Build();
+    }
+
+    private static void AddSync(IServiceCollection services, MooltyZapPaths paths)
+    {
+        if (HttpSyncServer.ParseAddress(MobileApp.SyncServer) is { } address)
+        {
+            services.AddSingleton<ISyncServer>(_ =>
+            {
+                var client = new HttpClient { BaseAddress = address, Timeout = TimeSpan.FromMinutes(1) };
+                client.DefaultRequestHeaders.UserAgent.ParseAdd($"{MobileApp.Name}/{MobileApp.Version}");
+                return new HttpSyncServer(client);
+            });
+        }
+
+        services.AddSingleton<ISyncStore, SyncStore>();
+        services.AddSingleton(provider => new SyncService(
+            provider.GetRequiredService<ISyncStore>(),
+            provider.GetService<ISyncServer>(),
+            paths.BackupsDirectory,
+            provider.GetRequiredService<TimeProvider>()));
+        services.AddSingleton<SyncRunner>();
+        services.AddSingleton<DeviceSync>();
+        services.AddSingleton<DeviceLinkViewModel>();
+    }
+
+    private static void AddCloudBackup(IServiceCollection services, MooltyZapPaths paths)
+    {
+#if IOS
+        services.AddSingleton<ICloudStore, ICloudKeyValueStore>();
+#else
+        services.AddSingleton<ICloudStore, NoCloudStore>();
+#endif
+        services.AddSingleton(provider => new CloudBackup(
+            provider.GetRequiredService<ICloudStore>(),
+            provider.GetRequiredService<ISqliteConnectionFactory>(),
+            provider.GetRequiredService<IDatabaseMigrator>(),
+            Installation.Id,
+            FileSystem.CacheDirectory,
+            paths.BackupsDirectory,
+            provider.GetRequiredService<TimeProvider>()));
+        services.AddSingleton<CloudRestoreViewModel>();
     }
 
 #if WINDOWS

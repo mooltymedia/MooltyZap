@@ -17,6 +17,9 @@
                     <Button Style="{StaticResource MainButton}" Content="{x:Static l:Strings.Welcome_Start}" Command="{Binding SaveCommand}" IsDefault="True" Margin="0,28,0,0" />
                 </StackPanel>
             </Border>
+            <Button Style="{StaticResource LinkButton}" HorizontalAlignment="Center" Margin="0,16,0,0" Content="{x:Static l:Strings.Devices_HaveApp}"
+                    Command="{Binding DataContext.Devices.ShowJoinCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                    Visibility="{Binding DataContext.Devices.IsAvailable, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource Visible}}" />
         </StackPanel>
     </ScrollViewer>
 </UserControl>

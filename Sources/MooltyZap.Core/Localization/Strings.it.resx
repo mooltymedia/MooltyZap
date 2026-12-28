@@ -43,7 +43,7 @@
     <value>Immagini dei film</value>
   </data>
   <data name="About_Privacy" xml:space="preserve">
-    <value>I tuoi profili e punteggi restano su questo dispositivo e non vengono mai inviati.</value>
+    <value>I tuoi profili e punteggi restano su questo dispositivo.</value>
   </data>
   <data name="About_PrivacyAndroid" xml:space="preserve">
     <value>I tuoi profili e punteggi restano su questo dispositivo. Se il backup del telefono è attivo, anche il tuo account Google ne conserva una copia, per ridarteli dopo una reinstallazione.</value>
@@ -338,5 +338,141 @@
   </data>
   <data name="Rating_Explanation" xml:space="preserve">
     <value>Il tuo livello sale e scende in base alla difficoltà dei film. Giocare di più non basta, e ogni film conta solo la prima volta.</value>
+  </data>
+  <data name="Devices_Title" xml:space="preserve">
+    <value>Collega un dispositivo</value>
+  </data>
+  <data name="Devices_LinkedDevices" xml:space="preserve">
+    <value>Dispositivi collegati</value>
+  </data>
+  <data name="Devices_HaveApp" xml:space="preserve">
+    <value>Ho già MooltyZap su un altro dispositivo</value>
+  </data>
+  <data name="Devices_InviteHelp" xml:space="preserve">
+    <value>Sull'altro dispositivo apri MooltyZap, poi Impostazioni, "Collega un dispositivo" e "Ho già un codice". Se non ha ancora un profilo, scegli "Ho già MooltyZap su un altro dispositivo".
+
+Scansiona questo codice con un telefono o digitalo.</value>
+  </data>
+  <data name="Devices_JoinHelp" xml:space="preserve">
+    <value>Digita il codice mostrato dall'altro dispositivo. Lascialo sullo schermo durante il collegamento.</value>
+  </data>
+  <data name="Devices_JoinScanHelp" xml:space="preserve">
+    <value>Scansiona il QR code mostrato dall'altro dispositivo o digita il suo codice. Lascialo sullo schermo durante il collegamento.</value>
+  </data>
+  <data name="Devices_PlaceHelp" xml:space="preserve">
+    <value>Questo dispositivo ha già dei profili. Dove li mettiamo?</value>
+  </data>
+  <data name="Devices_LinkedHelp" xml:space="preserve">
+    <value>I tuoi profili e punteggi ti seguono da soli su tutti i tuoi dispositivi. Tutto viene cifrato prima di partire.</value>
+  </data>
+  <data name="Devices_LeaveHelp" xml:space="preserve">
+    <value>Questo dispositivo conserva i suoi profili e punteggi, ma non seguiranno più gli altri.
+
+"Cancella tutto dal server" scollega tutti i tuoi dispositivi ed elimina la copia cifrata che li unisce. Ognuno conserva i suoi punteggi.</value>
+  </data>
+  <data name="Devices_AddToProfile" xml:space="preserve">
+    <value>Unisci a "{0}" ({1})</value>
+  </data>
+  <data name="Devices_KeepApart" xml:space="preserve">
+    <value>Tieni un profilo separato</value>
+  </data>
+  <data name="Devices_CodeName" xml:space="preserve">
+    <value>Codice di collegamento</value>
+  </data>
+  <data name="Devices_QrName" xml:space="preserve">
+    <value>QR code da scansionare</value>
+  </data>
+  <data name="Devices_CodeValidity" xml:space="preserve">
+    <value>Valido fino alle {0}, per un solo dispositivo.</value>
+  </data>
+  <data name="Devices_CodeExpired" xml:space="preserve">
+    <value>Questo codice non è più valido. Mostrane uno nuovo per continuare.</value>
+  </data>
+  <data name="Devices_PreparingCode" xml:space="preserve">
+    <value>Preparazione del codice...</value>
+  </data>
+  <data name="Devices_NewCode" xml:space="preserve">
+    <value>Nuovo codice</value>
+  </data>
+  <data name="Devices_ShowCode" xml:space="preserve">
+    <value>Mostra un codice qui</value>
+  </data>
+  <data name="Devices_HaveCode" xml:space="preserve">
+    <value>Ho già un codice</value>
+  </data>
+  <data name="Devices_Join" xml:space="preserve">
+    <value>Collega</value>
+  </data>
+  <data name="Devices_Joining" xml:space="preserve">
+    <value>Collegamento in corso...</value>
+  </data>
+  <data name="Devices_LinkedNow" xml:space="preserve">
+    <value>Collegato!</value>
+  </data>
+  <data name="Devices_LinkAnother" xml:space="preserve">
+    <value>Collega un altro dispositivo</value>
+  </data>
+  <data name="Devices_Unlink" xml:space="preserve">
+    <value>Scollega questo dispositivo</value>
+  </data>
+  <data name="Devices_EraseServer" xml:space="preserve">
+    <value>Cancella tutto dal server</value>
+  </data>
+  <data name="Devices_UnknownCode" xml:space="preserve">
+    <value>Codice non riconosciuto. Controllalo o mostrane uno nuovo sull'altro dispositivo.</value>
+  </data>
+  <data name="Devices_NoAnswer" xml:space="preserve">
+    <value>L'altro dispositivo non ha risposto. Controlla che il suo codice sia ancora sullo schermo.</value>
+  </data>
+  <data name="Devices_Offline" xml:space="preserve">
+    <value>Impossibile raggiungere il server. Controlla la connessione e riprova.</value>
+  </data>
+  <data name="Devices_Failed" xml:space="preserve">
+    <value>Collegamento non riuscito. Riprova con un nuovo codice.</value>
+  </data>
+  <data name="Devices_StatusNotLinked" xml:space="preserve">
+    <value>Gioca sul PC e sul telefono con lo stesso profilo.</value>
+  </data>
+  <data name="Devices_StatusUpToDate" xml:space="preserve">
+    <value>Aggiornato</value>
+  </data>
+  <data name="Devices_StatusWaiting" xml:space="preserve">
+    <value>In attesa della rete</value>
+  </data>
+  <data name="Devices_StatusFull" xml:space="preserve">
+    <value>Spazio esaurito sul server: i tuoi punteggi restano su questo dispositivo.</value>
+  </data>
+  <data name="Devices_Manage" xml:space="preserve">
+    <value>Gestisci</value>
+  </data>
+  <data name="Devices_CameraRefused" xml:space="preserve">
+    <value>MooltyZap non può usare la fotocamera. Digita il codice o consenti l'accesso nelle impostazioni del telefono.</value>
+  </data>
+  <data name="Devices_OpenSystemSettings" xml:space="preserve">
+    <value>Apri le impostazioni</value>
+  </data>
+  <data name="Count_Movies_One" xml:space="preserve">
+    <value>{0} film</value>
+  </data>
+  <data name="Count_Movies_Other" xml:space="preserve">
+    <value>{0} film</value>
+  </data>
+  <data name="About_PrivacySync" xml:space="preserve">
+    <value>Se colleghi dei dispositivi, i tuoi profili e punteggi passano dal server di MooltyMedia. Vengono cifrati prima di partire: solo i tuoi dispositivi possono leggerli.</value>
+  </data>
+  <data name="About_PrivacyApple" xml:space="preserve">
+    <value>I tuoi profili e punteggi restano su questo dispositivo. Se iCloud è attivo, anche il tuo account Apple ne conserva una copia, per restituirteli dopo una reinstallazione.</value>
+  </data>
+  <data name="Restore_Title" xml:space="preserve">
+    <value>I tuoi punteggi sono qui</value>
+  </data>
+  <data name="Restore_Message" xml:space="preserve">
+    <value>Trovato un backup iCloud del {0}: {1}.</value>
+  </data>
+  <data name="Restore_Accept" xml:space="preserve">
+    <value>Recuperali</value>
+  </data>
+  <data name="Restore_Decline" xml:space="preserve">
+    <value>Ricomincia da zero</value>
   </data>
 </root>

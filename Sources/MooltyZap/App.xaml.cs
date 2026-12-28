@@ -16,6 +16,7 @@ using MooltyZap.Core.Pictures;
 using MooltyZap.Core.Profiles;
 using MooltyZap.Core.Sounds;
 using MooltyZap.Core.Stats;
+using MooltyZap.Core.Sync;
 using MooltyZap.Core.Updates;
 using MooltyZap.Core.ViewModels;
 using MooltyZap.Services;
@@ -27,6 +28,8 @@ public partial class App : Application
     private const string DataDirectoryVariable = "MooltyZap__DataDirectory";
     private const string CaptureOption = "--capture=";
     private const string LanguageOption = "--language=";
+
+    private static readonly TimeSpan LastSyncTimeout = TimeSpan.FromSeconds(6);
 
     private static readonly Mutex RunningMutex = new(false, "MooltyMedia.MooltyZap");
 
@@ -66,6 +69,8 @@ public partial class App : Application
         if (_services is not null)
         {
             var restarter = _services.GetRequiredService<AppRestarter>();
+            var sync = _services.GetRequiredService<DeviceSync>();
+            Task.Run(sync.PauseAsync).Wait(LastSyncTimeout);
             _services.Dispose();
             RunningMutex.Dispose();
             restarter.StartNextIfRequested();
@@ -94,7 +99,7 @@ public partial class App : Application
     private static HttpClient CreateUpdateHttpClient()
     {
         var client = new HttpClient { Timeout = TimeSpan.FromMinutes(1) };
-        client.DefaultRequestHeaders.UserAgent.ParseAdd($"{AppInfo.Name}/{AppInfo.Version}");
+        client.DefaultRequestHeaders.UserAgent.ParseAdd(AppInfo.UserAgent);
         return client;
     }
 
@@ -139,7 +144,35 @@ public partial class App : Application
         services.AddSingleton<SettingsViewModel>();
         services.AddSingleton<AboutViewModel>();
         services.AddSingleton<MainViewModel>();
+        AddSync(services, paths);
         return services.BuildServiceProvider();
+    }
+
+    private static void AddSync(ServiceCollection services, MooltyZapPaths paths)
+    {
+        if (HttpSyncServer.ParseAddress(AppInfo.SyncServer) is { } address)
+        {
+            services.AddSingleton<ISyncServer>(_ =>
+            {
+                var client = new HttpClient(new SocketsHttpHandler { PooledConnectionLifetime = TimeSpan.FromMinutes(15) })
+                {
+                    BaseAddress = address,
+                    Timeout = TimeSpan.FromMinutes(1),
+                };
+                client.DefaultRequestHeaders.UserAgent.ParseAdd(AppInfo.UserAgent);
+                return new HttpSyncServer(client);
+            });
+        }
+
+        services.AddSingleton<ISyncStore, SyncStore>();
+        services.AddSingleton(provider => new SyncService(
+            provider.GetRequiredService<ISyncStore>(),
+            provider.GetService<ISyncServer>(),
+            paths.BackupsDirectory,
+            provider.GetRequiredService<TimeProvider>()));
+        services.AddSingleton<SyncRunner>();
+        services.AddSingleton<DeviceSync>();
+        services.AddSingleton<DeviceLinkViewModel>();
     }
 
     private async Task StartAsync(string[] arguments)
@@ -178,6 +211,7 @@ public partial class App : Application
             return;
         }
 
+        await _services.GetRequiredService<DeviceSync>().StartAsync($"{Environment.MachineName}|{_paths.DatabasePath}");
         await _update.CheckAsync(CancellationToken.None);
     }
 

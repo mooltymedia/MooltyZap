@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:sync="clr-namespace:MooltyZap.Core.Sync;assembly=MooltyZap.Core"
+             xmlns:l="clr-namespace:MooltyZap.Core.Localization;assembly=MooltyZap.Core"
+             xmlns:c="clr-namespace:MooltyZap.Mobile.Controls"
+             x:Class="MooltyZap.Mobile.Views.DevicesView"
+             x:DataType="sync:DeviceLinkViewModel">
+    <VerticalStackLayout Spacing="12">
+        <Label Text="{Binding Title}" Style="{StaticResource Section}" />
+
+        <VerticalStackLayout Spacing="12" IsVisible="{Binding IsInvitePage}">
+            <Label Text="{x:Static l:Strings.Devices_InviteHelp}" Style="{StaticResource SoftText}" />
+            <Border StrokeThickness="0" StrokeShape="RoundRectangle 16" BackgroundColor="White" Padding="6" HorizontalOptions="Center" IsVisible="{Binding Qr, Converter={StaticResource Exists}}">
+                <c:QrCodeView Matrix="{Binding Qr}" WidthRequest="210" HeightRequest="210" SemanticProperties.Description="{x:Static l:Strings.Devices_QrName}" />
+            </Border>
+            <Label Text="{Binding Code}" TextColor="{StaticResource Gold}" FontSize="32" FontAttributes="Bold" HorizontalTextAlignment="Center" IsVisible="{Binding Code, Converter={StaticResource Exists}}" />
+            <Label Text="{Binding Hint}" Style="{StaticResource Hint}" HorizontalTextAlignment="Center" />
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Spacing="12" IsVisible="{Binding IsJoinPage}">
+            <Label x:Name="JoinHelp" Text="{x:Static l:Strings.Devices_JoinHelp}" Style="{StaticResource SoftText}" />
+            <Border x:Name="CameraBox" IsVisible="False" HeightRequest="230" StrokeThickness="0" StrokeShape="RoundRectangle 18" BackgroundColor="{StaticResource Ink}">
+                <Grid>
+                    <ContentView x:Name="CameraHost" />
+                    <Border StrokeThickness="3" Stroke="{StaticResource Coral}" StrokeShape="RoundRectangle 20" BackgroundColor="Transparent" WidthRequest="170" HeightRequest="170"
+                            HorizontalOptions="Center" VerticalOptions="Center" InputTransparent="True" />
+                </Grid>
+            </Border>
+            <VerticalStackLayout x:Name="CameraRefused" IsVisible="False" Spacing="10">
+                <Label Text="{x:Static l:Strings.Devices_CameraRefused}" Style="{StaticResource Hint}" />
+                <Button Style="{StaticResource PillButton}" Text="{x:Static l:Strings.Devices_OpenSystemSettings}" Clicked="OnOpenSystemSettingsClicked" />
+            </VerticalStackLayout>
+            <Border Style="{StaticResource Field}">
+                <Entry x:Name="CodeEntry" Text="{Binding JoinCode}" Placeholder="XXXX-XXXX" MaxLength="20" FontSize="24" FontAttributes="Bold" HorizontalTextAlignment="Center"
+                       ReturnType="Done" ReturnCommand="{Binding RequestJoinCommand}" IsSpellCheckEnabled="False" IsTextPredictionEnabled="False" SemanticProperties.Description="{x:Static l:Strings.Devices_CodeName}" />
+            </Border>
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Spacing="12" IsVisible="{Binding IsPlacePage}">
+            <Label Text="{x:Static l:Strings.Devices_PlaceHelp}" Style="{StaticResource SoftText}" />
+            <VerticalStackLayout Spacing="16" BindableLayout.ItemsSource="{Binding Placements}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="sync:ProfilePlacementViewModel">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="{Binding Title}" FontAttributes="Bold" />
+                            <VerticalStackLayout Spacing="8" BindableLayout.ItemsSource="{Binding Options}">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="sync:PlacementOption">
+                                        <Button Style="{StaticResource PillButton}" Text="{Binding Label}" LineBreakMode="WordWrap" BorderWidth="2" BorderColor="Transparent" Clicked="OnOptionClicked">
+                                            <Button.Triggers>
+                                                <DataTrigger TargetType="Button" Binding="{Binding IsSelected}" Value="True">
+                                                    <Setter Property="BorderColor" Value="{StaticResource Coral}" />
+                                                </DataTrigger>
+                                            </Button.Triggers>
+                                        </Button>
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+
+        <Label Text="{Binding Message}" TextColor="{StaticResource Success}" FontSize="20" FontAttributes="Bold" IsVisible="{Binding Message, Converter={StaticResource Exists}}" />
+
+        <VerticalStackLayout Spacing="10" IsVisible="{Binding IsLinkedPage}">
+            <Label Text="{x:Static l:Strings.Devices_LinkedHelp}" Style="{StaticResource SoftText}" />
+            <Label Text="{Binding Status}" FontAttributes="Bold" />
+        </VerticalStackLayout>
+
+        <Label Text="{x:Static l:Strings.Devices_LeaveHelp}" Style="{StaticResource SoftText}" IsVisible="{Binding IsLeavePage}" />
+        <Label Text="{Binding ErrorMessage}" TextColor="{StaticResource Coral}" IsVisible="{Binding ErrorMessage, Converter={StaticResource Exists}}" />
+
+        <Button Style="{StaticResource MainButton}" Text="{x:Static l:Strings.Devices_NewCode}" Command="{Binding ShowInviteCommand}" IsVisible="{Binding CanRetryInvite}" />
+        <Button Style="{StaticResource MainButton}" Text="{x:Static l:Strings.Devices_Join}" Command="{Binding RequestJoinCommand}" IsVisible="{Binding IsJoinPage}" />
+        <Button Style="{StaticResource MainButton}" Text="{x:Static l:Strings.Devices_Join}" Command="{Binding ConfirmPlacementCommand}" IsVisible="{Binding IsPlacePage}" />
+        <Button Style="{StaticResource MainButton}" Text="{x:Static l:Strings.Devices_LinkAnother}" Command="{Binding ShowInviteCommand}" IsVisible="{Binding CanManage}" />
+        <Button Style="{StaticResource MainButton}" Text="{x:Static l:Strings.Devices_Unlink}" Command="{Binding LeaveCommand}" IsVisible="{Binding IsLeavePage}" />
+        <Button Style="{StaticResource MainButton}" Text="{x:Static l:Strings.Common_Close}" Command="{Binding CloseCommand}" IsVisible="{Binding IsJustLinked}" />
+        <Button Style="{StaticResource LinkButton}" Text="{x:Static l:Strings.Devices_HaveCode}" Command="{Binding ShowJoinCommand}" IsVisible="{Binding CanSwitchToJoin}" />
+        <Button Style="{StaticResource LinkButton}" Text="{x:Static l:Strings.Devices_ShowCode}" Command="{Binding ShowInviteCommand}" IsVisible="{Binding IsJoinPage}" />
+        <Button Style="{StaticResource LinkButton}" Text="{x:Static l:Strings.Devices_Unlink}" Command="{Binding AskLeaveCommand}" IsVisible="{Binding CanManage}" />
+        <Button Style="{StaticResource LinkButton}" Text="{x:Static l:Strings.Devices_EraseServer}" Command="{Binding EraseCommand}" IsVisible="{Binding IsLeavePage}" />
+    </VerticalStackLayout>
+</ContentView>

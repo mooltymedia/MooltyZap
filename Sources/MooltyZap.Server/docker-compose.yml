@@ -1,0 +1,20 @@
+services:
+  mooltyzap:
+    image: mcr.microsoft.com/dotnet/aspnet:11.0
+    container_name: mooltyzap
+    restart: unless-stopped
+    working_dir: /app
+    command: ["dotnet", "MooltyZap.Server.dll"]
+    environment:
+      ASPNETCORE_HTTP_PORTS: "5082"
+      MooltyZap__DataDirectory: /data
+      MooltyZap__TrustProxy: "true"
+      DOTNET_gcServer: "0"
+    ports:
+      - "127.0.0.1:5082:5082"
+    volumes:
+      - ./app:/app:ro
+      - ./data:/data
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m

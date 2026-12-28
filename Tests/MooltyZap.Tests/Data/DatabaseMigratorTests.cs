@@ -20,7 +20,7 @@ public sealed class DatabaseMigratorTests : IDisposable
         Assert.True(first.WasCreated);
         Assert.False(second.WasCreated || second.WasUpgraded);
         Assert.Equal(
-            ["games", "profiles", "rounds"],
+            ["deleted_profiles", "games", "profiles", "rounds", "sync_outbox", "sync_state"],
             await _database.QueryStringsAsync(
                 "SELECT name FROM sqlite_schema WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY name;"));
     }
@@ -43,6 +43,7 @@ public sealed class DatabaseMigratorTests : IDisposable
         await new DatabaseMigrator(_database.ConnectionFactory, _database.BackupsDirectory, _clock).MigrateAsync(cancellationToken);
 
         Assert.Equal(["300", "120", "30", "0"], await _database.QueryStringsAsync("SELECT CAST(points AS TEXT) FROM rounds ORDER BY position;"));
+        Assert.Equal(["2026-12-28"], await _database.QueryStringsAsync("SELECT updated_at FROM profiles;"));
         Assert.Single(Directory.GetFiles(_database.BackupsDirectory));
     }
 

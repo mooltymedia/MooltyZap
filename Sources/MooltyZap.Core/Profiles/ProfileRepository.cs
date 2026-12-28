@@ -26,8 +26,8 @@ public sealed class ProfileRepository(ISqliteConnectionFactory connectionFactory
 
         return await connection.QuerySingleAsync<Profile>(new CommandDefinition(
             """
-            INSERT INTO profiles (id, name, color, is_child, region, position, created_at)
-            VALUES (@Id, @Name, @Color, @IsChild, @Region, (SELECT COALESCE(MAX(position), 0) + 1 FROM profiles), @Timestamp)
+            INSERT INTO profiles (id, name, color, is_child, region, position, created_at, updated_at)
+            VALUES (@Id, @Name, @Color, @IsChild, @Region, (SELECT COALESCE(MAX(position), 0) + 1 FROM profiles), @Timestamp, @Timestamp)
             RETURNING id, name, color, is_child, region, position;
             """,
             new { Id = Guid.NewGuid().ToString("N"), clean.Name, clean.Color, clean.IsChild, clean.Region, Timestamp = timeProvider.GetUtcNow() },
@@ -40,8 +40,13 @@ public sealed class ProfileRepository(ISqliteConnectionFactory connectionFactory
         await using var connection = await connectionFactory.OpenConnectionAsync(cancellationToken);
 
         await connection.ExecuteAsync(new CommandDefinition(
-            "UPDATE profiles SET name = @Name, color = @Color, is_child = @IsChild, region = @Region WHERE id = @ProfileId;",
-            new { ProfileId = profileId, clean.Name, clean.Color, clean.IsChild, clean.Region },
+            """
+            UPDATE profiles
+            SET name = @Name, color = @Color, is_child = @IsChild, region = @Region,
+                updated_at = MAX(@Timestamp, strftime('%Y-%m-%dT%H:%M:%fZ', updated_at, '+0.001 seconds'))
+            WHERE id = @ProfileId;
+            """,
+            new { ProfileId = profileId, clean.Name, clean.Color, clean.IsChild, clean.Region, Timestamp = timeProvider.GetUtcNow() },
             cancellationToken: cancellationToken));
     }
 

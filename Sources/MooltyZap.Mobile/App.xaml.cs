@@ -1,11 +1,14 @@
 using System.ComponentModel;
 using System.Diagnostics;
+using MooltyZap.Core.Cloud;
 using MooltyZap.Core.Configuration;
 using MooltyZap.Core.Data.Migrations;
 using MooltyZap.Core.Localization;
+using MooltyZap.Core.Sync;
 using MooltyZap.Core.ViewModels;
 using MooltyZap.Mobile.Controls;
 using MooltyZap.Mobile.Pages;
+using MooltyZap.Mobile.Services;
 
 namespace MooltyZap.Mobile;
 
@@ -18,6 +21,8 @@ public partial class App : Application
     private readonly MooltyZapPaths _paths;
     private Task<MainViewModel>? _startup;
     private MainViewModel? _main;
+    private DeviceSync? _sync;
+    private CloudRestoreViewModel? _restore;
     private Window? _window;
 
     public App(IServiceProvider services)
@@ -33,15 +38,27 @@ public partial class App : Application
 
     protected override Window CreateWindow(IActivationState? activationState)
     {
-        var window = new Window(_main is null ? new StartPage() : new MainPage(_main)) { Title = MobileApp.Name };
+        var window = new Window(_main is null ? new StartPage() : new MainPage(_main, _restore!)) { Title = MobileApp.Name };
         if (DeviceInfo.Platform == DevicePlatform.WinUI)
         {
             window.Width = PhoneWidth;
             window.Height = PhoneHeight;
         }
 
-        window.Stopped += (_, _) => (window.Page as MainPage)?.Pause();
-        window.Resumed += (_, _) => (window.Page as MainPage)?.Resume();
+        window.Stopped += async (_, _) =>
+        {
+            (window.Page as MainPage)?.Pause();
+            if (_window == window && _sync is { } sync && _restore is { } restore)
+            {
+                await BackgroundWork.RunAsync(() => Task.WhenAll(sync.PauseAsync(), restore.SaveAsync()));
+            }
+        };
+        window.Created += (_, _) => _sync?.Resume();
+        window.Resumed += (_, _) =>
+        {
+            (window.Page as MainPage)?.Resume();
+            _sync?.Resume();
+        };
         _window = window;
 
         if (_main is null)
@@ -57,7 +74,7 @@ public partial class App : Application
         try
         {
             _startup ??= StartAsync();
-            window.Page = new MainPage(await _startup);
+            window.Page = new MainPage(await _startup, _restore!);
         }
         catch (Exception exception)
         {
@@ -73,7 +90,11 @@ public partial class App : Application
         var main = _services.GetRequiredService<MainViewModel>();
         await main.InitializeAsync();
         main.Preferences.PropertyChanged += OnPreferencesChanged;
+        _sync = _services.GetRequiredService<DeviceSync>();
+        _restore = _services.GetRequiredService<CloudRestoreViewModel>();
         _main = main;
+        await _sync.StartAsync($"{Installation.Id}|{_paths.DatabasePath}");
+        await _restore.StartAsync();
         return main;
     }
 
@@ -102,7 +123,7 @@ public partial class App : Application
             if (_window is { } window)
             {
                 (window.Page as MainPage)?.Detach();
-                window.Page = new MainPage(main);
+                window.Page = new MainPage(main, _restore!);
             }
         }
         catch (Exception exception)

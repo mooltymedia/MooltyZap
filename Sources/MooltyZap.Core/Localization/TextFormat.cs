@@ -27,6 +27,8 @@ public static class TextFormat
 
     public static string Points(int points) => Count(points, Strings.Count_Points_One, Strings.Count_Points_Other);
 
+    public static string Movies(int count) => Count(count, Strings.Count_Movies_One, Strings.Count_Movies_Other);
+
     public static string Attempts(int count) => Count(count, Strings.Count_Attempts_One, Strings.Count_Attempts_Other);
 
     public static string Gain(int points) => points > 0 ? Fill("+{0:N0}", points) : Fill("{0:N0}", points);

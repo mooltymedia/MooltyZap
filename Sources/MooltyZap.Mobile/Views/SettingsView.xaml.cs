@@ -16,6 +16,8 @@ public partial class SettingsView : ContentView
         InitializeComponent();
     }
 
+    public void ShowDevices(Core.Sync.DeviceLinkViewModel devices) => DevicesPanel.BindingContext = devices;
+
     public void Detach() => _settings = null;
 
     protected override void OnBindingContextChanged()

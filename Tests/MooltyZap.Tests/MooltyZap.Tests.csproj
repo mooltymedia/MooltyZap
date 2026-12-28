@@ -13,10 +13,12 @@
 
   <ItemGroup>
     <ProjectReference Include="$(MSBuildThisFileDirectory)..\..\Sources\MooltyZap.Core\MooltyZap.Core.csproj" />
+    <ProjectReference Include="$(MSBuildThisFileDirectory)..\..\Sources\MooltyZap.Server\MooltyZap.Server.csproj" />
   </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="xunit.v3" />
+    <PackageReference Include="ZXing.Net" />
   </ItemGroup>
 
 </Project>

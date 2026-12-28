@@ -4,6 +4,7 @@
              xmlns:vm="clr-namespace:MooltyZap.Core.ViewModels;assembly=MooltyZap.Core"
              xmlns:l="clr-namespace:MooltyZap.Core.Localization;assembly=MooltyZap.Core"
              xmlns:c="clr-namespace:MooltyZap.Mobile.Controls"
+             xmlns:sync="clr-namespace:MooltyZap.Core.Sync;assembly=MooltyZap.Core"
              xmlns:views="clr-namespace:MooltyZap.Mobile.Views"
              x:Class="MooltyZap.Mobile.Views.SettingsView"
              x:DataType="vm:SettingsViewModel">
@@ -38,6 +39,19 @@
                             </BindableLayout.ItemTemplate>
                         </VerticalStackLayout>
                         <Button Style="{StaticResource PillButton}" Text="{x:Static l:Strings.Settings_AddProfile}" Command="{Binding AddCommand}" Margin="0,4,0,0" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border x:Name="DevicesPanel" x:DataType="sync:DeviceLinkViewModel" Style="{StaticResource Panel}" IsVisible="{Binding IsAvailable}">
+                    <VerticalStackLayout Spacing="14">
+                        <Label Text="{x:Static l:Strings.Devices_LinkedDevices}" Style="{StaticResource Section}" />
+                        <Label Text="{Binding Status}" Style="{StaticResource SoftText}" />
+                        <Button Style="{StaticResource PillButton}" Text="{x:Static l:Strings.Devices_Title}" Command="{Binding OpenCommand}">
+                            <Button.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding IsLinked}" Value="True">
+                                    <Setter Property="Text" Value="{x:Static l:Strings.Devices_Manage}" />
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
                     </VerticalStackLayout>
                 </Border>
                 <Border Style="{StaticResource Panel}">

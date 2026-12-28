@@ -21,5 +21,12 @@ public static class AppInfo
         typeof(AppInfo).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion.Split('+')[0]
         ?? "0.0.0";
 
+    public static string? SyncServer { get; } =
+        Environment.GetEnvironmentVariable("MooltyZap__SyncServer")
+        ?? typeof(AppInfo).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>()
+            .FirstOrDefault(metadata => metadata.Key == "MooltyZapSyncServer")?.Value;
+
+    public static string UserAgent { get; } = $"{Name}/{Version}";
+
     public static string Title { get; } = $"{Name} {Version}";
 }

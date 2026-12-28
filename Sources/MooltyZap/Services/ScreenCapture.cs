@@ -91,6 +91,19 @@ internal static class ScreenCapture
         main.OpenAbout();
         await SaveAsync("10 À propos");
         main.CloseAbout();
+        if (main.Devices.IsAvailable)
+        {
+            var inviting = main.Devices.OpenAsync();
+            while (main.Devices.Code.Length == 0 && !main.Devices.CanRetryInvite)
+            {
+                await Task.Delay(50);
+            }
+
+            await SaveAsync("12 Relier un appareil");
+            main.Devices.Close();
+            await inviting;
+        }
+
         main.Players.Select(main.Players.Items[1]);
         await main.PlayAsync();
         await SaveAsync("11 Jeu enfant");

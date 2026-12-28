@@ -50,7 +50,12 @@ public partial class MainWindow : Window
             e.Handled = true;
             _viewModel.CloseAbout();
         }
-        else if (e.Key == Key.F1 && _viewModel.Screen != AppScreen.Game && !_viewModel.IsWelcomeVisible)
+        else if (e.Key == Key.Escape && _viewModel.Devices.IsOpen)
+        {
+            e.Handled = true;
+            _viewModel.Devices.Close();
+        }
+        else if (e.Key == Key.F1 && !_viewModel.Devices.IsOpen && _viewModel.Screen != AppScreen.Game && !_viewModel.IsWelcomeVisible)
         {
             e.Handled = true;
             _viewModel.OpenAbout();

@@ -1,5 +1,12 @@
 # Historique des versions
 
+## 0.5.0 - 2026-12-28
+
+- Le PC et le téléphone peuvent partager les mêmes profils et les mêmes scores : on les relie avec un QR code ou un code de huit caractères, et tout se suit ensuite tout seul. Sans réseau, on continue à jouer et le reste part plus tard.
+- Tout est chiffré avant de quitter l'appareil : le serveur ne peut rien lire. Rien n'est envoyé tant qu'aucun appareil n'est relié, et la copie du serveur s'efface depuis les réglages.
+- Cette liaison n'apparaît dans l'application que lorsqu'un serveur de synchronisation est configuré.
+- iPhone : les profils et les scores seront gardés dans iCloud pour les retrouver après une réinstallation.
+
 ## 0.4.0 - 2026-12-28
 
 - Nouvelle cote, pour mesurer le niveau et non le temps passé à jouer. Elle part de 1000, monte et descend selon la difficulté des films, et chaque film ne compte que la première fois. Pas de cote pour les profils enfant.

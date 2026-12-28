@@ -20,13 +20,27 @@ public partial class PlayersViewModel(IProfileRepository repository, ISettingsSt
         var profiles = await repository.GetAllAsync(cancellationToken);
         Active = profiles.FirstOrDefault(profile => profile.Id == store.Settings.ActiveProfileId) ?? (profiles.Count > 0 ? profiles[0] : null);
 
-        Items.Clear();
-        foreach (var profile in profiles)
+        if (!Items.Select(item => (item.Profile, item.IsActive)).SequenceEqual(profiles.Select(profile => (profile, profile.Id == Active?.Id))))
         {
-            Items.Add(new ProfileItem(profile, profile.Id == Active?.Id));
+            Items.Clear();
+            foreach (var profile in profiles)
+            {
+                Items.Add(new ProfileItem(profile, profile.Id == Active?.Id));
+            }
         }
 
         ActiveChanged?.Invoke(this, EventArgs.Empty);
+    }
+
+    public void Follow(IReadOnlyDictionary<string, string> replacedProfileIds)
+    {
+        ArgumentNullException.ThrowIfNull(replacedProfileIds);
+
+        if (replacedProfileIds.TryGetValue(store.Settings.ActiveProfileId, out var profileId))
+        {
+            store.Settings.ActiveProfileId = profileId;
+            store.Save();
+        }
     }
 
     [RelayCommand]
