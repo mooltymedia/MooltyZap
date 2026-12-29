@@ -1,4 +1,3 @@
-using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using MooltyZap.Core.Sync;
@@ -131,7 +130,7 @@ public partial class MainViewModel : ObservableObject
     {
         if (Players.Items.Count == 0 && !IsWelcomeVisible && Screen != AppScreen.Game)
         {
-            Settings.Editor.PrepareNew([], RegionInfo.CurrentRegion);
+            Settings.Editor.PrepareNew([]);
             IsWelcomeVisible = true;
         }
     }

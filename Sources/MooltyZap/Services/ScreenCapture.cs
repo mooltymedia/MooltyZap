@@ -25,7 +25,7 @@ internal static class ScreenCapture
         game.FailedDelay = TimeSpan.Zero;
 
         await SaveAsync("01 Bienvenue");
-        var region = language.Code == AppLanguages.English ? MovieRegions.UnitedStates : MovieRegions.FromCountry(language.CultureName[^2..]);
+        var region = MovieRegions.FromLanguage(language.Code);
         await profiles.AddAsync(new ProfileDraft("Alex", "red", region));
         await profiles.AddAsync(new ProfileDraft("Lou", "blue", region));
         await main.Players.ReloadAsync();

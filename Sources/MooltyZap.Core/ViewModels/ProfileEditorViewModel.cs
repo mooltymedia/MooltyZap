@@ -1,4 +1,3 @@
-using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using MooltyZap.Core.Catalog;
@@ -43,7 +42,7 @@ public partial class ProfileEditorViewModel(IProfileRepository repository) : Obs
 
     private bool CanSave => !string.IsNullOrWhiteSpace(Name);
 
-    public void PrepareNew(IEnumerable<string> usedColors, RegionInfo? country)
+    public void PrepareNew(IEnumerable<string> usedColors)
     {
         ArgumentNullException.ThrowIfNull(usedColors);
 
@@ -51,7 +50,7 @@ public partial class ProfileEditorViewModel(IProfileRepository repository) : Obs
         Title = Strings.Profile_New;
         Name = string.Empty;
         Color = ProfileColors.FirstFree(usedColors);
-        LoadRegions(MovieRegions.FromCountry(country?.TwoLetterISORegionName));
+        LoadRegions(MovieRegions.FromLanguage(TextFormat.Language.Code));
         CanDelete = false;
         IsConfirmingDelete = false;
     }
@@ -64,7 +63,7 @@ public partial class ProfileEditorViewModel(IProfileRepository repository) : Obs
         Title = Strings.Profile_Edit;
         Name = profile.Name;
         Color = profile.Color;
-        LoadRegions(profile.Region);
+        LoadRegions(MovieRegions.FromCode(profile.Region));
         CanDelete = canDelete;
         IsConfirmingDelete = false;
     }

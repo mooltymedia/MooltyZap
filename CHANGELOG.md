@@ -9,7 +9,7 @@ Première version publique de MooltyZap, pour Windows, Android et iPhone.
 ### Le jeu
 
 - Une image de film, un nuage de mots où son titre est mélangé à ceux d'autres films, trente secondes et trois essais. Une partie compte dix films, de plus en plus difficiles.
-- Plus de 750 films : les grands succès du monde entier, plus ceux que l'on connaît dans le pays choisi. Les films trop violents, sanglants ou à caractère sexuel ne sont pas proposés.
+- Plus de 500 films : les grands succès du monde entier et, au choix de chacun, les films français ou les films anglais et américains. Les films trop violents, sanglants ou à caractère sexuel ne sont pas proposés.
 - Les petits mots oubliés ("le", "la", "dans"...) ne comptent pas comme une erreur, et un titre court ou un sous-titre suffit.
 - Sur Windows, on peut jouer à la souris ou au clavier.
 - Des sons et des animations, à couper dans les réglages.

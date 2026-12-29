@@ -9,10 +9,10 @@ public sealed class CloudSizeTests(ITestOutputHelper output)
     [Fact]
     public void Clouds_AreNeitherTinyNorHuge()
     {
-        var pool = MovieCatalog.Embedded.For(MovieRegions.France);
+        var pool = MovieCatalog.Embedded.For(MovieRegions.French);
         var random = new Random(5);
         var counts = AppLanguages.All
-            .SelectMany(language => pool.Select(movie => new GameSession([movie], pool, MovieRegions.France, language, GameRules.Standard, random).Current.Cloud.Words.Count))
+            .SelectMany(language => pool.Select(movie => new GameSession([movie], pool, MovieRegions.French, language, GameRules.Standard, random).Current.Cloud.Words.Count))
             .Order()
             .ToList();
 

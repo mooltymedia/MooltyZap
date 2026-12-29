@@ -100,13 +100,13 @@ internal sealed class SyncDevice : IDisposable
     }
 
     public Task<Profile> AddProfileAsync(string name, string color = "red") =>
-        Profiles.AddAsync(new ProfileDraft(name, color, MovieRegions.France), CancellationToken);
+        Profiles.AddAsync(new ProfileDraft(name, color, MovieRegions.French), CancellationToken);
 
     public async Task<Profile> GetProfileAsync(string name) =>
         (await Profiles.GetAllAsync(CancellationToken)).Single(profile => profile.Name == name);
 
     public async Task RenameAsync(string name, string newName, string color = "red") =>
-        await Profiles.UpdateAsync((await GetProfileAsync(name)).Id, new ProfileDraft(newName, color, MovieRegions.France), CancellationToken);
+        await Profiles.UpdateAsync((await GetProfileAsync(name)).Id, new ProfileDraft(newName, color, MovieRegions.French), CancellationToken);
 
     public async Task DeleteAsync(string name) => await Profiles.RemoveAsync((await GetProfileAsync(name)).Id, CancellationToken);
 

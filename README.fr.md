@@ -26,7 +26,7 @@ Les mots du titre sont sous tes yeux, mélangés à ceux d'autres films.<br>Tu a
 - 🔥 **Garde ta série** : chaque bonne réponse d'affilée ajoute 10 %, jusqu'à doubler tes points. Tu n'en perds jamais.
 - 📈 **Une cote pour ton niveau** : elle monte et descend selon la difficulté des films. Jouer plus ne suffit pas.
 - 🔗 **Sur ton PC et ton téléphone** : relie-les une fois, et tes profils et tes scores se suivent. Tout est chiffré, seuls tes appareils peuvent les lire.
-- 🌍 **Les films de ton pays** : les grands succès du monde entier, plus ceux que l'on connaît chez toi.
+- 🌍 **Les films que tu connais** : les grands succès du monde entier, plus les films français ou les films anglais et américains, à ton choix.
 - 👨‍👩‍👧 **Un profil par personne** : chacun ses scores et sa cote.
 - 🗣️ **En six langues** : français, anglais, espagnol, portugais, allemand et italien, avec les titres de chaque pays.
 

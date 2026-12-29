@@ -71,13 +71,8 @@ public static class TextFormat
 
     public static string Region(string region) => region switch
     {
-        MovieRegions.France => Strings.Region_FR,
-        MovieRegions.UnitedKingdom => Strings.Region_GB,
-        MovieRegions.UnitedStates => Strings.Region_US,
-        MovieRegions.Germany => Strings.Region_DE,
-        MovieRegions.Italy => Strings.Region_IT,
-        MovieRegions.Spanish => Strings.Region_ES,
-        MovieRegions.Brazil => Strings.Region_BR,
+        MovieRegions.French => Strings.Region_French,
+        MovieRegions.English => Strings.Region_English,
         _ => Strings.Region_WORLD,
     };
 

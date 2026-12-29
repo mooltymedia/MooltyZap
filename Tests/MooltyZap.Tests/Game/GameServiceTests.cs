@@ -110,6 +110,6 @@ public sealed class GameServiceTests : IDisposable
         var cancellationToken = TestContext.Current.CancellationToken;
         await new DatabaseMigrator(_database.ConnectionFactory, _database.BackupsDirectory, _clock).MigrateAsync(cancellationToken);
         return await new ProfileRepository(_database.ConnectionFactory, _clock)
-            .AddAsync(new ProfileDraft("Alex", "red", MovieRegions.France), cancellationToken);
+            .AddAsync(new ProfileDraft("Alex", "red", MovieRegions.French), cancellationToken);
     }
 }

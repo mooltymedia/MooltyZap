@@ -1,4 +1,3 @@
-using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
@@ -28,7 +27,7 @@ public partial class SettingsViewModel : ObservableObject
     [RelayCommand]
     public void Add()
     {
-        Editor.PrepareNew(Players.Items.Select(item => item.Color), RegionInfo.CurrentRegion);
+        Editor.PrepareNew(Players.Items.Select(item => item.Color));
         IsEditing = true;
     }
 

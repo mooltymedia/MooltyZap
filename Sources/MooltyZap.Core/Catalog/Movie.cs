@@ -34,9 +34,8 @@ public sealed record Movie
     public int StarsIn(string region)
     {
         var isFromHome = Region == MovieRegions.World
-            && region != MovieRegions.World
-            && region != MovieRegions.UnitedStates
-            && Countries.Any(country => MovieRegions.FromCountry(country) == region);
+            && region == MovieRegions.French
+            && Countries.Any(MovieRegions.IsFrench);
 
         return isFromHome ? Math.Max(MovieCatalog.MinStars, Stars - 1) : Stars;
     }

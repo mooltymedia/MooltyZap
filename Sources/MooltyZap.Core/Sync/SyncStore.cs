@@ -1,6 +1,7 @@
 using System.Data.Common;
 using Dapper;
 using Microsoft.Data.Sqlite;
+using MooltyZap.Core.Catalog;
 using MooltyZap.Core.Data;
 
 namespace MooltyZap.Core.Sync;
@@ -261,7 +262,10 @@ public sealed class SyncStore(ISqliteConnectionFactory connectionFactory, TimePr
     {
         var changed = new HashSet<string>(StringComparer.Ordinal);
         var valid = records.Where(record => record.IsValid).ToList();
-        var profiles = valid.Where(record => record.Entity == SyncRecord.Profile).ToList();
+        var profiles = valid
+            .Where(record => record.Entity == SyncRecord.Profile)
+            .Select(record => record with { Region = MovieRegions.FromCode(record.Region) })
+            .ToList();
 
         foreach (var profile in profiles.Where(profile => profile.IsDeleted == true))
         {

@@ -396,8 +396,8 @@ public sealed class ViewModelTests : IDisposable
     {
         var main = await CreateAsync();
         var repository = new ProfileRepository(_database.ConnectionFactory, TimeProvider.System);
-        await repository.AddAsync(new ProfileDraft("Alex", "red", MovieRegions.France), TestContext.Current.CancellationToken);
-        var sam = await repository.AddAsync(new ProfileDraft("Sam", "blue", MovieRegions.France), TestContext.Current.CancellationToken);
+        await repository.AddAsync(new ProfileDraft("Alex", "red", MovieRegions.French), TestContext.Current.CancellationToken);
+        var sam = await repository.AddAsync(new ProfileDraft("Sam", "blue", MovieRegions.French), TestContext.Current.CancellationToken);
         _settings.ActiveProfileId = "ancien";
 
         await main.ApplyRemoteChangesAsync(new Dictionary<string, string> { ["ancien"] = sam.Id }, TestContext.Current.CancellationToken);

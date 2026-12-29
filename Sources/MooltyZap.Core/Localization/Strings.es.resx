@@ -154,34 +154,19 @@
     <value>Nuevo perfil</value>
   </data>
   <data name="Profile_Region" xml:space="preserve">
-    <value>Películas de</value>
+    <value>Películas</value>
   </data>
   <data name="Profile_RegionHint" xml:space="preserve">
-    <value>Los grandes éxitos mundiales siempre están. Elige el país cuyas películas también conoces.</value>
+    <value>Los grandes éxitos mundiales siempre están. Añade las películas que también conoces: las francesas, o las británicas y estadounidenses.</value>
   </data>
   <data name="Profile_Save" xml:space="preserve">
     <value>Guardar</value>
   </data>
-  <data name="Region_BR" xml:space="preserve">
-    <value>Brasil</value>
+  <data name="Region_French" xml:space="preserve">
+    <value>Francés</value>
   </data>
-  <data name="Region_DE" xml:space="preserve">
-    <value>Alemania</value>
-  </data>
-  <data name="Region_ES" xml:space="preserve">
-    <value>España y Latinoamérica</value>
-  </data>
-  <data name="Region_FR" xml:space="preserve">
-    <value>Francia</value>
-  </data>
-  <data name="Region_GB" xml:space="preserve">
-    <value>Reino Unido</value>
-  </data>
-  <data name="Region_IT" xml:space="preserve">
-    <value>Italia</value>
-  </data>
-  <data name="Region_US" xml:space="preserve">
-    <value>Estados Unidos</value>
+  <data name="Region_English" xml:space="preserve">
+    <value>Inglés</value>
   </data>
   <data name="Region_WORLD" xml:space="preserve">
     <value>Todo el mundo</value>

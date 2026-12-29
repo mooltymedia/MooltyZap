@@ -13,7 +13,7 @@ public sealed class MoviePickerTests
     {
         List<Movie> pool = [.. TestMovies.CreateMany(9, 1), .. TestMovies.CreateMany(9, 2), .. TestMovies.CreateMany(9, 3)];
 
-        var movies = MoviePicker.Pick(pool, MovieRegions.France, GameRules.StarPlan(5), NothingPlayed, new Random(1));
+        var movies = MoviePicker.Pick(pool, MovieRegions.French, GameRules.StarPlan(5), NothingPlayed, new Random(1));
 
         Assert.Equal([1, 1, 1, 1, 1, 2, 2, 2, 3, 3], movies.Select(movie => movie.Stars));
         Assert.Equal(10, movies.Distinct().Count());

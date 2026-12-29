@@ -47,6 +47,26 @@ public sealed class DatabaseMigratorTests : IDisposable
         Assert.Single(Directory.GetFiles(_database.BackupsDirectory));
     }
 
+    [Fact]
+    public async Task MigrateAsync_KeepsThreeMovieChoices()
+    {
+        var cancellationToken = TestContext.Current.CancellationToken;
+        await new DatabaseMigrator(_database.ConnectionFactory, _database.BackupsDirectory, _clock, [.. DatabaseMigration.LoadEmbedded().Where(migration => migration.Version <= 4)])
+            .MigrateAsync(cancellationToken);
+        await _database.ExecuteAsync(
+            """
+            INSERT INTO profiles (id, name, color, region, position, created_at, updated_at)
+            SELECT value, value, 'red', value, key + 1, '2026-12-28', '2026-12-28'
+            FROM json_each('["WORLD","FR","US","GB","DE","IT","ES","BR"]');
+            UPDATE sync_state SET is_tracking = 1;
+            """);
+
+        await new DatabaseMigrator(_database.ConnectionFactory, _database.BackupsDirectory, _clock).MigrateAsync(cancellationToken);
+
+        Assert.Equal(["WORLD", "FR", "US", "US", "WORLD", "WORLD", "WORLD", "WORLD"], await _database.QueryStringsAsync("SELECT region FROM profiles ORDER BY position;"));
+        Assert.Equal(["BR", "DE", "ES", "GB", "IT"], await _database.QueryStringsAsync("SELECT record_id FROM sync_outbox ORDER BY record_id;"));
+    }
+
     [Theory]
     [InlineData(0, 0)]
     [InlineData(1, 1)]

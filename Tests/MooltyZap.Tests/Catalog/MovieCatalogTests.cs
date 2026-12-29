@@ -27,7 +27,6 @@ public sealed class MovieCatalogTests
         Assert.NotEmpty(movie.Directors);
         Assert.NotEmpty(movie.Countries);
         Assert.NotEmpty(movie.Themes);
-        Assert.True(MovieRegions.IsKnown(movie.Region));
         Assert.All(AppLanguages.All, language =>
         {
             Assert.True(movie.Title.ContainsKey(language.Code), $"{movie.Id} {language.Code}");
@@ -93,23 +92,30 @@ public sealed class MovieCatalogTests
     }
 
     [Theory]
-    [InlineData("FR", "FR")]
-    [InlineData("be", "FR")]
-    [InlineData("AT", "DE")]
-    [InlineData("MX", "ES")]
-    [InlineData("BR", "BR")]
-    [InlineData("PT", "WORLD")]
-    [InlineData("JP", "WORLD")]
+    [InlineData("fr", "FR")]
+    [InlineData("en", "US")]
+    [InlineData("de", "WORLD")]
     [InlineData(null, "WORLD")]
-    public void FromCountry_FindsTheList(string? country, string expected) =>
-        Assert.Equal(expected, MovieRegions.FromCountry(country));
+    public void FromLanguage_FindsTheChoice(string? language, string expected) =>
+        Assert.Equal(expected, MovieRegions.FromLanguage(language));
+
+    [Theory]
+    [InlineData("WORLD", 289)]
+    [InlineData("FR", 389)]
+    [InlineData("US", 407)]
+    public void EachChoice_HasItsMovies(string region, int expected) => Assert.Equal(expected, Catalog.For(region).Count);
+
+    [Fact]
+    public void EveryMovie_BelongsToAChoice() =>
+        Assert.Equal(["FR", "GB", "US", "WORLD"], Catalog.Movies.Select(movie => movie.Region).Distinct().Order(StringComparer.Ordinal));
 
     [Fact]
     public void StarsIn_AWorldMovieIsEasierAtHome()
     {
-        var movie = TestMovies.Create("a", "Un film", stars: 2, country: "IT");
+        var movie = TestMovies.Create("a", "Un film", stars: 2, country: "BE");
 
-        Assert.Equal(1, movie.StarsIn(MovieRegions.Italy));
-        Assert.Equal(2, movie.StarsIn(MovieRegions.France));
+        Assert.Equal(1, movie.StarsIn(MovieRegions.French));
+        Assert.Equal(2, movie.StarsIn(MovieRegions.English));
+        Assert.Equal(2, movie.StarsIn(MovieRegions.World));
     }
 }

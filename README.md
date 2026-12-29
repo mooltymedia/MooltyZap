@@ -26,7 +26,7 @@ The words of the title are right in front of you, mixed with those of other movi
 - 🔥 **Keep your streak**: every right answer in a row adds 10%, up to double points. You never lose any.
 - 📈 **A rating for your level**: it goes up and down with how hard the movies are. Playing more is not enough.
 - 🔗 **On your PC and your phone**: link them once, and your profiles and scores follow you. Everything is encrypted, and only your devices can read it.
-- 🌍 **Movies from your country**: the biggest hits from around the world, plus the ones people know where you live.
+- 🌍 **Movies you know**: the biggest hits from around the world, plus French movies or British and American ones, as you choose.
 - 👨‍👩‍👧 **One profile per person**: everyone has their own scores and rating.
 - 🗣️ **In six languages**: English, French, Spanish, Portuguese, German and Italian, with the titles used in each country.
 

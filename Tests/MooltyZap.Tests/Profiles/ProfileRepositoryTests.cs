@@ -25,12 +25,12 @@ public sealed class ProfileRepositoryTests : IAsyncLifetime
         var cancellationToken = TestContext.Current.CancellationToken;
         var repository = new ProfileRepository(_database.ConnectionFactory, _clock);
 
-        var alex = await repository.AddAsync(new ProfileDraft(" Alex ", "red", MovieRegions.France), cancellationToken);
-        var lou = await repository.AddAsync(new ProfileDraft("Lou", "blue", MovieRegions.Brazil), cancellationToken);
-        await repository.UpdateAsync(alex.Id, new ProfileDraft("Alexis", "gold", MovieRegions.Italy), cancellationToken);
+        var alex = await repository.AddAsync(new ProfileDraft(" Alex ", "red", MovieRegions.French), cancellationToken);
+        var lou = await repository.AddAsync(new ProfileDraft("Lou", "blue", MovieRegions.English), cancellationToken);
+        await repository.UpdateAsync(alex.Id, new ProfileDraft("Alexis", "gold", MovieRegions.World), cancellationToken);
 
         var profiles = await repository.GetAllAsync(cancellationToken);
-        Assert.Equal([("Alexis", "gold", "IT", 1), ("Lou", "blue", "BR", 2)],
+        Assert.Equal([("Alexis", "gold", "WORLD", 1), ("Lou", "blue", "US", 2)],
             profiles.Select(profile => (profile.Name, profile.Color, profile.Region, profile.Position)));
 
         await repository.RemoveAsync(alex.Id, cancellationToken);
@@ -42,6 +42,7 @@ public sealed class ProfileRepositoryTests : IAsyncLifetime
     [InlineData("Un prénom vraiment beaucoup trop long", "red", "FR")]
     [InlineData("Alex", "beige", "FR")]
     [InlineData("Alex", "red", "XX")]
+    [InlineData("Alex", "red", "GB")]
     public async Task AddAsync_RefusesInvalidProfiles(string name, string color, string region) =>
         await Assert.ThrowsAnyAsync<ArgumentException>(() => new ProfileRepository(_database.ConnectionFactory, _clock)
             .AddAsync(new ProfileDraft(name, color, region), TestContext.Current.CancellationToken));

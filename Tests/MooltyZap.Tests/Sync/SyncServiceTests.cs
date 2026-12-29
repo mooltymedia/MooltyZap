@@ -167,6 +167,25 @@ public sealed class SyncServiceTests
         Assert.Equal(0, await computer.Store.CountPendingAsync(CancellationToken));
     }
 
+    [Theory]
+    [InlineData("GB", "US")]
+    [InlineData("DE", "WORLD")]
+    [InlineData("BR", "WORLD")]
+    public async Task AProfileOfAnOlderVersion_TakesOneOfTheThreeMovieChoices(string sent, string expected)
+    {
+        await using var server = await LocalServer.StartAsync();
+        using var computer = await SyncDevice.CreateAsync(server, 1, "Alex");
+        using var phone = await SyncDevice.CreateAsync(server, 2);
+        await phone.LinkAsync(computer);
+        var groupId = (await computer.Store.GetStateAsync(CancellationToken)).GroupId!;
+        var profile = SyncRecord.FromJson("""{"entity":"profile","id":"p","name":"Lou","color":"blue","isChild":false,"region":"FR","updatedAt":"2026-12-20T10:00:00.000Z"}"""u8)! with { Region = sent };
+
+        await computer.Store.ApplyAsync(groupId, [profile], 0, CancellationToken);
+
+        Assert.Equal(expected, (await computer.GetProfileAsync("Lou")).Region);
+        Assert.Empty(await computer.Store.ApplyAsync(groupId, [profile], 0, CancellationToken));
+    }
+
     [Fact]
     public async Task SentRecords_StayReadableByOlderVersions()
     {

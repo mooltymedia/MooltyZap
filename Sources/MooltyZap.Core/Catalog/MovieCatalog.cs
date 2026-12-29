@@ -28,7 +28,7 @@ public sealed class MovieCatalog
     public Movie? Find(string id) => _movies.GetValueOrDefault(id);
 
     public IReadOnlyList<Movie> For(string region) =>
-        [.. Movies.Where(movie => movie.Region == MovieRegions.World || movie.Region == region)];
+        [.. Movies.Where(movie => movie.Region == MovieRegions.World || MovieRegions.FromCode(movie.Region) == region)];
 
     private static MovieCatalog LoadEmbedded()
     {
