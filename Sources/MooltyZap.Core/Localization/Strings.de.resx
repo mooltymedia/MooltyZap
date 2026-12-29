@@ -222,6 +222,9 @@
   <data name="Settings_Sounds" xml:space="preserve">
     <value>Töne</value>
   </data>
+  <data name="Startup_AlreadyOpen" xml:space="preserve">
+    <value>MooltyZap ist bereits geöffnet, reagiert aber nicht. Schließe es und starte es dann neu.</value>
+  </data>
   <data name="Startup_Failed" xml:space="preserve">
     <value>MooltyZap hat ein Problem: {0}</value>
   </data>

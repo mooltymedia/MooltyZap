@@ -65,6 +65,8 @@ MooltyZap.exe --capture=<dossier> --language=fr
 
 Langues possibles : `fr`, `en`, `es`, `pt`, `de`, `it`.
 
+Un seul MooltyZap peut être ouvert par session Windows, quel que soit son dossier : installateur, version portable ou Microsoft Store. Un second lancement ramène au premier plan la fenêtre ouverte, ou prévient si elle ne répond pas. Le verrou s'appelle `MooltyMedia.MooltyZap` ; l'installateur (`AppMutex`) attend le même. Une version compilée en `Debug` a son propre verrou, et n'est donc pas gênée par un MooltyZap installé. Pour essayer une version publiée à côté d'une autre, lui donner un autre nom : `-p:MooltyZapInstanceName=<nom>`. Les captures d'écran n'utilisent pas le verrou.
+
 ## Publier l'application Windows
 
 ```
@@ -75,7 +77,7 @@ Le profil `Portable` publie une version légère, pour un PC qui a déjà .NET 1
 
 ### Sortir une version
 
-Le numéro est le même sur Windows, Microsoft Store, Android et iPhone. Il monte dès qu'un paquet modifié est donné à quelqu'un, même pour un essai : un même numéro veut dire le même contenu partout. La 1.1.0 sera la première version publique ; si un paquet modifié repart pendant les essais, il devient 1.1.1, et ainsi de suite.
+Le numéro est le même sur Windows, Microsoft Store, Android et iPhone. Il monte dès qu'un paquet modifié est donné à quelqu'un, même pour un essai : un même numéro veut dire le même contenu partout. Tant que rien n'est public, le `CHANGELOG.md` garde une seule partie "en préparation", qui prend le numéro en cours.
 
 Changer `Version` dans `Directory.Build.props`, mettre à jour le `CHANGELOG.md`, puis, avec [Inno Setup 6](https://jrsoftware.org/isinfo.php) :
 

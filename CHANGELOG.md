@@ -2,7 +2,7 @@
 
 Le numéro de version est le même partout : Windows, Microsoft Store, Android et iPhone.
 
-## 1.1.0 - en préparation
+## 1.1.1 - en préparation
 
 Première version publique de MooltyZap, pour Windows, Android et iPhone.
 
@@ -29,6 +29,7 @@ Première version publique de MooltyZap, pour Windows, Android et iPhone.
 
 ### Partout
 
+- Windows : une seule fenêtre à la fois. Relancer MooltyZap ramène au premier plan celle qui est ouverte.
 - Français, anglais, espagnol, portugais, allemand et italien.
 - Ni compte, ni publicité, et pas besoin d'internet pour jouer.
 - Windows : un installateur et des versions portables. MooltyZap cherche les mises à jour au lancement et propose de les installer ; un réglage permet de ne pas chercher.

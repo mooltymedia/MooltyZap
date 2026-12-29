@@ -26,6 +26,10 @@ public static class AppInfo
         ?? typeof(AppInfo).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>()
             .FirstOrDefault(metadata => metadata.Key == "MooltyZapSyncServer")?.Value;
 
+    public static string InstanceName { get; } =
+        typeof(AppInfo).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>()
+            .First(metadata => metadata.Key == "MooltyZapInstanceName").Value!;
+
     public static string UserAgent { get; } = $"{Name}/{Version}";
 
     public static string Title { get; } = $"{Name} {Version}";

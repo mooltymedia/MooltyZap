@@ -11,7 +11,7 @@
     <Product>MooltyZap</Product>
     <Authors>MooltyMedia</Authors>
     <Copyright>© 2026 Mathieu Colin</Copyright>
-    <Version>1.1.0</Version>
+    <Version>1.1.1</Version>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
   </PropertyGroup>
 

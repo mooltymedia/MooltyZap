@@ -13,6 +13,15 @@
     <NoWarn>$(NoWarn);WPF0001</NoWarn>
   </PropertyGroup>
 
+  <PropertyGroup Condition="'$(MooltyZapInstanceName)' == ''">
+    <MooltyZapInstanceName>MooltyMedia.MooltyZap</MooltyZapInstanceName>
+    <MooltyZapInstanceName Condition="'$(Configuration)' != 'Release'">$(MooltyZapInstanceName).Development</MooltyZapInstanceName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AssemblyMetadata Include="MooltyZapInstanceName" Value="$(MooltyZapInstanceName)" />
+  </ItemGroup>
+
   <ItemGroup>
     <Resource Include="Assets\*.ico" />
     <Resource Include="Assets\*.png" />

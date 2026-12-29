@@ -31,8 +31,11 @@ public partial class App : Application
 
     private static readonly TimeSpan LastSyncTimeout = TimeSpan.FromSeconds(6);
 
-    private static readonly Mutex RunningMutex = new(false, "MooltyMedia.MooltyZap");
+    private static readonly TimeSpan InstanceTimeout = TimeSpan.FromSeconds(12);
 
+    private static readonly TimeSpan UpdateLockTimeout = TimeSpan.FromSeconds(5);
+
+    private InstanceLock? _instanceLock;
     private ServiceProvider? _services;
     private MooltyZapPaths? _paths;
     private MainViewModel? _main;
@@ -44,7 +47,6 @@ public partial class App : Application
     {
         ArgumentNullException.ThrowIfNull(e);
         base.OnStartup(e);
-        GC.KeepAlive(RunningMutex);
         DispatcherUnhandledException += OnUnhandledException;
 
         try
@@ -72,10 +74,11 @@ public partial class App : Application
             var sync = _services.GetRequiredService<DeviceSync>();
             Task.Run(sync.PauseAsync).Wait(LastSyncTimeout);
             _services.Dispose();
-            RunningMutex.Dispose();
+            _instanceLock?.Dispose();
             restarter.StartNextIfRequested();
         }
 
+        _instanceLock?.Dispose();
         base.OnExit(e);
     }
 
@@ -83,6 +86,17 @@ public partial class App : Application
     {
         TextFormat.Use(AppLanguages.Resolve(null, hasExistingData: false, CultureInfo.CurrentUICulture));
 
+        using (await Task.Run(() => InstanceLock.Acquire(AppInfo.InstanceName, UpdateLockTimeout)))
+        {
+            await ReplaceFilesAsync(command);
+        }
+
+        Process.Start(new ProcessStartInfo(command.ExecutablePath, command.Arguments))?.Dispose();
+        Shutdown();
+    }
+
+    private static async Task ReplaceFilesAsync(UpdateCommand command)
+    {
         try
         {
             await command.InstallAsync(AppContext.BaseDirectory);
@@ -91,10 +105,28 @@ public partial class App : Application
         {
             MessageBox.Show(TextFormat.Fill(Strings.Update_InstallFailed, exception.Message), AppInfo.Name, MessageBoxButton.OK, MessageBoxImage.Warning);
         }
-
-        Process.Start(new ProcessStartInfo(command.ExecutablePath, command.Arguments))?.Dispose();
-        Shutdown();
     }
+
+    private async Task<bool> AcquireInstanceLockAsync()
+    {
+        ForegroundWindow.AllowOtherProcesses();
+        var result = await Task.Run(() => InstanceLock.AcquireOrShowExisting(AppInfo.InstanceName, InstanceTimeout));
+        _instanceLock = result.Lock;
+        if (_instanceLock is null && !result.ExistingWasShown)
+        {
+            var settings = new SettingsStore(new MooltyZapPaths(FindDataDirectory()).SettingsPath).Settings;
+            TextFormat.Use(AppLanguages.Resolve(settings.Language, hasExistingData: false, CultureInfo.CurrentUICulture));
+            MessageBox.Show(Strings.Startup_AlreadyOpen, AppInfo.Name, MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+
+        return _instanceLock is not null;
+    }
+
+    private void ShowOnRequest() => _instanceLock?.OnShowRequested(confirm => Dispatcher.BeginInvoke(() =>
+    {
+        ForegroundWindow.Show(_window!);
+        confirm();
+    }));
 
     private static HttpClient CreateUpdateHttpClient()
     {
@@ -179,6 +211,11 @@ public partial class App : Application
     {
         var captureDirectory = ReadOption(arguments, CaptureOption);
         _isCapturing = captureDirectory is not null;
+        if (!_isCapturing && !await AcquireInstanceLockAsync())
+        {
+            Shutdown();
+            return;
+        }
 
         using var temporary = _isCapturing ? new TemporaryDirectory() : null;
         _paths = new MooltyZapPaths(temporary?.Path ?? FindDataDirectory());
@@ -211,6 +248,7 @@ public partial class App : Application
             return;
         }
 
+        ShowOnRequest();
         await _services.GetRequiredService<DeviceSync>().StartAsync($"{Environment.MachineName}|{_paths.DatabasePath}");
         await _update.CheckAsync(CancellationToken.None);
     }

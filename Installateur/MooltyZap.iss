@@ -1,6 +1,9 @@
 ﻿#ifndef AppVersion
   #error AppVersion is required
 #endif
+#ifndef InstanceName
+  #define InstanceName "MooltyMedia.MooltyZap"
+#endif
 #ifndef SourceDir
   #error SourceDir is required
 #endif
@@ -14,7 +17,7 @@ AppPublisher=MooltyMedia
 AppPublisherURL=https://github.com/mooltymedia/MooltyZap
 AppSupportURL=https://github.com/mooltymedia/MooltyZap
 AppUpdatesURL=https://github.com/mooltymedia/MooltyZap/releases/latest
-AppMutex=MooltyMedia.MooltyZap
+AppMutex={#InstanceName}
 VersionInfoVersion={#AppVersion}
 DefaultDirName={autopf}\MooltyMedia\MooltyZap
 DisableProgramGroupPage=yes
