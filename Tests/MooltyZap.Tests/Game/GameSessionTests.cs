@@ -28,20 +28,19 @@ public sealed class GameSessionTests
     }
 
     [Fact]
-    public void TryAnswer_ThreeMistakesEndTheRoundWithoutPoints()
+    public void TryAnswer_TwoMistakesEndTheRoundWithoutPoints()
     {
         var round = Create(GameRules.Standard).Current;
 
         Assert.False(round.TryAnswer([]));
-        Assert.Equal(3, round.AttemptsLeft);
+        Assert.Equal(2, round.AttemptsLeft);
 
         Assert.False(round.TryAnswer([0]));
         Assert.Equal(60, round.PossibleGain(0).Total);
-        Assert.False(round.TryAnswer([0]));
         Assert.Null(round.Result);
         Assert.False(round.TryAnswer([0]));
 
-        Assert.Equal((RoundOutcome.Failed, 3, 0), (round.Result!.Outcome, round.Result.Attempts, round.Result.Points));
+        Assert.Equal((RoundOutcome.Failed, 2, 0), (round.Result!.Outcome, round.Result.Attempts, round.Result.Points));
         Assert.Throws<InvalidOperationException>(() => round.TryAnswer([0]));
         Assert.Throws<InvalidOperationException>(round.Skip);
     }

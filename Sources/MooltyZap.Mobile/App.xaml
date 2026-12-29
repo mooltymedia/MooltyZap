@@ -136,6 +136,25 @@
             <Setter Property="MinimumHeightRequest" Value="50" />
             <Setter Property="Padding" Value="16,0" />
         </Style>
+        <Style x:Key="NavButton" TargetType="Border">
+            <Setter Property="BackgroundColor" Value="#40FFFFFF" />
+            <Setter Property="Stroke" Value="#2EFFFFFF" />
+            <Setter Property="StrokeThickness" Value="1" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 24" />
+            <Setter Property="WidthRequest" Value="48" />
+            <Setter Property="HeightRequest" Value="48" />
+        </Style>
+        <Style x:Key="NavIcon" TargetType="Path">
+            <Setter Property="Stroke" Value="#FF9A8A" />
+            <Setter Property="StrokeThickness" Value="1.9" />
+            <Setter Property="StrokeLineCap" Value="Round" />
+            <Setter Property="StrokeLineJoin" Value="Round" />
+            <Setter Property="WidthRequest" Value="24" />
+            <Setter Property="HeightRequest" Value="24" />
+            <Setter Property="HorizontalOptions" Value="Center" />
+            <Setter Property="VerticalOptions" Value="Center" />
+            <Setter Property="InputTransparent" Value="True" />
+        </Style>
         <Style x:Key="LinkButton" TargetType="Button">
             <Setter Property="BackgroundColor" Value="Transparent" />
             <Setter Property="TextColor" Value="{StaticResource Soft}" />
@@ -144,16 +163,19 @@
             <Setter Property="MinimumHeightRequest" Value="46" />
             <Setter Property="Padding" Value="12,0" />
         </Style>
+        <x:Double x:Key="WordFontSize">18</x:Double>
+        <x:Double x:Key="WordHeight">46</x:Double>
+        <Thickness x:Key="WordPadding">14,0</Thickness>
         <Style x:Key="WordButton" TargetType="Button">
             <Setter Property="BackgroundColor" Value="{StaticResource Chip}" />
             <Setter Property="TextColor" Value="{StaticResource Text}" />
-            <Setter Property="FontSize" Value="18" />
+            <Setter Property="FontSize" Value="{DynamicResource WordFontSize}" />
             <Setter Property="FontAttributes" Value="Bold" />
             <Setter Property="CornerRadius" Value="14" />
             <Setter Property="BorderWidth" Value="0" />
-            <Setter Property="MinimumHeightRequest" Value="46" />
-            <Setter Property="MinimumWidthRequest" Value="46" />
-            <Setter Property="Padding" Value="14,0" />
+            <Setter Property="MinimumHeightRequest" Value="{DynamicResource WordHeight}" />
+            <Setter Property="MinimumWidthRequest" Value="{DynamicResource WordHeight}" />
+            <Setter Property="Padding" Value="{DynamicResource WordPadding}" />
         </Style>
         <Style x:Key="AnswerButton" TargetType="Button">
             <Setter Property="Background" Value="{StaticResource Steel}" />

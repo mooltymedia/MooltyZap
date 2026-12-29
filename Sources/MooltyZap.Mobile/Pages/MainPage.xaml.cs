@@ -29,18 +29,21 @@ public partial class MainPage : ContentPage
 
     public void Pause()
     {
+        Film.Pause();
         GameScreen.Pause();
         DevicesScreen.Pause();
     }
 
     public void Resume()
     {
+        MoveFilm();
         GameScreen.Resume();
         DevicesScreen.Resume();
     }
 
     public void Detach()
     {
+        Film.Detach();
         _main.PropertyChanged -= OnMainChanged;
         GameScreen.Detach();
         SettingsScreen.Detach();
@@ -79,11 +82,29 @@ public partial class MainPage : ContentPage
         {
             ShowScreen();
         }
+        else if (e.PropertyName == nameof(MainViewModel.IsWelcomeVisible))
+        {
+            MoveFilm();
+        }
+    }
+
+    private void MoveFilm()
+    {
+        if (_main.Screen == AppScreen.Home && !_main.IsWelcomeVisible)
+        {
+            Film.Play();
+        }
+        else
+        {
+            Film.Pause();
+        }
     }
 
     private void ShowScreen()
     {
         HomeScreen.IsVisible = _main.Screen == AppScreen.Home;
+        Backdrop.IsVisible = HomeScreen.IsVisible;
+        MoveFilm();
         GameScreen.IsVisible = _main.Screen == AppScreen.Game;
         ScoresScreen.IsVisible = _main.Screen == AppScreen.Scores;
         SettingsScreen.IsVisible = _main.Screen == AppScreen.Settings;

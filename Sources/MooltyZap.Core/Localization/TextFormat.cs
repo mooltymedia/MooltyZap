@@ -37,6 +37,15 @@ public static class TextFormat
 
     public static string RatingChange(int change) => $"{Strings.Rating_Name} {Gain(change)}";
 
+    public static string PlayerLevel(int rank) => rank switch
+    {
+        1 => Strings.Rank_1,
+        2 => Strings.Rank_2,
+        3 => Strings.Rank_3,
+        4 => Strings.Rank_4,
+        _ => Strings.Rank_5,
+    };
+
     public static string Multiplier(int percent) => Fill("×{0:0.#}", percent / 100.0);
 
     public static string Breakdown(RoundGain gain, int attempts)

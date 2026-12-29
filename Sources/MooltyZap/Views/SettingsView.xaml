@@ -14,7 +14,7 @@
                         Command="{Binding DataContext.NavigateCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{x:Static vm:AppScreen.Home}" />
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
                     <Button Style="{StaticResource LinkButton}" Content="{x:Static l:Strings.Nav_About}" Command="{Binding DataContext.OpenAboutCommand, RelativeSource={RelativeSource AncestorType=Window}}" />
-                    <Button Style="{StaticResource LinkButton}" Content="{x:Static l:Strings.Nav_Back}"
+                    <Button Style="{StaticResource NavButton}" Tag="{StaticResource BackIcon}" Content="{x:Static l:Strings.Nav_Back}"
                             Command="{Binding DataContext.NavigateCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{x:Static vm:AppScreen.Home}" />
                 </StackPanel>
             </Grid>

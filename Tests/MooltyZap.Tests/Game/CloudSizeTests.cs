@@ -17,7 +17,7 @@ public sealed class CloudSizeTests(ITestOutputHelper output)
             .ToList();
 
         output.WriteLine($"{counts[0]} {counts[counts.Count / 10]} {counts[counts.Count / 2]} {counts[counts.Count * 9 / 10]} {counts[^1]}");
-        Assert.InRange(counts[0], 12, 30);
-        Assert.InRange(counts[counts.Count * 9 / 10], 1, 18);
+        Assert.InRange(counts[0], 10, 30);
+        Assert.InRange(counts[counts.Count * 9 / 10], 1, 20);
     }
 }

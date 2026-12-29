@@ -8,7 +8,7 @@
 
 ### Une image. Un nuage de mots. Quel est ce film ?
 
-Les mots du titre sont sous tes yeux, mélangés à ceux d'autres films.<br>Tu as trente secondes et trois essais.
+Les mots du titre sont sous tes yeux, mélangés à ceux d'autres films.<br>Tu as trente secondes et deux essais.
 
 **[Jouer dans ton navigateur](https://mooltyzap.mooltymedia.com/)** · [Confidentialité](https://mooltyzap.mooltymedia.com/confidentialite) · [Développer MooltyZap](Documentation/D%C3%A9veloppement.md) · [Nouveautés](CHANGELOG.md)
 
@@ -24,10 +24,10 @@ Les mots du titre sont sous tes yeux, mélangés à ceux d'autres films.<br>Tu a
 - 🧩 **Le titre est là** : touche ses mots dans le nuage. Ceux des autres films sont là pour te tromper.
 - ⭐ **Plus le film est rare, plus il rapporte** : 100 points pour un film très connu, 300 pour un film pour cinéphiles, et un bonus si tu réponds vite.
 - 🔥 **Garde ta série** : chaque bonne réponse d'affilée ajoute 10 %, jusqu'à doubler tes points. Tu n'en perds jamais.
-- 📈 **Une cote pour ton niveau** : elle monte et descend selon la difficulté des films. Jouer plus ne suffit pas.
+- 📈 **Cinq niveaux, de Figurant à Légende** : le tien monte et descend selon la difficulté des films. Jouer plus ne suffit pas.
 - 🔗 **Sur ton PC et ton téléphone** : relie-les une fois, et tes profils et tes scores se suivent. Tout est chiffré, seuls tes appareils peuvent les lire.
 - 🌍 **Les films que tu connais** : les grands succès du monde entier, plus les films français ou les films anglais et américains, à ton choix.
-- 👨‍👩‍👧 **Un profil par personne** : chacun ses scores et sa cote.
+- 👨‍👩‍👧 **Un profil par personne** : chacun ses scores et son niveau.
 - 🗣️ **En six langues** : français, anglais, espagnol, portugais, allemand et italien, avec les titres de chaque pays.
 
 ## Trouvé !

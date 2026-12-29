@@ -23,6 +23,64 @@ public sealed class WordCloudTests
     }
 
     [Fact]
+    public void Mix_SharesTheWordsThatSeveralTitlesHaveAtTheSamePlace()
+    {
+        IReadOnlyList<string> answer = ["LE", "PARFUM", "DE", "ROSE"];
+        IReadOnlyList<IReadOnlyList<string>> others = [["LE", "SALAIRE", "DE", "LA", "PEUR"], ["LE", "KID"], ["LES", "TEMPS", "DE", "VIVRE"]];
+
+        for (var seed = 0; seed < 200; seed++)
+        {
+            var cloud = WordCloud.Mix(answer, others, new Random(seed));
+
+            Assert.All(cloud.Words.Zip(cloud.Words.Skip(1)), pair => Assert.NotEqual(pair.First, pair.Second));
+            Assert.All(others.Prepend(answer), title => Assert.True(IsInOrder(title, cloud.Words)));
+            Assert.InRange(cloud.Words.Count, 10, 13);
+            Assert.True(cloud.IsAnswer(Answers.Select(cloud)));
+        }
+    }
+
+    [Fact]
+    public void Mix_KeepsAWordThatIsTwiceInTheSameTitle()
+    {
+        var cloud = WordCloud.Mix(["BANG", "BANG"], [["BANG"]], new Random(1));
+
+        Assert.Equal(["BANG", "BANG"], cloud.Words);
+    }
+
+    [Fact]
+    public void For_NeverPutsTheSameWordTwiceInARowUnlessATitleDoes()
+    {
+        var pool = MovieCatalog.Embedded.For(MovieRegions.French);
+        var random = new Random(12);
+
+        Assert.All([TestMovies.French, AppLanguages.FromCode("it")], language => Assert.All(pool, movie =>
+        {
+            var decoys = DecoyPicker.Pick(movie, pool, GameRules.CloudSizeFor(2), language, random);
+            var culture = System.Globalization.CultureInfo.GetCultureInfo(language.CultureName);
+            var doubles = decoys.Prepend(movie).Select(item => TitleWords.Split(item.Title.In(language.Code), culture)).SelectMany(FindDoubles).ToHashSet();
+
+            Assert.Subset(doubles, FindDoubles(WordCloud.For(movie, decoys, language, random).Words).ToHashSet());
+        }));
+    }
+
+    private static IEnumerable<string> FindDoubles(IReadOnlyList<string> words) =>
+        words.Zip(words.Skip(1)).Where(pair => pair.First == pair.Second).Select(pair => pair.First);
+
+    private static bool IsInOrder(IReadOnlyList<string> title, IReadOnlyList<string> words)
+    {
+        var found = 0;
+        foreach (var word in words)
+        {
+            if (found < title.Count && title[found] == word)
+            {
+                found++;
+            }
+        }
+
+        return found == title.Count;
+    }
+
+    [Fact]
     public void IsAnswer_AcceptsEitherOfTwoIdenticalWords()
     {
         var cloud = new WordCloud(["LE", "KID"], ["LE", "CIRQUE", "KID", "LE"]);

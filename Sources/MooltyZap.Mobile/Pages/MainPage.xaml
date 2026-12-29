@@ -12,6 +12,19 @@
              BackgroundColor="#1C1A1B">
     <Grid SafeAreaEdges="None" Background="{StaticResource Room}">
         <BoxView Background="{StaticResource RoomGlow}" Color="Transparent" InputTransparent="True" />
+        <Grid x:Name="Backdrop" SafeAreaEdges="None" AutomationProperties.ExcludedWithChildren="True">
+            <c:FilmStrips x:Name="Film" Pictures="{Binding Home.Backdrop}" SafeAreaEdges="None" />
+            <Grid SafeAreaEdges="None">
+                <Grid.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Offset="0" Color="#B0170B0C" />
+                        <GradientStop Offset="0.28" Color="#DE170B0C" />
+                        <GradientStop Offset="0.72" Color="#DE170B0C" />
+                        <GradientStop Offset="1" Color="#B026080A" />
+                    </LinearGradientBrush>
+                </Grid.Background>
+            </Grid>
+        </Grid>
         <views:HomeView x:Name="HomeScreen" SafeAreaEdges="All" />
         <views:ScoresView x:Name="ScoresScreen" BindingContext="{Binding Scores}" SafeAreaEdges="All" IsVisible="False" />
         <views:SettingsView x:Name="SettingsScreen" BindingContext="{Binding Settings}" SafeAreaEdges="All" IsVisible="False" />

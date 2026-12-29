@@ -175,7 +175,7 @@
     <value>Bestes Spiel</value>
   </data>
   <data name="Scores_BestStreak" xml:space="preserve">
-    <value>Längste Serie</value>
+    <value>Meiste Filme in Folge</value>
   </data>
   <data name="Scores_Details" xml:space="preserve">
     <value>Spiele: {0}   ·   Filme gesehen: {1}   ·   Erraten: {2}   ·   Verfehlt: {3}   ·   Übersprungen: {4}</value>
@@ -307,16 +307,16 @@
     <value>Serie {0}</value>
   </data>
   <data name="Rating_Name" xml:space="preserve">
-    <value>Wertung</value>
+    <value>Level</value>
   </data>
   <data name="Rating_Provisional" xml:space="preserve">
-    <value>Vorläufige Wertung: {0} von {1} Filmen</value>
+    <value>Noch {0}, um dein Level genau zu bestimmen</value>
   </data>
   <data name="Rating_Seen" xml:space="preserve">
-    <value>Film schon gesehen: Deine Wertung bleibt gleich</value>
+    <value>Film schon gesehen: Dein Level bleibt gleich</value>
   </data>
   <data name="Rating_Explanation" xml:space="preserve">
-    <value>Die Wertung misst dein Können: Sie steigt und fällt je nach Schwierigkeit der Filme. Mehr spielen reicht nicht, und jeder Film zählt nur beim ersten Mal.</value>
+    <value>Ein erratener Film hebt dein Level, ein verfehlter senkt es. Je schwieriger der Film, desto mehr bringt er. Jeder Film zählt nur beim ersten Mal.</value>
   </data>
   <data name="Devices_Title" xml:space="preserve">
     <value>Gerät verbinden</value>
@@ -492,5 +492,26 @@ Scanne diesen Code mit einem Handy oder tippe ihn ein.</value>
   </data>
   <data name="Restore_Retry" xml:space="preserve">
     <value>Noch einmal versuchen</value>
+  </data>
+  <data name="Rating_Next" xml:space="preserve">
+    <value>Nächstes Level: {0} (noch {1})</value>
+  </data>
+  <data name="Rating_Top" xml:space="preserve">
+    <value>Du bist auf dem höchsten Level!</value>
+  </data>
+  <data name="Rank_1" xml:space="preserve">
+    <value>Statistenrolle</value>
+  </data>
+  <data name="Rank_2" xml:space="preserve">
+    <value>Nebenrolle</value>
+  </data>
+  <data name="Rank_3" xml:space="preserve">
+    <value>Hauptrolle</value>
+  </data>
+  <data name="Rank_4" xml:space="preserve">
+    <value>Star</value>
+  </data>
+  <data name="Rank_5" xml:space="preserve">
+    <value>Legende</value>
   </data>
 </root>

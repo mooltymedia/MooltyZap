@@ -9,7 +9,10 @@ public partial class GameView : ContentView
     private const double WideScreen = 9.0 / 16;
     private const double TallestScene = 0.34;
     private const double TallestSceneOnSmallScreen = 0.26;
+    private const double SmallestScene = 0.17;
     private const double SmallScreenHeight = 720;
+    private const double AnswerHeight = 114;
+    private const double SmallAnswerHeight = 64;
 
     private const double TallestSummary = 0.42;
 
@@ -20,6 +23,8 @@ public partial class GameView : ContentView
     {
         InitializeComponent();
         Root.SizeChanged += OnSizeChanged;
+        Cloud.SizeChanged += OnCloudChanged;
+        CloudScroll.SizeChanged += OnCloudChanged;
     }
 
     public void Pause() => _timer?.Stop();
@@ -75,18 +80,49 @@ public partial class GameView : ContentView
         if (Root.Width > 0 && Root.Height > 0)
         {
             var isSmall = Root.Height < SmallScreenHeight;
-            PictureFrame.HeightRequest = Math.Min((Root.Width - 28) * WideScreen, Root.Height * (isSmall ? TallestSceneOnSmallScreen : TallestScene));
-            AnswerBox.MinimumHeightRequest = isSmall ? 64 : 114;
+            Resources["WordFontSize"] = isSmall ? 16.0 : 18.0;
+            Resources["WordHeight"] = isSmall ? 40.0 : 46.0;
+            Resources["WordPadding"] = new Thickness(isSmall ? 11 : 14, 0);
             Table.RowSpacing = isSmall ? 8 : 12;
+            AnswerBox.MinimumHeightRequest = isSmall ? SmallAnswerHeight : AnswerHeight;
+            PictureFrame.HeightRequest = FindLargestScene(isSmall);
+            Dispatcher.Dispatch(ShareHeight);
             SummaryScroll.MaximumHeightRequest = Root.Height * TallestSummary;
             CardFrame.HeightRequest = (Root.Width - 36) * WideScreen;
         }
+    }
+
+    private double FindLargestScene(bool isSmall) =>
+        Math.Min((Root.Width - 28) * WideScreen, Root.Height * (isSmall ? TallestSceneOnSmallScreen : TallestScene));
+
+    private void OnCloudChanged(object? sender, EventArgs e) => Dispatcher.Dispatch(ShareHeight);
+
+    private void ShareHeight()
+    {
+        if (Root.Height <= 0 || CloudScroll.Height <= 0)
+        {
+            return;
+        }
+
+        var isSmall = Root.Height < SmallScreenHeight;
+        var largestScene = FindLargestScene(isSmall);
+        var smallestScene = Math.Min(largestScene, Root.Height * SmallestScene);
+        var largestAnswer = isSmall ? SmallAnswerHeight : AnswerHeight;
+        var filledAnswer = AnswerBox.Height > AnswerBox.MinimumHeightRequest + 1 ? AnswerBox.Height : SmallAnswerHeight;
+
+        var room = PictureFrame.Height + AnswerBox.Height + CloudScroll.Height - Cloud.DesiredSize.Height;
+        var answer = Math.Clamp(room - largestScene, SmallAnswerHeight, largestAnswer);
+        AnswerBox.MinimumHeightRequest = answer;
+        PictureFrame.HeightRequest = Math.Clamp(room - Math.Max(answer, filledAnswer), smallestScene, largestScene);
     }
 
     private void OnGameChanged(object? sender, PropertyChangedEventArgs e)
     {
         switch (e.PropertyName)
         {
+            case nameof(GameViewModel.Picture):
+                Dispatcher.Dispatch(ShareHeight);
+                break;
             case nameof(GameViewModel.Card) when _game?.Card is not null:
                 _ = PopInAsync(CardPopup);
                 break;

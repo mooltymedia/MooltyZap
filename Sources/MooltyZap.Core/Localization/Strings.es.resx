@@ -175,7 +175,7 @@
     <value>Mejor partida</value>
   </data>
   <data name="Scores_BestStreak" xml:space="preserve">
-    <value>Mejor racha</value>
+    <value>Récord de películas seguidas</value>
   </data>
   <data name="Scores_Details" xml:space="preserve">
     <value>Partidas: {0}   ·   Películas vistas: {1}   ·   Acertadas: {2}   ·   Falladas: {3}   ·   Pasadas: {4}</value>
@@ -310,13 +310,13 @@
     <value>Nivel</value>
   </data>
   <data name="Rating_Provisional" xml:space="preserve">
-    <value>Nivel provisional: {0} de {1} películas</value>
+    <value>{0} más para medir bien tu nivel</value>
   </data>
   <data name="Rating_Seen" xml:space="preserve">
     <value>Película ya vista: tu nivel no cambia</value>
   </data>
   <data name="Rating_Explanation" xml:space="preserve">
-    <value>Tu nivel sube y baja según la dificultad de las películas. No basta con jugar más, y cada película solo cuenta la primera vez.</value>
+    <value>Una película acertada sube tu nivel, una fallada lo baja. Cuanto más difícil es la película, más suma. Cada película solo cuenta la primera vez.</value>
   </data>
   <data name="Devices_Title" xml:space="preserve">
     <value>Vincular un dispositivo</value>
@@ -492,5 +492,26 @@ Escanea este código con un teléfono o escríbelo.</value>
   </data>
   <data name="Restore_Retry" xml:space="preserve">
     <value>Reintentar</value>
+  </data>
+  <data name="Rating_Next" xml:space="preserve">
+    <value>Próximo nivel: {0} (faltan {1})</value>
+  </data>
+  <data name="Rating_Top" xml:space="preserve">
+    <value>¡Estás en el nivel más alto!</value>
+  </data>
+  <data name="Rank_1" xml:space="preserve">
+    <value>Figurante</value>
+  </data>
+  <data name="Rank_2" xml:space="preserve">
+    <value>Papel secundario</value>
+  </data>
+  <data name="Rank_3" xml:space="preserve">
+    <value>Protagonista</value>
+  </data>
+  <data name="Rank_4" xml:space="preserve">
+    <value>Estrella</value>
+  </data>
+  <data name="Rank_5" xml:space="preserve">
+    <value>Leyenda</value>
   </data>
 </root>

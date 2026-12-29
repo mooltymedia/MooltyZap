@@ -5,75 +5,88 @@
              xmlns:vm="clr-namespace:MooltyZap.Core.ViewModels;assembly=MooltyZap.Core"
              xmlns:c="clr-namespace:MooltyZap.Controls"
              xmlns:s="clr-namespace:MooltyZap.Services">
-    <Grid Margin="36,24">
-        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top"
-                    DataContext="{Binding DataContext, RelativeSource={RelativeSource AncestorType=Window}}">
-            <Button Style="{StaticResource LinkButton}" Content="{x:Static l:Strings.Nav_Scores}" Command="{Binding NavigateCommand}" CommandParameter="{x:Static vm:AppScreen.Scores}" />
-            <Button Style="{StaticResource LinkButton}" Content="{x:Static l:Strings.Nav_Settings}" Command="{Binding NavigateCommand}" CommandParameter="{x:Static vm:AppScreen.Settings}" />
-        </StackPanel>
-        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,36,0,0">
-            <Image Source="/Assets/logo.png" Width="540" RenderOptions.BitmapScalingMode="HighQuality" />
-            <TextBlock Text="{x:Static l:Strings.App_Tagline}" FontSize="21" Foreground="{StaticResource Soft}" HorizontalAlignment="Center" Margin="0,10,0,0" TextAlignment="Center" TextWrapping="Wrap" />
-            <Grid Width="270" Height="270" Margin="0,18,0,10">
-                <Ellipse x:Name="Halo" Width="234" Height="234" Fill="#30E00A0A" RenderTransformOrigin="0.5,0.5">
-                    <Ellipse.RenderTransform>
-                        <ScaleTransform x:Name="HaloScale" />
-                    </Ellipse.RenderTransform>
-                </Ellipse>
-                <Button x:Name="PlayButton" Width="210" Height="210" Style="{StaticResource PlainButton}" FocusVisualStyle="{x:Null}"
-                        AutomationProperties.Name="{x:Static l:Strings.Home_Play}"
-                        IsEnabled="{Binding HasPictures}"
-                        Command="{Binding DataContext.PlayCommand, RelativeSource={RelativeSource AncestorType=Window}}">
-                    <Button.Template>
-                        <ControlTemplate TargetType="Button">
-                            <Grid x:Name="Face" RenderTransformOrigin="0.5,0.5">
-                                <Ellipse x:Name="Disc">
-                                    <Ellipse.Fill>
-                                        <RadialGradientBrush Center="0.35,0.28" GradientOrigin="0.35,0.28" RadiusX="0.8" RadiusY="0.8">
-                                            <GradientStop Offset="0" Color="#FF6A55" />
-                                            <GradientStop Offset="0.52" Color="#E00A0A" />
-                                            <GradientStop Offset="1" Color="#8E0000" />
-                                        </RadialGradientBrush>
-                                    </Ellipse.Fill>
-                                    <Ellipse.Effect>
-                                        <DropShadowEffect Color="#E00A0A" BlurRadius="60" ShadowDepth="16" Direction="270" Opacity="0.5" />
-                                    </Ellipse.Effect>
-                                </Ellipse>
-                                <Ellipse x:Name="Ring" Margin="-7" Stroke="White" StrokeThickness="3" Visibility="Collapsed" />
-                                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
-                                    <Path Data="{StaticResource Bolt}" Fill="White" Width="50" Height="68" Stretch="Uniform" />
-                                    <TextBlock Text="{x:Static l:Strings.Home_Play}" FontSize="34" FontWeight="ExtraBold" Foreground="White" HorizontalAlignment="Center" Margin="0,2,0,0" />
-                                </StackPanel>
-                            </Grid>
-                            <ControlTemplate.Triggers>
-                                <Trigger Property="IsMouseOver" Value="True">
-                                    <Setter TargetName="Face" Property="RenderTransform">
-                                        <Setter.Value>
-                                            <ScaleTransform ScaleX="1.05" ScaleY="1.05" />
-                                        </Setter.Value>
-                                    </Setter>
-                                </Trigger>
-                                <Trigger Property="IsKeyboardFocused" Value="True">
-                                    <Setter TargetName="Ring" Property="Visibility" Value="Visible" />
-                                </Trigger>
-                                <Trigger Property="IsEnabled" Value="False">
-                                    <Setter Property="Opacity" Value="0.4" />
-                                </Trigger>
-                            </ControlTemplate.Triggers>
-                        </ControlTemplate>
-                    </Button.Template>
-                </Button>
-            </Grid>
-            <TextBlock Text="{x:Static l:Strings.Home_NoPictures}" Style="{StaticResource Hint}" HorizontalAlignment="Center" Margin="0,0,0,12"
-                       Visibility="{Binding HasPictures, Converter={StaticResource Hidden}}" />
-            <ItemsControl ItemsSource="{Binding Players.Items}" ItemTemplate="{StaticResource ProfileChip}" Tag="{Binding DataContext.OpenProfileCommand, RelativeSource={RelativeSource AncestorType=Window}}" HorizontalAlignment="Center" Focusable="False" MaxWidth="900">
-                <ItemsControl.ItemsPanel>
-                    <ItemsPanelTemplate>
-                        <c:CenteredWrapPanel Spacing="0" />
-                    </ItemsPanelTemplate>
-                </ItemsControl.ItemsPanel>
-            </ItemsControl>
-            <TextBlock Text="{Binding Summary}" Style="{StaticResource Hint}" HorizontalAlignment="Center" Margin="0,12,0,0" MinHeight="20" />
-        </StackPanel>
+    <Grid ClipToBounds="True">
+        <c:FilmStrips x:Name="Film" Pictures="{Binding Backdrop}" />
+        <Rectangle IsHitTestVisible="False">
+            <Rectangle.Fill>
+                <RadialGradientBrush Center="0.5,0.48" GradientOrigin="0.5,0.48" RadiusX="0.72" RadiusY="0.8">
+                    <GradientStop Offset="0" Color="#F2140B0C" />
+                    <GradientStop Offset="0.32" Color="#EB180B0C" />
+                    <GradientStop Offset="0.68" Color="#CC1D0C0D" />
+                    <GradientStop Offset="1" Color="#9C26080A" />
+                </RadialGradientBrush>
+            </Rectangle.Fill>
+        </Rectangle>
+        <Grid Margin="36,24">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top"
+                        DataContext="{Binding DataContext, RelativeSource={RelativeSource AncestorType=Window}}">
+                <Button Style="{StaticResource NavButton}" Tag="{StaticResource ScoresIcon}" Content="{x:Static l:Strings.Nav_Scores}" Command="{Binding NavigateCommand}" CommandParameter="{x:Static vm:AppScreen.Scores}" />
+                <Button Style="{StaticResource NavButton}" Tag="{StaticResource SettingsIcon}" Content="{x:Static l:Strings.Nav_Settings}" Command="{Binding NavigateCommand}" CommandParameter="{x:Static vm:AppScreen.Settings}" />
+            </StackPanel>
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,36,0,0">
+                <Image Source="/Assets/logo.png" Width="540" RenderOptions.BitmapScalingMode="HighQuality" />
+                <TextBlock Text="{x:Static l:Strings.App_Tagline}" FontSize="21" Foreground="{StaticResource Soft}" HorizontalAlignment="Center" Margin="0,10,0,0" TextAlignment="Center" TextWrapping="Wrap" />
+                <Grid Width="270" Height="270" Margin="0,18,0,10">
+                    <Ellipse x:Name="Halo" Width="234" Height="234" Fill="#30E00A0A" RenderTransformOrigin="0.5,0.5">
+                        <Ellipse.RenderTransform>
+                            <ScaleTransform x:Name="HaloScale" />
+                        </Ellipse.RenderTransform>
+                    </Ellipse>
+                    <Button x:Name="PlayButton" Width="210" Height="210" Style="{StaticResource PlainButton}" FocusVisualStyle="{x:Null}"
+                            AutomationProperties.Name="{x:Static l:Strings.Home_Play}"
+                            IsEnabled="{Binding HasPictures}"
+                            Command="{Binding DataContext.PlayCommand, RelativeSource={RelativeSource AncestorType=Window}}">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Grid x:Name="Face" RenderTransformOrigin="0.5,0.5">
+                                    <Ellipse x:Name="Disc">
+                                        <Ellipse.Fill>
+                                            <RadialGradientBrush Center="0.35,0.28" GradientOrigin="0.35,0.28" RadiusX="0.8" RadiusY="0.8">
+                                                <GradientStop Offset="0" Color="#FF6A55" />
+                                                <GradientStop Offset="0.52" Color="#E00A0A" />
+                                                <GradientStop Offset="1" Color="#8E0000" />
+                                            </RadialGradientBrush>
+                                        </Ellipse.Fill>
+                                        <Ellipse.Effect>
+                                            <DropShadowEffect Color="#E00A0A" BlurRadius="60" ShadowDepth="16" Direction="270" Opacity="0.5" />
+                                        </Ellipse.Effect>
+                                    </Ellipse>
+                                    <Ellipse x:Name="Ring" Margin="-7" Stroke="White" StrokeThickness="3" Visibility="Collapsed" />
+                                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                        <Path Data="{StaticResource Bolt}" Fill="White" Width="50" Height="68" Stretch="Uniform" />
+                                        <TextBlock Text="{x:Static l:Strings.Home_Play}" FontSize="34" FontWeight="ExtraBold" Foreground="White" HorizontalAlignment="Center" Margin="0,2,0,0" />
+                                    </StackPanel>
+                                </Grid>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="Face" Property="RenderTransform">
+                                            <Setter.Value>
+                                                <ScaleTransform ScaleX="1.05" ScaleY="1.05" />
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Trigger>
+                                    <Trigger Property="IsKeyboardFocused" Value="True">
+                                        <Setter TargetName="Ring" Property="Visibility" Value="Visible" />
+                                    </Trigger>
+                                    <Trigger Property="IsEnabled" Value="False">
+                                        <Setter Property="Opacity" Value="0.4" />
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+                </Grid>
+                <TextBlock Text="{x:Static l:Strings.Home_NoPictures}" Style="{StaticResource Hint}" HorizontalAlignment="Center" Margin="0,0,0,12"
+                           Visibility="{Binding HasPictures, Converter={StaticResource Hidden}}" />
+                <ItemsControl ItemsSource="{Binding Players.Items}" ItemTemplate="{StaticResource ProfileChip}" Tag="{Binding DataContext.OpenProfileCommand, RelativeSource={RelativeSource AncestorType=Window}}" HorizontalAlignment="Center" Focusable="False" MaxWidth="900">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <c:CenteredWrapPanel Spacing="0" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                </ItemsControl>
+                <TextBlock Text="{Binding Summary}" Style="{StaticResource Hint}" HorizontalAlignment="Center" Margin="0,12,0,0" MinHeight="20" />
+            </StackPanel>
+        </Grid>
     </Grid>
 </UserControl>

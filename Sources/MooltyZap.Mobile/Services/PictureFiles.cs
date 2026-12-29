@@ -12,6 +12,7 @@ public static class PictureFiles
 
 #if ANDROID || IOS
     private const float MoodSize = 18;
+    private const float SmallSize = 400;
 #endif
 
     public static IMoviePictures Find()
@@ -27,29 +28,41 @@ public static class PictureFiles
 
     public static ImageSource Load(string path) => ImageSource.FromStream(() => Open(path));
 
-    public static ImageSource? LoadMood(string path)
-    {
+    public static Func<ImageSource>? LoadSmall(string path) =>
 #if ANDROID || IOS
+        Shrink(path, SmallSize, ImageFormat.Jpeg);
+#else
+        () => Load(path);
+#endif
+
+#if ANDROID || IOS
+    public static ImageSource? LoadMood(string path) => Shrink(path, MoodSize, ImageFormat.Png)?.Invoke();
+
+    private static Func<ImageSource>? Shrink(string path, float size, ImageFormat format)
+    {
         try
         {
             using var stream = Open(path);
             using var picture = PlatformImage.FromStream(stream);
-            using var mood = picture.Downsize(MoodSize);
+            using var small = picture.Downsize(size);
             using var copy = new MemoryStream();
-            mood.Save(copy);
+            small.Save(copy, format);
             var bytes = copy.ToArray();
-            return ImageSource.FromStream(() => new MemoryStream(bytes));
+            return () => ImageSource.FromStream(() => new MemoryStream(bytes));
         }
         catch (Exception exception)
         {
             Debug.WriteLine(exception);
             return null;
         }
+    }
 #else
+    public static ImageSource? LoadMood(string path)
+    {
         Debug.WriteLine(path);
         return null;
-#endif
     }
+#endif
 
 #if ANDROID
     private static Stream Open(string path) => Android.App.Application.Context.Assets!.Open(path);

@@ -16,6 +16,8 @@ public partial class HomeView : UserControl
         IsVisibleChanged += OnVisibleChanged;
     }
 
+    public Task Loading => Film.Loading;
+
     private void OnVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
     {
         var isVisible = e.NewValue is true;

@@ -6,6 +6,8 @@ namespace MooltyZap.Core.Game;
 
 public sealed class WordCloud
 {
+    private const int MixCount = 12;
+
     private readonly IReadOnlyList<IReadOnlyList<string>> _sufficient;
     private readonly Func<string, bool> _isMinor;
 
@@ -53,11 +55,8 @@ public sealed class WordCloud
         ArgumentNullException.ThrowIfNull(random);
 
         IReadOnlyList<IReadOnlyList<string>> titles = [answer, .. others];
-        var order = titles.SelectMany((title, index) => title.Select(_ => index)).ToArray();
-        random.Shuffle(order);
-
-        var positions = new int[titles.Count];
-        return new WordCloud(answer, [.. order.Select(title => titles[title][positions[title]++])], sufficient, isMinor);
+        var words = Enumerable.Range(0, MixCount).Select(_ => Merge(titles, random)).MinBy(mix => mix.Count)!;
+        return new WordCloud(answer, words, sufficient, isMinor);
     }
 
     public static WordCloud For(Movie movie, IReadOnlyList<Movie> others, AppLanguage language, Random random)
@@ -78,5 +77,34 @@ public sealed class WordCloud
         return Mix(Split(title), [.. others.Select(other => Split(other.Title.In(language.Code)))], random, sufficient, word => TitleWords.IsMinor(word, culture));
 
         IReadOnlyList<string> Split(string text) => TitleWords.Split(text, culture);
+    }
+
+    private static List<string> Merge(IReadOnlyList<IReadOnlyList<string>> titles, Random random)
+    {
+        var positions = new int[titles.Count];
+        var words = new List<string>();
+
+        while (titles.Select((title, index) => title.Count - positions[index]).Sum() is > 0 and var left)
+        {
+            var draw = random.Next(left);
+            var chosen = 0;
+            while (draw >= titles[chosen].Count - positions[chosen])
+            {
+                draw -= titles[chosen].Count - positions[chosen];
+                chosen++;
+            }
+
+            var word = titles[chosen][positions[chosen]];
+            words.Add(word);
+            for (var index = 0; index < titles.Count; index++)
+            {
+                if (positions[index] < titles[index].Count && titles[index][positions[index]] == word)
+                {
+                    positions[index]++;
+                }
+            }
+        }
+
+        return words;
     }
 }

@@ -175,7 +175,7 @@
     <value>Melhor partida</value>
   </data>
   <data name="Scores_BestStreak" xml:space="preserve">
-    <value>Melhor sequência</value>
+    <value>Recorde de filmes seguidos</value>
   </data>
   <data name="Scores_Details" xml:space="preserve">
     <value>Partidas: {0}   ·   Filmes vistos: {1}   ·   Acertados: {2}   ·   Errados: {3}   ·   Pulados: {4}</value>
@@ -310,13 +310,13 @@
     <value>Nível</value>
   </data>
   <data name="Rating_Provisional" xml:space="preserve">
-    <value>Nível provisório: {0} de {1} filmes</value>
+    <value>Mais {0} para medir bem o seu nível</value>
   </data>
   <data name="Rating_Seen" xml:space="preserve">
     <value>Filme já visto: seu nível não muda</value>
   </data>
   <data name="Rating_Explanation" xml:space="preserve">
-    <value>Seu nível sobe e desce conforme a dificuldade dos filmes. Não basta jogar mais, e cada filme só conta na primeira vez.</value>
+    <value>Um filme acertado aumenta o seu nível, um errado diminui. Quanto mais difícil o filme, mais ele vale. Cada filme só conta na primeira vez.</value>
   </data>
   <data name="Devices_Title" xml:space="preserve">
     <value>Conectar um aparelho</value>
@@ -492,5 +492,26 @@ Escaneie este código com um celular ou digite-o.</value>
   </data>
   <data name="Restore_Retry" xml:space="preserve">
     <value>Tentar de novo</value>
+  </data>
+  <data name="Rating_Next" xml:space="preserve">
+    <value>Próximo nível: {0} (faltam {1})</value>
+  </data>
+  <data name="Rating_Top" xml:space="preserve">
+    <value>Você está no nível mais alto!</value>
+  </data>
+  <data name="Rank_1" xml:space="preserve">
+    <value>Figurante</value>
+  </data>
+  <data name="Rank_2" xml:space="preserve">
+    <value>Coadjuvante</value>
+  </data>
+  <data name="Rank_3" xml:space="preserve">
+    <value>Protagonista</value>
+  </data>
+  <data name="Rank_4" xml:space="preserve">
+    <value>Estrela</value>
+  </data>
+  <data name="Rank_5" xml:space="preserve">
+    <value>Lenda</value>
   </data>
 </root>

@@ -12,7 +12,12 @@
     <Grid RowDefinitions="Auto,*">
         <Grid ColumnDefinitions="*,Auto" Padding="20,10,10,4">
             <Label Text="{x:Static l:Strings.Nav_Settings}" Style="{StaticResource ScreenTitle}" VerticalOptions="Center" />
-            <Button Grid.Column="1" Style="{StaticResource LinkButton}" Text="{x:Static l:Strings.Nav_Back}" Clicked="OnBackClicked" />
+            <Border Style="{StaticResource NavButton}" Grid.Column="1" Margin="0,0,8,0" SemanticProperties.Description="{x:Static l:Strings.Nav_Back}">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnBackClicked" />
+                </Border.GestureRecognizers>
+                <Path Data="M15,5 L8,12 L15,19" Style="{StaticResource NavIcon}" />
+            </Border>
         </Grid>
         <ScrollView Grid.Row="1">
             <VerticalStackLayout Padding="18,8,18,28" Spacing="16">

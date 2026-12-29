@@ -8,10 +8,20 @@
              x:Class="MooltyZap.Mobile.Views.HomeView"
              x:DataType="vm:MainViewModel">
     <Grid RowDefinitions="Auto,*">
-        <HorizontalStackLayout HorizontalOptions="Center" Margin="0,6,0,0">
-            <Button Style="{StaticResource LinkButton}" Text="{x:Static l:Strings.Nav_Scores}" Command="{Binding NavigateCommand}" CommandParameter="{x:Static vm:AppScreen.Scores}" />
-            <Button Style="{StaticResource LinkButton}" Text="{x:Static l:Strings.Nav_Settings}" Command="{Binding NavigateCommand}" CommandParameter="{x:Static vm:AppScreen.Settings}" />
-        </HorizontalStackLayout>
+        <Grid ColumnDefinitions="Auto,*,Auto" Padding="18,10,18,0">
+            <Border Style="{StaticResource NavButton}" SemanticProperties.Description="{x:Static l:Strings.Nav_Scores}">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding NavigateCommand}" CommandParameter="{x:Static vm:AppScreen.Scores}" />
+                </Border.GestureRecognizers>
+                <Path Data="M7,4 H17 V10 A5,5 0 0 1 7,10 Z M7,6 H3.5 A3.5,3.5 0 0 0 7.5,10.7 M17,6 H20.5 A3.5,3.5 0 0 1 16.5,10.7 M12,15 V20 M8,20 H16" Style="{StaticResource NavIcon}" />
+            </Border>
+            <Border Style="{StaticResource NavButton}" Grid.Column="2" SemanticProperties.Description="{x:Static l:Strings.Nav_Settings}">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding NavigateCommand}" CommandParameter="{x:Static vm:AppScreen.Settings}" />
+                </Border.GestureRecognizers>
+                <Path Data="M4,7 H13.3 M18.7,7 H20 M4,17 H5.3 M10.7,17 H20 M13.3,7 A2.7,2.7 0 1 1 18.7,7 A2.7,2.7 0 1 1 13.3,7 M5.3,17 A2.7,2.7 0 1 1 10.7,17 A2.7,2.7 0 1 1 5.3,17" Style="{StaticResource NavIcon}" />
+            </Border>
+        </Grid>
         <ScrollView Grid.Row="1">
             <VerticalStackLayout VerticalOptions="Center" Padding="18,0,18,24" Spacing="10">
                 <Image Source="mooltyzaplogo.png" WidthRequest="320" HeightRequest="87" Aspect="AspectFit" SemanticProperties.Description="MooltyZap" />

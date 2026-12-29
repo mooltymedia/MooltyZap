@@ -93,7 +93,7 @@
                     </c:WrapLayout>
                 </Grid>
             </Border>
-            <ScrollView Grid.Row="4" VerticalScrollBarVisibility="Never">
+            <ScrollView x:Name="CloudScroll" Grid.Row="4" VerticalScrollBarVisibility="Never">
                 <c:WrapLayout x:Name="Cloud" Spacing="8" BindableLayout.ItemsSource="{Binding Words}">
                     <BindableLayout.ItemTemplate>
                         <DataTemplate x:DataType="vm:CloudWord">

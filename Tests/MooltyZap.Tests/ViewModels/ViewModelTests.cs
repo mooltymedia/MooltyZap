@@ -72,13 +72,13 @@ public sealed class ViewModelTests : IDisposable
     }
 
     [Fact]
-    public async Task ThreeMistakes_CloseTheRoundWithoutPoints()
+    public async Task TwoMistakes_CloseTheRoundWithoutPoints()
     {
         var main = await CreateWithProfileAsync();
         var game = main.Game;
         await main.PlayAsync();
 
-        for (var attempt = 0; attempt < 3; attempt++)
+        for (var attempt = 0; attempt < 2; attempt++)
         {
             Assert.Null(game.Card);
             foreach (var word in game.Words)
@@ -139,7 +139,7 @@ public sealed class ViewModelTests : IDisposable
         await game.TickAsync();
         Assert.Equal(0, game.SecondsLeft);
         Assert.False(game.Card!.IsFound);
-        Assert.Equal("Cote 985", game.RatingLabel);
+        Assert.Equal("Niveau 985", game.RatingLabel);
     }
 
     [Fact]
@@ -178,17 +178,17 @@ public sealed class ViewModelTests : IDisposable
         var game = main.Game;
         await main.PlayAsync();
 
-        game.Type("f");
-        Assert.All(game.Words.Where(word => word.IsTargeted), word => Assert.StartsWith("F", word.Text, StringComparison.Ordinal));
-        await game.ConfirmAsync();
-        Assert.Equal("FILM", Assert.Single(game.Answer).Text);
-
         game.Type("#");
         Assert.Empty(game.TypedText);
         game.Type("fi");
         game.Erase();
         Assert.Equal("f", game.TypedText);
-        game.Erase();
+        Assert.All(game.Words.Where(word => word.IsTargeted), word => Assert.StartsWith("F", word.Text, StringComparison.Ordinal));
+        await game.ConfirmAsync();
+        Assert.Equal("FILM", Assert.Single(game.Answer).Text);
+
+        game.Type("f");
+        Assert.Empty(game.TypedText);
         game.Erase();
         Assert.Empty(game.Answer);
         Assert.False(game.SubmitCommand.CanExecute(null));
@@ -247,14 +247,17 @@ public sealed class ViewModelTests : IDisposable
         var game = main.Game;
         await main.PlayAsync();
 
-        Assert.Equal("Cote -15", game.RiskLabel);
+        Assert.Equal("Niveau -15", game.RiskLabel);
         await game.SkipAsync();
-        Assert.StartsWith("Cote -15", game.Card!.Rating, StringComparison.Ordinal);
-        Assert.Equal("Cote 985", game.RatingLabel);
+        Assert.StartsWith("Niveau -15", game.Card!.Rating, StringComparison.Ordinal);
+        Assert.Equal("Niveau 985", game.RatingLabel);
 
         await main.NavigateAsync(AppScreen.Scores);
         Assert.Equal("985", main.Scores.Rating);
-        Assert.Contains("20", main.Scores.RatingName, StringComparison.Ordinal);
+        Assert.Contains("19 films", main.Scores.RatingName, StringComparison.Ordinal);
+        Assert.Equal("Figurant", main.Scores.LevelName);
+        Assert.Equal("Prochain niveau : Second rôle (encore 65)", main.Scores.NextLevel);
+        Assert.Equal([true, false, false, false, false], main.Scores.Levels.Select(level => level.IsCurrent));
     }
 
     [Fact]

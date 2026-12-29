@@ -13,7 +13,7 @@
     <Grid x:Name="Shell" Background="{StaticResource Room}">
         <Rectangle Fill="{StaticResource RoomGlow}" IsHitTestVisible="False" />
         <Grid x:Name="Screens">
-            <views:HomeView DataContext="{Binding Home}" Visibility="{Binding DataContext.Screen, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource Visible}, ConverterParameter=Home}" />
+            <views:HomeView x:Name="HomeView" DataContext="{Binding Home}" Visibility="{Binding DataContext.Screen, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource Visible}, ConverterParameter=Home}" />
             <views:GameView x:Name="GameView" DataContext="{Binding Game}" Visibility="{Binding DataContext.Screen, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource Visible}, ConverterParameter=Game}" />
             <views:ScoresView DataContext="{Binding Scores}" Visibility="{Binding DataContext.Screen, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource Visible}, ConverterParameter=Scores}" />
             <views:SettingsView DataContext="{Binding Settings}" Visibility="{Binding DataContext.Screen, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource Visible}, ConverterParameter=Settings}" />

@@ -7,6 +7,8 @@ namespace MooltyZap.Tests.Catalog;
 
 public sealed class MovieCatalogTests
 {
+    private const int SharedWords = 6;
+
     private static readonly MovieCatalog Catalog = MovieCatalog.Embedded;
 
     private static readonly string[] TooAdultMovies =
@@ -85,7 +87,7 @@ public sealed class MovieCatalogTests
             var cloud = game.Current.Cloud;
 
             var size = GameRules.CloudSizeFor(movie.StarsIn(region));
-            Assert.InRange(cloud.Words.Count, size.MinWords, size.MaxWordsFor(cloud.Answer.Count));
+            Assert.InRange(cloud.Words.Count, size.MinWords - SharedWords, size.MaxWordsFor(cloud.Answer.Count));
             Assert.True(game.Current.TryAnswer(Answers.Select(cloud)));
             Assert.Equal(movie.StarsIn(region) * 100, game.Complete().Points);
         }));

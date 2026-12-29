@@ -5,15 +5,14 @@ namespace MooltyZap.Tests.Game;
 public sealed class GameRulesTests
 {
     [Theory]
-    [InlineData(1, 3, 0, 30, 150)]
-    [InlineData(1, 3, 0, 0, 100)]
-    [InlineData(1, 2, 0, 0, 60)]
-    [InlineData(1, 1, 0, 0, 30)]
-    [InlineData(2, 3, 0, 15, 250)]
-    [InlineData(3, 3, 2, 0, 360)]
-    [InlineData(3, 3, 10, 30, 900)]
-    [InlineData(3, 3, 25, 30, 900)]
-    [InlineData(1, 2, 1, 7, 75)]
+    [InlineData(1, 2, 0, 30, 150)]
+    [InlineData(1, 2, 0, 0, 100)]
+    [InlineData(1, 1, 0, 0, 60)]
+    [InlineData(2, 2, 0, 15, 250)]
+    [InlineData(3, 2, 2, 0, 360)]
+    [InlineData(3, 2, 10, 30, 900)]
+    [InlineData(3, 2, 25, 30, 900)]
+    [InlineData(1, 1, 1, 7, 75)]
     public void Gain_RewardsDifficultySpeedAttemptsAndTheStreak(int stars, int attemptsLeft, int streak, int secondsLeft, int expected) =>
         Assert.Equal(expected, GameRules.Standard.Gain(stars, attemptsLeft, streak, secondsLeft).Total);
 

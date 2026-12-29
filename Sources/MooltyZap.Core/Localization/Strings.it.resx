@@ -175,7 +175,7 @@
     <value>Partita migliore</value>
   </data>
   <data name="Scores_BestStreak" xml:space="preserve">
-    <value>Serie migliore</value>
+    <value>Record di film di fila</value>
   </data>
   <data name="Scores_Details" xml:space="preserve">
     <value>Partite: {0}   ·   Film visti: {1}   ·   Indovinati: {2}   ·   Sbagliati: {3}   ·   Saltati: {4}</value>
@@ -310,13 +310,13 @@
     <value>Livello</value>
   </data>
   <data name="Rating_Provisional" xml:space="preserve">
-    <value>Livello provvisorio: {0} film su {1}</value>
+    <value>Ancora {0} per misurare bene il tuo livello</value>
   </data>
   <data name="Rating_Seen" xml:space="preserve">
     <value>Film già visto: il tuo livello non cambia</value>
   </data>
   <data name="Rating_Explanation" xml:space="preserve">
-    <value>Il tuo livello sale e scende in base alla difficoltà dei film. Giocare di più non basta, e ogni film conta solo la prima volta.</value>
+    <value>Un film indovinato fa salire il tuo livello, uno sbagliato lo fa scendere. Più il film è difficile, più vale. Ogni film conta solo la prima volta.</value>
   </data>
   <data name="Devices_Title" xml:space="preserve">
     <value>Collega un dispositivo</value>
@@ -492,5 +492,26 @@ Scansiona questo codice con un telefono o digitalo.</value>
   </data>
   <data name="Restore_Retry" xml:space="preserve">
     <value>Riprova</value>
+  </data>
+  <data name="Rating_Next" xml:space="preserve">
+    <value>Prossimo livello: {0} (ancora {1})</value>
+  </data>
+  <data name="Rating_Top" xml:space="preserve">
+    <value>Sei al livello più alto!</value>
+  </data>
+  <data name="Rank_1" xml:space="preserve">
+    <value>Comparsa</value>
+  </data>
+  <data name="Rank_2" xml:space="preserve">
+    <value>Ruolo secondario</value>
+  </data>
+  <data name="Rank_3" xml:space="preserve">
+    <value>Protagonista</value>
+  </data>
+  <data name="Rank_4" xml:space="preserve">
+    <value>Star</value>
+  </data>
+  <data name="Rank_5" xml:space="preserve">
+    <value>Leggenda</value>
   </data>
 </root>

@@ -28,6 +28,7 @@ public partial class MainWindow : Window
 
     public async Task SaveCaptureAsync(string filePath)
     {
+        await HomeView.Loading;
         await Dispatcher.InvokeAsync(() => { }, DispatcherPriority.ApplicationIdle);
         await Task.Delay(150);
         await Dispatcher.InvokeAsync(() => { }, DispatcherPriority.ApplicationIdle);

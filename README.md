@@ -8,7 +8,7 @@
 
 ### One picture. A cloud of words. Which movie is it?
 
-The words of the title are right in front of you, mixed with those of other movies.<br>You have thirty seconds and three tries.
+The words of the title are right in front of you, mixed with those of other movies.<br>You have thirty seconds and two tries.
 
 **[Play in your browser](https://mooltyzap.mooltymedia.com/en/)** · [Privacy](https://mooltyzap.mooltymedia.com/en/privacy) · [Developing MooltyZap (in French)](Documentation/D%C3%A9veloppement.md) · [What's new (in French)](CHANGELOG.md)
 
@@ -24,10 +24,10 @@ The words of the title are right in front of you, mixed with those of other movi
 - 🧩 **The title is there**: tap its words in the cloud. The words of the other movies are there to fool you.
 - ⭐ **The rarer the movie, the more it pays**: 100 points for a very famous movie, 300 for one for film buffs, and a bonus if you answer fast.
 - 🔥 **Keep your streak**: every right answer in a row adds 10%, up to double points. You never lose any.
-- 📈 **A rating for your level**: it goes up and down with how hard the movies are. Playing more is not enough.
+- 📈 **Five levels, from Extra to Legend**: yours goes up and down with how hard the movies are. Playing more is not enough.
 - 🔗 **On your PC and your phone**: link them once, and your profiles and scores follow you. Everything is encrypted, and only your devices can read it.
 - 🌍 **Movies you know**: the biggest hits from around the world, plus French movies or British and American ones, as you choose.
-- 👨‍👩‍👧 **One profile per person**: everyone has their own scores and rating.
+- 👨‍👩‍👧 **One profile per person**: everyone has their own scores and level.
 - 🗣️ **In six languages**: English, French, Spanish, Portuguese, German and Italian, with the titles used in each country.
 
 ## Got it!

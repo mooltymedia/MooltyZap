@@ -21,5 +21,7 @@ public sealed class PictureDirectory : IMoviePictures
 
     public int Count => _pictures.Count;
 
+    public IReadOnlyCollection<string> Paths => _pictures.Values;
+
     public string? Find(string movieId) => _pictures.GetValueOrDefault(movieId);
 }

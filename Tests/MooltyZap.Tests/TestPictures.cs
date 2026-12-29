@@ -8,5 +8,7 @@ internal sealed class TestPictures(Func<string, bool> exists) : IMoviePictures
 
     public int Count => 1;
 
+    public IReadOnlyCollection<string> Paths => ["Q1.jpg"];
+
     public string? Find(string movieId) => exists(movieId) ? $"{movieId}.jpg" : null;
 }
