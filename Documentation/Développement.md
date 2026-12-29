@@ -75,7 +75,9 @@ Le profil `Portable` publie une version légère, pour un PC qui a déjà .NET 1
 
 ### Sortir une version
 
-Changer `Version` dans `Directory.Build.props`, ajouter une partie datée au `CHANGELOG.md`, puis, avec [Inno Setup 6](https://jrsoftware.org/isinfo.php) :
+Le numéro est le même sur Windows, Microsoft Store, Android et iPhone. Il monte dès qu'un paquet modifié est donné à quelqu'un, même pour un essai : un même numéro veut dire le même contenu partout. Les versions 1.4.x servent aux essais, la 1.5.0 sera la première version publique.
+
+Changer `Version` dans `Directory.Build.props`, mettre à jour le `CHANGELOG.md`, puis, avec [Inno Setup 6](https://jrsoftware.org/isinfo.php) :
 
 ```powershell
 .\Installateur\build-release.ps1 -OutputDirectory D:\Releases -InnoSetupCompiler "<dossier d'Inno Setup>\ISCC.exe"
