@@ -75,7 +75,7 @@ Le profil `Portable` publie une version légère, pour un PC qui a déjà .NET 1
 
 ### Sortir une version
 
-Le numéro est le même sur Windows, Microsoft Store, Android et iPhone. Il monte dès qu'un paquet modifié est donné à quelqu'un, même pour un essai : un même numéro veut dire le même contenu partout. Les versions 1.4.x servent aux essais, la 1.5.0 sera la première version publique.
+Le numéro est le même sur Windows, Microsoft Store, Android et iPhone. Il monte dès qu'un paquet modifié est donné à quelqu'un, même pour un essai : un même numéro veut dire le même contenu partout. La 1.1.0 sera la première version publique ; si un paquet modifié repart pendant les essais, il devient 1.1.1, et ainsi de suite.
 
 Changer `Version` dans `Directory.Build.props`, mettre à jour le `CHANGELOG.md`, puis, avec [Inno Setup 6](https://jrsoftware.org/isinfo.php) :
 

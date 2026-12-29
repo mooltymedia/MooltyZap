@@ -1,8 +1,8 @@
 # Historique des versions
 
-Le numéro de version est le même partout : Windows, Microsoft Store, Android et iPhone. Les versions 1.4.x servent aux essais.
+Le numéro de version est le même partout : Windows, Microsoft Store, Android et iPhone.
 
-## 1.5.0 - en préparation
+## 1.1.0 - en préparation
 
 Première version publique de MooltyZap, pour Windows, Android et iPhone.
 
