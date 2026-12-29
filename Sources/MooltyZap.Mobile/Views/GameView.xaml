@@ -41,14 +41,13 @@
                 <Border x:Name="PictureFrame" StrokeThickness="0" StrokeShape="RoundRectangle 18" BackgroundColor="{StaticResource Dark}">
                     <Image Source="{Binding Picture, Converter={StaticResource Picture}}" Aspect="AspectFit" SemanticProperties.Description="{x:Static l:Strings.Game_Picture}" />
                 </Border>
-                <Border StrokeThickness="0" StrokeShape="RoundRectangle 15" BackgroundColor="#C80C0A0A" Padding="12,5" Margin="10" HorizontalOptions="Start" VerticalOptions="Start"
-                        IsVisible="{Binding IsChild, Converter={StaticResource Exists}, ConverterParameter=invert}">
+                <Border StrokeThickness="0" StrokeShape="RoundRectangle 15" BackgroundColor="#C80C0A0A" Padding="12,5" Margin="10" HorizontalOptions="Start" VerticalOptions="Start">
                     <HorizontalStackLayout Spacing="7">
                         <Label Text="{Binding Stars}" TextColor="{StaticResource Gold}" FontSize="14" VerticalOptions="Center" />
                         <Label Text="{Binding Level}" FontSize="13" FontAttributes="Bold" VerticalOptions="Center" />
                     </HorizontalStackLayout>
                 </Border>
-                <Grid x:Name="Clock" WidthRequest="62" HeightRequest="62" Margin="0,8,8,0" HorizontalOptions="End" VerticalOptions="Start" IsVisible="{Binding IsChild, Converter={StaticResource Exists}, ConverterParameter=invert}">
+                <Grid x:Name="Clock" WidthRequest="62" HeightRequest="62" Margin="0,8,8,0" HorizontalOptions="End" VerticalOptions="Start">
                     <c:ClockRing Fraction="{Binding TimeFraction}" IsUrgent="{Binding IsUrgent}" />
                     <Label Text="{Binding SecondsLeft}" FontSize="22" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center" />
                 </Grid>

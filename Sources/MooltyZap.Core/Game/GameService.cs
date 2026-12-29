@@ -46,15 +46,15 @@ public sealed class GameService(
             item => DateTimeOffset.Parse(item.PlayedAt, CultureInfo.InvariantCulture),
             StringComparer.Ordinal);
 
-        var pool = catalog.For(profile.Region, profile.IsChild);
+        var pool = catalog.For(profile.Region);
         var playable = pool.Where(movie => pictures.Find(movie.Id) is not null).ToList();
         var movies = MoviePicker.Pick(playable, profile.Region, GameRules.StarPlan(finishedGames), lastPlayed, random);
-        var session = new GameSession(movies, pool, profile.Region, language, GameRules.For(profile.IsChild), random);
+        var session = new GameSession(movies, pool, profile.Region, language, GameRules.Standard, random);
         var game = new StartedGame(Guid.NewGuid().ToString("N"), session);
 
         await connection.ExecuteAsync(new CommandDefinition(
-            "INSERT INTO games (id, profile_id, is_child, started_at) VALUES (@Id, @ProfileId, @IsChild, @Timestamp);",
-            new { game.Id, ProfileId = profile.Id, profile.IsChild, Timestamp = timeProvider.GetUtcNow() },
+            "INSERT INTO games (id, profile_id, is_child, started_at) VALUES (@Id, @ProfileId, 0, @Timestamp);",
+            new { game.Id, ProfileId = profile.Id, Timestamp = timeProvider.GetUtcNow() },
             cancellationToken: cancellationToken));
 
         return game;

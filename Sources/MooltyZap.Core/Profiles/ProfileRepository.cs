@@ -13,7 +13,7 @@ public sealed class ProfileRepository(ISqliteConnectionFactory connectionFactory
         await using var connection = await connectionFactory.OpenConnectionAsync(cancellationToken);
 
         var profiles = await connection.QueryAsync<Profile>(new CommandDefinition(
-            "SELECT id, name, color, is_child, region, position FROM profiles ORDER BY position, id;",
+            "SELECT id, name, color, region, position FROM profiles ORDER BY position, id;",
             cancellationToken: cancellationToken));
 
         return [.. profiles];
@@ -26,11 +26,11 @@ public sealed class ProfileRepository(ISqliteConnectionFactory connectionFactory
 
         return await connection.QuerySingleAsync<Profile>(new CommandDefinition(
             """
-            INSERT INTO profiles (id, name, color, is_child, region, position, created_at, updated_at)
-            VALUES (@Id, @Name, @Color, @IsChild, @Region, (SELECT COALESCE(MAX(position), 0) + 1 FROM profiles), @Timestamp, @Timestamp)
-            RETURNING id, name, color, is_child, region, position;
+            INSERT INTO profiles (id, name, color, region, position, created_at, updated_at)
+            VALUES (@Id, @Name, @Color, @Region, (SELECT COALESCE(MAX(position), 0) + 1 FROM profiles), @Timestamp, @Timestamp)
+            RETURNING id, name, color, region, position;
             """,
-            new { Id = Guid.NewGuid().ToString("N"), clean.Name, clean.Color, clean.IsChild, clean.Region, Timestamp = timeProvider.GetUtcNow() },
+            new { Id = Guid.NewGuid().ToString("N"), clean.Name, clean.Color, clean.Region, Timestamp = timeProvider.GetUtcNow() },
             cancellationToken: cancellationToken));
     }
 
@@ -42,11 +42,11 @@ public sealed class ProfileRepository(ISqliteConnectionFactory connectionFactory
         await connection.ExecuteAsync(new CommandDefinition(
             """
             UPDATE profiles
-            SET name = @Name, color = @Color, is_child = @IsChild, region = @Region,
+            SET name = @Name, color = @Color, region = @Region,
                 updated_at = MAX(@Timestamp, strftime('%Y-%m-%dT%H:%M:%fZ', updated_at, '+0.001 seconds'))
             WHERE id = @ProfileId;
             """,
-            new { ProfileId = profileId, clean.Name, clean.Color, clean.IsChild, clean.Region, Timestamp = timeProvider.GetUtcNow() },
+            new { ProfileId = profileId, clean.Name, clean.Color, clean.Region, Timestamp = timeProvider.GetUtcNow() },
             cancellationToken: cancellationToken));
     }
 

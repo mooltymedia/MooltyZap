@@ -9,15 +9,13 @@ public enum JoinOutcome
     Failed,
 }
 
-public sealed record SharedProfile(string Id, string Name, bool IsChild, int MovieCount);
+public sealed record SharedProfile(string Id, string Name, int MovieCount);
 
 public sealed record LocalProfile
 {
     public required string Id { get; init; }
 
     public required string Name { get; init; }
-
-    public bool IsChild { get; init; }
 
     public int MovieCount { get; init; }
 }
@@ -27,7 +25,6 @@ public sealed record JoinResult(JoinOutcome Outcome, GroupJoin? Group = null);
 public sealed class GroupJoin
 {
     private readonly HashSet<string> _deletedProfileIds;
-    private readonly IReadOnlyList<SharedProfile> _availableProfiles;
 
     internal GroupJoin(string groupId, byte[] groupKey, IReadOnlyList<SyncRecord> records, long cursor, IReadOnlyList<LocalProfile> localProfiles)
     {
@@ -41,11 +38,13 @@ public sealed class GroupJoin
             .Select(record => record.Id)
             .ToHashSet(StringComparer.Ordinal);
         SharedProfiles = ReadSharedProfiles();
-        _availableProfiles = [.. SharedProfiles.Where(shared => localProfiles.All(profile => profile.Id != shared.Id))];
-        ProfilesToPlace = [.. localProfiles.Where(profile => SharedProfiles.All(shared => shared.Id != profile.Id) && AvailableFor(profile).Count > 0)];
+        AvailableProfiles = [.. SharedProfiles.Where(shared => localProfiles.All(profile => profile.Id != shared.Id))];
+        ProfilesToPlace = [.. localProfiles.Where(profile => AvailableProfiles.Count > 0 && SharedProfiles.All(shared => shared.Id != profile.Id))];
     }
 
     public IReadOnlyList<SharedProfile> SharedProfiles { get; }
+
+    public IReadOnlyList<SharedProfile> AvailableProfiles { get; }
 
     public IReadOnlyList<LocalProfile> ProfilesToPlace { get; }
 
@@ -56,13 +55,6 @@ public sealed class GroupJoin
     internal IReadOnlyList<SyncRecord> Records { get; }
 
     internal long Cursor { get; }
-
-    public IReadOnlyList<SharedProfile> AvailableFor(LocalProfile profile)
-    {
-        ArgumentNullException.ThrowIfNull(profile);
-
-        return [.. _availableProfiles.Where(shared => shared.IsChild == profile.IsChild)];
-    }
 
     internal bool IsDeleted(string profileId) => _deletedProfileIds.Contains(profileId);
 
@@ -78,6 +70,6 @@ public sealed class GroupJoin
             .Where(record => record.Entity == SyncRecord.Profile && !_deletedProfileIds.Contains(record.Id))
             .GroupBy(record => record.Id, StringComparer.Ordinal)
             .Select(versions => versions.MaxBy(record => record.UpdatedAt, StringComparer.Ordinal)!)
-            .Select(profile => new SharedProfile(profile.Id, profile.Name!, profile.IsChild == true, rounds.GetValueOrDefault(profile.Id)))];
+            .Select(profile => new SharedProfile(profile.Id, profile.Name!, rounds.GetValueOrDefault(profile.Id)))];
     }
 }

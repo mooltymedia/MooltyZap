@@ -1,5 +1,11 @@
 # Historique des versions
 
+## 1.1.0 - 2026-12-29
+
+- Les films trop violents, sanglants ou à caractère sexuel ne sont plus proposés : 29 films sont retirés du catalogue et leurs titres n'apparaissent plus dans les nuages de mots. Les points et la cote déjà gagnés avec eux restent.
+- Le profil enfant est supprimé. Un profil enfant devient un profil normal ; ses anciennes parties restent dans ses scores mais ne comptent pas dans sa cote.
+- Les images d'un film absent du catalogue ne sont plus mises dans les applications.
+
 ## 1.0.4 - 2026-12-28
 
 - Un son accompagne le passage à l'image suivante.

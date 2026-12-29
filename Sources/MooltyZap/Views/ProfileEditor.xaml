@@ -43,11 +43,5 @@
         <ComboBox Style="{StaticResource Choice}" ItemsSource="{Binding Regions}" SelectedItem="{Binding Region}" DisplayMemberPath="Name"
                   AutomationProperties.Name="{x:Static l:Strings.Profile_Region}" />
         <TextBlock Text="{x:Static l:Strings.Profile_RegionHint}" Style="{StaticResource Hint}" Margin="2,8,0,0" />
-        <CheckBox Style="{StaticResource Switch}" IsChecked="{Binding IsChild}" Margin="0,20,0,0" AutomationProperties.Name="{x:Static l:Strings.Profile_Child}">
-            <StackPanel>
-                <TextBlock Text="{x:Static l:Strings.Profile_Child}" FontWeight="SemiBold" />
-                <TextBlock Text="{x:Static l:Strings.Profile_ChildHint}" Style="{StaticResource Hint}" Margin="0,2,0,0" />
-            </StackPanel>
-        </CheckBox>
     </StackPanel>
 </UserControl>

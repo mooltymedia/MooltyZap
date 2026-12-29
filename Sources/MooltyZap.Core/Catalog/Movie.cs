@@ -4,8 +4,6 @@ namespace MooltyZap.Core.Catalog;
 
 public sealed record Movie
 {
-    public const string ChildTheme = "child";
-
     public required string Id { get; init; }
 
     public required LocalizedText Title { get; init; }
@@ -27,8 +25,6 @@ public sealed record Movie
     public required int Stars { get; init; }
 
     public required IReadOnlyList<string> Themes { get; init; }
-
-    public bool IsForChildren => Themes.Contains(ChildTheme, StringComparer.Ordinal);
 
     public IReadOnlyList<string> ShortTitlesIn(string language) =>
         ShortTitles.TryGetValue(language, out var titles) ? titles : [];

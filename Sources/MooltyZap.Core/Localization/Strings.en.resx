@@ -138,15 +138,6 @@
   <data name="Nav_Settings" xml:space="preserve">
     <value>Settings</value>
   </data>
-  <data name="Profile_Child" xml:space="preserve">
-    <value>Child</value>
-  </data>
-  <data name="Profile_ChildHint" xml:space="preserve">
-    <value>Family films, no timer and fewer words.</value>
-  </data>
-  <data name="Profile_ChildLabel" xml:space="preserve">
-    <value>Child profile</value>
-  </data>
   <data name="Profile_Delete" xml:space="preserve">
     <value>Delete</value>
   </data>

@@ -57,13 +57,11 @@ public sealed record SyncRecord
         Profile => IsDeleted == true
             || (Name?.Trim().Length is >= 1 and <= ProfileRepository.MaxNameLength
                 && Color is { Length: > 0 }
-                && IsChild is not null
                 && Region is { Length: > 0 }
                 && IsTime(UpdatedAt)),
         Round => GameId.Length > 0
             && Position > 0
             && ProfileId is { Length: > 0 }
-            && IsChild is not null
             && IsTime(StartedAt)
             && (FinishedAt is null || IsTime(FinishedAt))
             && MovieId is { Length: > 0 }

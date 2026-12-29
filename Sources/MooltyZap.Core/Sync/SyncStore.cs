@@ -17,7 +17,7 @@ public sealed class SyncStore(ISqliteConnectionFactory connectionFactory, TimePr
         """;
 
     private const string SelectProfilesSql =
-        "SELECT 'profile' AS entity, id, name, color, is_child, region, updated_at FROM profiles";
+        "SELECT 'profile' AS entity, id, name, color, 0 AS is_child, region, updated_at FROM profiles";
 
     private const string SelectDeletedProfilesSql = "SELECT 'profile' AS entity, id, 1 AS is_deleted FROM deleted_profiles";
 
@@ -42,18 +42,18 @@ public sealed class SyncStore(ISqliteConnectionFactory connectionFactory, TimePr
 
     private const string MergeProfileSql =
         """
-        INSERT INTO profiles (id, name, color, is_child, region, position, created_at, updated_at)
-        VALUES (@Id, @Name, @Color, @IsChild, @Region, (SELECT COALESCE(MAX(position), 0) + 1 FROM profiles), @UpdatedAt, @UpdatedAt)
+        INSERT INTO profiles (id, name, color, region, position, created_at, updated_at)
+        VALUES (@Id, @Name, @Color, @Region, (SELECT COALESCE(MAX(position), 0) + 1 FROM profiles), @UpdatedAt, @UpdatedAt)
         ON CONFLICT (id) DO UPDATE
-        SET name = excluded.name, color = excluded.color, is_child = excluded.is_child, region = excluded.region, updated_at = excluded.updated_at
-        WHERE (excluded.updated_at, excluded.name, excluded.color, excluded.is_child, excluded.region)
-            > (profiles.updated_at, profiles.name, profiles.color, profiles.is_child, profiles.region);
+        SET name = excluded.name, color = excluded.color, region = excluded.region, updated_at = excluded.updated_at
+        WHERE (excluded.updated_at, excluded.name, excluded.color, excluded.region)
+            > (profiles.updated_at, profiles.name, profiles.color, profiles.region);
         """;
 
     private const string MergeGameSql =
         """
         INSERT INTO games (id, profile_id, is_child, started_at, finished_at)
-        SELECT @GameId, @ProfileId, @IsChild, @StartedAt, @FinishedAt
+        SELECT @GameId, @ProfileId, COALESCE(@IsChild, 0), @StartedAt, @FinishedAt
         WHERE EXISTS (SELECT 1 FROM profiles WHERE id = @ProfileId)
         ON CONFLICT (id) DO UPDATE SET finished_at = COALESCE(games.finished_at, excluded.finished_at);
         """;
@@ -68,8 +68,8 @@ public sealed class SyncStore(ISqliteConnectionFactory connectionFactory, TimePr
 
     private const string MoveProfileSql =
         """
-        INSERT OR IGNORE INTO profiles (id, name, color, is_child, region, position, created_at, updated_at)
-        SELECT @NewId, name, color, is_child, region, position, created_at, COALESCE(@UpdatedAt, updated_at) FROM profiles WHERE id = @OldId;
+        INSERT OR IGNORE INTO profiles (id, name, color, region, position, created_at, updated_at)
+        SELECT @NewId, name, color, region, position, created_at, COALESCE(@UpdatedAt, updated_at) FROM profiles WHERE id = @OldId;
         UPDATE games SET profile_id = @NewId WHERE profile_id = @OldId;
         DELETE FROM profiles WHERE id = @OldId;
         """;
@@ -305,7 +305,7 @@ public sealed class SyncStore(ISqliteConnectionFactory connectionFactory, TimePr
     {
         var profiles = await connection.QueryAsync<LocalProfile>(new CommandDefinition(
             """
-            SELECT p.id, p.name, p.is_child,
+            SELECT p.id, p.name,
                    (SELECT COUNT(*) FROM rounds r JOIN games g ON g.id = r.game_id WHERE g.profile_id = p.id) AS movie_count
             FROM profiles p
             ORDER BY p.position, p.id;
@@ -350,7 +350,7 @@ public sealed class SyncStore(ISqliteConnectionFactory connectionFactory, TimePr
         IReadOnlyList<SyncRecord> received,
         CancellationToken cancellationToken)
     {
-        var knownProfiles = received.Where(record => record.Entity == SyncRecord.Profile).ToHashSet();
+        var knownProfiles = received.Where(record => record.Entity == SyncRecord.Profile).Select(record => record with { IsChild = false }).ToHashSet();
         var knownRounds = received.Where(record => record.Entity == SyncRecord.Round).Select(record => (record.Id, record.ProfileId)).ToHashSet();
         var profiles = await QueryAsync(connection, transaction, SelectProfilesSql + " ORDER BY position, id;", null, cancellationToken);
         var rounds = await QueryAsync(connection, transaction, SelectRoundsSql + " ORDER BY g.started_at, g.id, r.position;", null, cancellationToken);

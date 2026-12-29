@@ -1,5 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
+  <Import Project="..\CatalogPictures.props" Condition="'$(MooltyZapPictures)' != ''" />
+
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net11.0-windows</TargetFramework>
@@ -21,7 +23,9 @@
   </ItemGroup>
 
   <ItemGroup Condition="'$(MooltyZapPictures)' != ''">
-    <Content Include="$(MooltyZapPictures)\*.jpg" LinkBase="Images" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Picture Include="$(MooltyZapPictures)\*.jpg" />
+    <UnlistedPicture Include="@(Picture)" Exclude="@(CatalogPicture->'$(MooltyZapPictures)\%(Identity)')" />
+    <Content Include="@(Picture)" Exclude="@(UnlistedPicture)" LinkBase="Images" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>

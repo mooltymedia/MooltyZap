@@ -36,9 +36,6 @@ public partial class ProfileEditorViewModel(IProfileRepository repository) : Obs
     public partial RegionChoice? Region { get; set; }
 
     [ObservableProperty]
-    public partial bool IsChild { get; set; }
-
-    [ObservableProperty]
     public partial bool CanDelete { get; private set; }
 
     [ObservableProperty]
@@ -54,7 +51,6 @@ public partial class ProfileEditorViewModel(IProfileRepository repository) : Obs
         Title = Strings.Profile_New;
         Name = string.Empty;
         Color = ProfileColors.FirstFree(usedColors);
-        IsChild = false;
         LoadRegions(MovieRegions.FromCountry(country?.TwoLetterISORegionName));
         CanDelete = false;
         IsConfirmingDelete = false;
@@ -68,7 +64,6 @@ public partial class ProfileEditorViewModel(IProfileRepository repository) : Obs
         Title = Strings.Profile_Edit;
         Name = profile.Name;
         Color = profile.Color;
-        IsChild = profile.IsChild;
         LoadRegions(profile.Region);
         CanDelete = canDelete;
         IsConfirmingDelete = false;
@@ -77,7 +72,7 @@ public partial class ProfileEditorViewModel(IProfileRepository repository) : Obs
     [RelayCommand(CanExecute = nameof(CanSave))]
     private async Task SaveAsync()
     {
-        var draft = new ProfileDraft(Name, Color, IsChild, Region?.Code ?? MovieRegions.World);
+        var draft = new ProfileDraft(Name, Color, Region?.Code ?? MovieRegions.World);
         if (_profileId is null)
         {
             await repository.AddAsync(draft);

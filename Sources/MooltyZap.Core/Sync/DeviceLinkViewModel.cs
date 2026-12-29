@@ -240,7 +240,7 @@ public sealed partial class DeviceLinkViewModel : ObservableObject, IDisposable
         Placements.Clear();
         foreach (var profile in group.ProfilesToPlace)
         {
-            Placements.Add(new ProfilePlacementViewModel(profile, group.AvailableFor(profile), OnPlacementChanged));
+            Placements.Add(new ProfilePlacementViewModel(profile, group.AvailableProfiles, OnPlacementChanged));
         }
 
         Show(DeviceLinkPage.Place);

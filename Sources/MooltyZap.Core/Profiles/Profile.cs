@@ -8,8 +8,6 @@ public sealed record Profile
 
     public required string Color { get; init; }
 
-    public bool IsChild { get; init; }
-
     public required string Region { get; init; }
 
     public int Position { get; init; }

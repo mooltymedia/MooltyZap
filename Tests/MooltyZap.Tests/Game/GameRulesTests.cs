@@ -18,16 +18,6 @@ public sealed class GameRulesTests
         Assert.Equal(expected, GameRules.Standard.Gain(stars, attemptsLeft, streak, secondsLeft).Total);
 
     [Fact]
-    public void Child_HasNoTimeLimitNoSpeedBonusAndASmallerCloud()
-    {
-        var rules = GameRules.For(isChild: true);
-
-        Assert.Null(rules.TimeLimit);
-        Assert.Equal(200, rules.Gain(2, 3, 0, 30).Total);
-        Assert.True(rules.CloudSizeFor(3).MaxWords < GameRules.Standard.CloudSizeFor(1).MinWords);
-    }
-
-    [Fact]
     public void StarPlan_SparesBeginnersThenGetsHarder()
     {
         Assert.DoesNotContain(3, GameRules.StarPlan(2));

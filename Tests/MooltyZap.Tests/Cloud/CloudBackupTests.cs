@@ -32,7 +32,7 @@ public sealed class CloudBackupTests : IDisposable
     {
         var before = await InstallAsync("a");
         await before.PlayAsync(3);
-        await before.Database.ExecuteAsync("INSERT INTO profiles SELECT 'q', 'Lou', 'blue', 1, region, 2, created_at, updated_at FROM profiles");
+        await before.Database.ExecuteAsync("INSERT INTO profiles SELECT 'q', 'Lou', 'blue', region, 2, created_at, updated_at FROM profiles");
         Assert.Equal(CloudBackupSaveResult.Saved, await before.Backup.SaveAsync(CancellationToken));
 
         var after = await InstallAsync("b");
@@ -334,7 +334,7 @@ public sealed class CloudBackupTests : IDisposable
         await phone.Migrator.MigrateAsync(CancellationToken);
         await phone.Database.ExecuteAsync(
             """
-            INSERT INTO profiles (id, name, color, is_child, region, position, created_at, updated_at) VALUES ('p', 'Alex', 'red', 0, 'FR', 1, '2026-12-26T10:00:00.000Z', '2026-12-26T10:00:00.000Z');
+            INSERT INTO profiles (id, name, color, region, position, created_at, updated_at) VALUES ('p', 'Alex', 'red', 'FR', 1, '2026-12-26T10:00:00.000Z', '2026-12-26T10:00:00.000Z');
             INSERT INTO games (id, profile_id, is_child, started_at) VALUES ('g', 'p', 0, '2026-12-26T10:00:00.000Z');
             """);
         return phone;

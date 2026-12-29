@@ -27,7 +27,7 @@ Les mots du titre sont sous tes yeux, mélangés à ceux d'autres films.<br>Tu a
 - 📈 **Une cote pour ton niveau** : elle monte et descend selon la difficulté des films. Jouer plus ne suffit pas.
 - 🔗 **Sur ton PC et ton téléphone** : relie-les une fois, et tes profils et tes scores se suivent. Tout est chiffré, seuls tes appareils peuvent les lire.
 - 🌍 **Les films de ton pays** : les grands succès du monde entier, plus ceux que l'on connaît chez toi.
-- 👨‍👩‍👧 **Un profil par personne** : chacun ses scores. Le profil enfant propose des films pour enfants, moins de mots et pas de chrono.
+- 👨‍👩‍👧 **Un profil par personne** : chacun ses scores et sa cote.
 - 🗣️ **En six langues** : français, anglais, espagnol, portugais, allemand et italien, avec les titres de chaque pays.
 
 ## Trouvé !

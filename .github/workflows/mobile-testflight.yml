@@ -33,8 +33,10 @@ jobs:
 
       - name: Count the pictures
         run: |
-          count=$(find pictures -maxdepth 1 \( -name '*.jpg' -o -name '*.webp' \) | wc -l | tr -d ' ')
-          [ "$count" -gt 0 ] || { echo "::error::The pictures repository is empty"; exit 1; }
+          find pictures -maxdepth 1 \( -name '*.jpg' -o -name '*.webp' \) -exec basename {} \; | cut -d. -f1 | sort > "$RUNNER_TEMP/pictures.txt"
+          grep -o '"id":"Q[0-9]*"' Sources/MooltyZap.Core/Catalog/catalog.json | cut -d'"' -f4 | sort > "$RUNNER_TEMP/movies.txt"
+          count=$(comm -12 "$RUNNER_TEMP/pictures.txt" "$RUNNER_TEMP/movies.txt" | wc -l | tr -d ' ')
+          [ "$count" -gt 0 ] || { echo "::error::No picture of a movie of the catalog"; exit 1; }
           echo "PICTURES=$count" >> "$GITHUB_ENV"
 
       - name: Install the MAUI workload

@@ -23,7 +23,6 @@ internal sealed class SyncDevice : IDisposable
             .. TestMovies.CreateMany(30, 1),
             .. TestMovies.CreateMany(30, 2),
             .. TestMovies.CreateMany(30, 3),
-            .. Enumerable.Range(1, 12).Select(index => TestMovies.Create($"c{index}", $"Conte {index}", isForChildren: true)),
         ]);
         _games = new GameService(Database.ConnectionFactory, catalog, TestPictures.All, new MemorySettingsStore(new MooltyZapSettings()), Time, _random);
         Profiles = new ProfileRepository(Database.ConnectionFactory, Time);
@@ -100,14 +99,14 @@ internal sealed class SyncDevice : IDisposable
             CancellationToken);
     }
 
-    public Task<Profile> AddProfileAsync(string name, bool isChild = false, string color = "red") =>
-        Profiles.AddAsync(new ProfileDraft(name, color, isChild, MovieRegions.France), CancellationToken);
+    public Task<Profile> AddProfileAsync(string name, string color = "red") =>
+        Profiles.AddAsync(new ProfileDraft(name, color, MovieRegions.France), CancellationToken);
 
     public async Task<Profile> GetProfileAsync(string name) =>
         (await Profiles.GetAllAsync(CancellationToken)).Single(profile => profile.Name == name);
 
-    public async Task RenameAsync(string name, string newName, string color = "red", bool isChild = false) =>
-        await Profiles.UpdateAsync((await GetProfileAsync(name)).Id, new ProfileDraft(newName, color, isChild, MovieRegions.France), CancellationToken);
+    public async Task RenameAsync(string name, string newName, string color = "red") =>
+        await Profiles.UpdateAsync((await GetProfileAsync(name)).Id, new ProfileDraft(newName, color, MovieRegions.France), CancellationToken);
 
     public async Task DeleteAsync(string name) => await Profiles.RemoveAsync((await GetProfileAsync(name)).Id, CancellationToken);
 
@@ -127,11 +126,11 @@ internal sealed class SyncDevice : IDisposable
     {
         var stats = new StatsService(Database.ConnectionFactory);
         var lines = await Database.QueryStringsAsync(
-            "SELECT id || '|' || name || '|' || color || '|' || is_child || '|' || region || '|' || updated_at FROM profiles ORDER BY id");
+            "SELECT id || '|' || name || '|' || color || '|' || region || '|' || updated_at FROM profiles ORDER BY id");
         foreach (var profile in (await Profiles.GetAllAsync(CancellationToken)).OrderBy(profile => profile.Id, StringComparer.Ordinal))
         {
             var figures = await stats.GetAsync(profile, CancellationToken);
-            lines.Add($"{figures.PlayedMovies}|{figures.TotalPoints}|{figures.CurrentStreak}|{figures.BestStreak}|{figures.FinishedGames}|{figures.Rating?.Value}");
+            lines.Add($"{figures.PlayedMovies}|{figures.TotalPoints}|{figures.CurrentStreak}|{figures.BestStreak}|{figures.FinishedGames}|{figures.Rating.Value}");
         }
 
         return [.. lines, .. await ReadRoundsAsync()];

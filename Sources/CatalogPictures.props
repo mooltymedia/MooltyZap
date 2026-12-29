@@ -1,0 +1,13 @@
+<Project>
+
+  <PropertyGroup>
+    <MooltyZapCatalog>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)MooltyZap.Core/Catalog/catalog.json'))</MooltyZapCatalog>
+    <MooltyZapCatalogPictures>$([System.Text.RegularExpressions.Regex]::Replace($(MooltyZapCatalog), '[\s\S]*?(?:"id":"(Q[0-9]+)"|\z)', '$1.jpg;$1.webp;'))</MooltyZapCatalogPictures>
+    <MooltyZapCatalog />
+  </PropertyGroup>
+
+  <ItemGroup>
+    <CatalogPicture Include="$([MSBuild]::Unescape($(MooltyZapCatalogPictures)))" />
+  </ItemGroup>
+
+</Project>

@@ -29,7 +29,7 @@ public partial class GameViewModel(
     private StartedGame? _game;
     private Profile? _profile;
     private ProfileStats? _statsBefore;
-    private PlayerRating? _rating;
+    private PlayerRating _rating = new();
     private int _ratingBefore;
     private bool _isRoundOpen;
     private DateTimeOffset _openedAt;
@@ -57,9 +57,6 @@ public partial class GameViewModel(
 
     [ObservableProperty]
     public partial string Level { get; private set; } = string.Empty;
-
-    [ObservableProperty]
-    public partial bool IsChild { get; private set; }
 
     [ObservableProperty]
     public partial string Score { get; private set; } = string.Empty;
@@ -127,9 +124,8 @@ public partial class GameViewModel(
         _profile = profile;
         _statsBefore = await stats.GetAsync(profile, cancellationToken);
         _rating = _statsBefore.Rating;
-        _ratingBefore = _rating?.Value ?? 0;
+        _ratingBefore = _rating.Value;
         _game = await service.StartAsync(profile, TextFormat.Language, cancellationToken);
-        IsChild = profile.IsChild;
 
         Steps.Clear();
         for (var index = 0; index < Session.MovieCount; index++)
@@ -142,7 +138,7 @@ public partial class GameViewModel(
 
     public async Task QuitAsync(CancellationToken cancellationToken = default)
     {
-        var abandoned = _isRoundOpen && _rating?.Counts(Session.Current.Movie.Id) == true ? _game : null;
+        var abandoned = _isRoundOpen && _rating.Counts(Session.Current.Movie.Id) ? _game : null;
         _isRoundOpen = false;
         _game = null;
         Card = null;
@@ -157,7 +153,7 @@ public partial class GameViewModel(
 
     public async Task TickAsync()
     {
-        if (!_isRoundOpen || Session.Rules.TimeLimit is null)
+        if (!_isRoundOpen)
         {
             return;
         }
@@ -205,14 +201,11 @@ public partial class GameViewModel(
             return;
         }
 
-        if (Session.Rules.TimeLimit is not null)
+        ReadClock();
+        if (SecondsLeft <= 0)
         {
-            ReadClock();
-            if (SecondsLeft <= 0)
-            {
-                await TimeOutAsync();
-                return;
-            }
+            await TimeOutAsync();
+            return;
         }
 
         var round = Session.Current;
@@ -391,11 +384,11 @@ public partial class GameViewModel(
         Stars = new string('★', round.Stars);
         Level = TextFormat.Level(round.Stars);
         Steps[round.Position - 1].State = StepState.Current;
-        SecondsLeft = (int)(Session.Rules.TimeLimit?.TotalSeconds ?? 0);
+        SecondsLeft = (int)Session.Rules.TimeLimit.TotalSeconds;
         _openedAt = timeProvider.GetUtcNow();
         _openedTimestamp = timeProvider.GetTimestamp();
         _isRoundOpen = true;
-        if (_rating?.Counts(round.Movie.Id) == true)
+        if (_rating.Counts(round.Movie.Id))
         {
             service.RememberRound(_game!);
         }
@@ -414,7 +407,7 @@ public partial class GameViewModel(
         var awake = timeProvider.GetElapsedTime(_openedTimestamp);
         var total = timeProvider.GetUtcNow() - _openedAt;
         var elapsed = (total > awake ? total : awake) + EarlyTick;
-        var limit = Session.Rules.TimeLimit!.Value.TotalSeconds;
+        var limit = Session.Rules.TimeLimit.TotalSeconds;
         SecondsLeft = (int)Math.Clamp(limit - Math.Floor(elapsed.TotalSeconds), 0, SecondsLeft);
         ShowTime();
         ShowGain();
@@ -449,8 +442,8 @@ public partial class GameViewModel(
         ShowScore();
 
         var movie = result.Movie;
-        var ratingChange = _rating?.Add(movie.Id, result.Stars, result.Outcome, result.Attempts);
-        RatingLabel = _rating is null ? string.Empty : TextFormat.Rating(_rating.Value);
+        var ratingChange = _rating.Add(movie.Id, result.Stars, result.Outcome, result.Attempts);
+        RatingLabel = TextFormat.Rating(_rating.Value);
         Card = new RoundCard(
             verdict,
             movie.Title.In(TextFormat.Language.Code),
@@ -477,7 +470,7 @@ public partial class GameViewModel(
             TextFormat.Fill("{0:N0}", score),
             TextFormat.IsSingular(score) ? Strings.Summary_Points_One : Strings.Summary_Points_Other,
             _statsBefore is { FinishedGames: > 0 } before && score > before.BestGame,
-            _rating is null ? string.Empty : $"{TextFormat.Rating(_rating.Value)}  ({TextFormat.Gain(_rating.Value - _ratingBefore)})",
+            $"{TextFormat.Rating(_rating.Value)}  ({TextFormat.Gain(_rating.Value - _ratingBefore)})",
             [
                 .. results.Select(result => new SummaryLine(
                     result.Movie.Title.In(TextFormat.Language.Code),
@@ -486,29 +479,21 @@ public partial class GameViewModel(
             ]);
     }
 
-    private string DescribeRating(int? change)
-    {
-        if (_rating is null)
-        {
-            return string.Empty;
-        }
-
-        return change is { } value ? $"{TextFormat.RatingChange(value)}  ·  {TextFormat.Fill("{0:N0}", _rating.Value)}" : Strings.Rating_Seen;
-    }
+    private string DescribeRating(int? change) =>
+        change is { } value ? $"{TextFormat.RatingChange(value)}  ·  {TextFormat.Fill("{0:N0}", _rating.Value)}" : Strings.Rating_Seen;
 
     private void ShowRating(GameRound round)
     {
-        RatingLabel = _rating is null ? string.Empty : TextFormat.Rating(_rating.Value);
-        RiskLabel = _rating?.Counts(round.Movie.Id) == true
+        RatingLabel = TextFormat.Rating(_rating.Value);
+        RiskLabel = _rating.Counts(round.Movie.Id)
             ? TextFormat.RatingChange(_rating.ChangeFor(round.Stars, RoundOutcome.Skipped, 0))
             : string.Empty;
     }
 
     private void ShowTime()
     {
-        var limit = Session.Rules.TimeLimit?.TotalSeconds ?? 0;
-        TimeFraction = limit <= 0 ? 1 : Math.Clamp(SecondsLeft / limit, 0, 1);
-        IsUrgent = limit > 0 && SecondsLeft is > 0 and <= UrgentSeconds;
+        TimeFraction = Math.Clamp(SecondsLeft / Session.Rules.TimeLimit.TotalSeconds, 0, 1);
+        IsUrgent = SecondsLeft is > 0 and <= UrgentSeconds;
     }
 
     private void ShowScore()

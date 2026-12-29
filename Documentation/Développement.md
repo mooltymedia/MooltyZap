@@ -24,7 +24,7 @@ L'application existe en français, anglais, espagnol, portugais, allemand et ita
 
 Les images ne sont pas dans le dépôt. Sans elles, tout compile et les tests passent, mais l'application indique qu'aucune image n'est installée et ne propose pas de partie.
 
-Pour jouer, préparer un dossier d'images au format JPEG, une par film, nommées avec le numéro Wikidata du film donné par `catalog.json` (par exemple `Q151599.jpg`). Un film sans image n'est jamais proposé, mais son titre peut servir dans les nuages de mots.
+Pour jouer, préparer un dossier d'images au format JPEG, une par film, nommées avec le numéro Wikidata du film donné par `catalog.json` (par exemple `Q151599.jpg`). Un film sans image n'est jamais proposé, mais son titre peut servir dans les nuages de mots. À l'inverse, l'image d'un film absent de `catalog.json` peut rester dans le dossier : `Sources/CatalogPictures.props` la laisse hors des applications.
 
 Donner ensuite ce dossier dans un fichier `Local.props`, à la racine du dépôt. Ce fichier est ignoré par git :
 
@@ -94,6 +94,8 @@ Joindre les trois fichiers, sans changer leur nom, à une version GitHub étique
 ## La synchronisation
 
 Relier deux appareils partage les profils et les manches jouées. Les données sont chiffrées sur l'appareil ; le serveur ne reçoit jamais la clé. Sans adresse de serveur, tout ce qui concerne la liaison est caché dans l'application.
+
+Les versions jusqu'à la 1.0.4 avaient un profil enfant et refusent un profil ou une manche sans le champ `isChild`. Ce champ est donc toujours envoyé : `false` pour un profil, et la valeur de la partie pour une manche. Une manche marquée `true` compte dans les scores, pas dans la cote.
 
 L'adresse se donne à la compilation, dans `Local.props` :
 

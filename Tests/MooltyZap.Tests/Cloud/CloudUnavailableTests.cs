@@ -355,7 +355,7 @@ public sealed class CloudUnavailableTests : IDisposable
         await phone.Migrator.MigrateAsync(TestContext.Current.CancellationToken);
         await phone.Database.ExecuteAsync(
             """
-            INSERT INTO profiles (id, name, color, is_child, region, position, created_at, updated_at) VALUES ('p', 'Alex', 'red', 0, 'FR', 1, '2026-12-26T10:00:00.000Z', '2026-12-26T10:00:00.000Z');
+            INSERT INTO profiles (id, name, color, region, position, created_at, updated_at) VALUES ('p', 'Alex', 'red', 'FR', 1, '2026-12-26T10:00:00.000Z', '2026-12-26T10:00:00.000Z');
             INSERT INTO games (id, profile_id, is_child, started_at) VALUES ('g', 'p', 0, '2026-12-26T10:00:00.000Z');
             """);
         return phone;

@@ -47,6 +47,32 @@ public sealed class DatabaseMigratorTests : IDisposable
         Assert.Single(Directory.GetFiles(_database.BackupsDirectory));
     }
 
+    [Theory]
+    [InlineData(0, 0)]
+    [InlineData(1, 1)]
+    public async Task MigrateAsync_TurnsAChildProfileIntoANormalOne(int isTracking, int sentProfiles)
+    {
+        var cancellationToken = TestContext.Current.CancellationToken;
+        await new DatabaseMigrator(_database.ConnectionFactory, _database.BackupsDirectory, _clock, [.. DatabaseMigration.LoadEmbedded().Where(migration => migration.Version <= 3)])
+            .MigrateAsync(cancellationToken);
+        await _database.ExecuteAsync(
+            $"""
+            INSERT INTO profiles (id, name, color, is_child, region, position, created_at, updated_at)
+            VALUES ('a', 'Alex', 'red', 0, 'FR', 1, '2026-12-28', '2026-12-28T10:00:00.000Z'), ('l', 'Lou', 'blue', 1, 'FR', 2, '2026-12-28', '2026-12-28T10:00:00.000Z');
+            INSERT INTO games (id, profile_id, is_child, started_at) VALUES ('g', 'l', 1, '2026-12-28');
+            UPDATE sync_state SET is_tracking = {isTracking};
+            """);
+
+        await new DatabaseMigrator(_database.ConnectionFactory, _database.BackupsDirectory, _clock).MigrateAsync(cancellationToken);
+
+        Assert.Equal(["Alex 2026-12-28T10:00:00.000Z", "Lou 2026-12-28T10:00:00.001Z"], await _database.QueryStringsAsync("SELECT name || ' ' || updated_at FROM profiles ORDER BY position;"));
+        Assert.Equal(["l 1"], await _database.QueryStringsAsync("SELECT profile_id || ' ' || is_child FROM games;"));
+        Assert.Equal(Enumerable.Repeat("l", sentProfiles), await _database.QueryStringsAsync("SELECT record_id FROM sync_outbox;"));
+
+        await _database.ExecuteAsync("DELETE FROM sync_outbox; UPDATE profiles SET color = 'gold' WHERE id = 'l';");
+        Assert.Equal(Enumerable.Repeat("l", sentProfiles), await _database.QueryStringsAsync("SELECT record_id FROM sync_outbox;"));
+    }
+
     [Fact]
     public async Task MigrateAsync_WhenTheDatabaseIsNewer_Refuses()
     {

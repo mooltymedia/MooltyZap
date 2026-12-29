@@ -23,7 +23,6 @@ public sealed class ViewModelTests : IDisposable
     [
         .. TestMovies.CreateMany(18, 1),
         .. TestMovies.CreateMany(12, 2),
-        .. Enumerable.Range(1, 12).Select(index => TestMovies.Create($"c{index}", $"Conte {index}", isForChildren: true)),
     ]);
 
     private TestPictures _pictures = TestPictures.All;
@@ -173,37 +172,6 @@ public sealed class ViewModelTests : IDisposable
     }
 
     [Fact]
-    public async Task AChild_KeepsPlayingAfterAPause()
-    {
-        var main = await CreateWithProfileAsync(isChild: true);
-        await main.PlayAsync();
-
-        _clock.Sleep(3600);
-        await main.Game.TickAsync();
-        await AnswerAsync(main.Game);
-
-        Assert.True(main.Game.Card!.IsFound);
-    }
-
-    [Fact]
-    public async Task AChild_HasNoClockAndAFixedGain()
-    {
-        var main = await CreateWithProfileAsync(isChild: true);
-        var game = main.Game;
-        await main.PlayAsync();
-
-        for (var second = 0; second < 60; second++)
-        {
-            _clock.Run(1);
-            await game.TickAsync();
-        }
-
-        Assert.Null(game.Card);
-        Assert.True(game.IsChild);
-        Assert.Equal("+100", game.GainLabel);
-    }
-
-    [Fact]
     public async Task TheKeyboard_PicksErasesAndSubmits()
     {
         var main = await CreateWithProfileAsync();
@@ -260,13 +228,13 @@ public sealed class ViewModelTests : IDisposable
     [Fact]
     public async Task OnlyMoviesWithAPicture_ArePlayed()
     {
-        _pictures = new TestPictures(id => id.StartsWith('c'));
+        _pictures = new TestPictures(id => id.StartsWith("Film-2", StringComparison.Ordinal));
         var main = await CreateWithProfileAsync();
         await main.PlayAsync();
 
         for (var round = 0; round < 10; round++)
         {
-            Assert.StartsWith("c", main.Game.Picture, StringComparison.Ordinal);
+            Assert.StartsWith("Film-2", main.Game.Picture, StringComparison.Ordinal);
             await main.Game.SkipAsync();
             main.Game.Next();
         }
@@ -346,12 +314,20 @@ public sealed class ViewModelTests : IDisposable
     }
 
     [Fact]
-    public async Task ClosingTheApp_CostsNothingToAChild()
+    public async Task AMovieRemovedFromTheCatalog_StaysInTheScoresAndLeavesTheHistory()
     {
-        var main = await CreateWithProfileAsync(isChild: true);
+        var main = await CreateWithProfileAsync();
         await main.PlayAsync();
+        await main.Game.SkipAsync();
+        await _database.ExecuteAsync("UPDATE rounds SET movie_id = 'retiré'");
 
-        Assert.Null(_settings.OpenRound);
+        await main.NavigateAsync(AppScreen.Scores);
+
+        Assert.False(main.Scores.IsEmpty);
+        Assert.Equal("985", main.Scores.Rating);
+        Assert.Empty(main.Scores.History);
+        await main.PlayAsync();
+        Assert.True(main.Game.IsPlaying);
     }
 
     [Fact]
@@ -368,19 +344,6 @@ public sealed class ViewModelTests : IDisposable
 
         await main.OpenProfileAsync(other);
         Assert.Equal(AppScreen.Settings, main.Screen);
-    }
-
-    [Fact]
-    public async Task AChild_HasNoRating()
-    {
-        var main = await CreateWithProfileAsync(isChild: true);
-        await main.PlayAsync();
-
-        Assert.Empty(main.Game.RatingLabel);
-        Assert.Empty(main.Game.RiskLabel);
-        await main.NavigateAsync(AppScreen.Scores);
-        Assert.True(main.Scores.IsEmpty);
-        Assert.Empty(main.Scores.Rating);
     }
 
     [Fact]
@@ -414,18 +377,17 @@ public sealed class ViewModelTests : IDisposable
         await game.SubmitAsync();
     }
 
-    private static async Task AddProfileAsync(MainViewModel main, string name, bool isChild = false)
+    private static async Task AddProfileAsync(MainViewModel main, string name)
     {
         main.Settings.Editor.Name = name;
-        main.Settings.Editor.IsChild = isChild;
         await main.Settings.Editor.SaveCommand.ExecuteAsync(null);
         await main.RefreshAsync();
     }
 
-    private async Task<MainViewModel> CreateWithProfileAsync(bool isChild = false)
+    private async Task<MainViewModel> CreateWithProfileAsync()
     {
         var main = await CreateAsync();
-        await AddProfileAsync(main, "Alex", isChild);
+        await AddProfileAsync(main, "Alex");
         return main;
     }
 
@@ -434,8 +396,8 @@ public sealed class ViewModelTests : IDisposable
     {
         var main = await CreateAsync();
         var repository = new ProfileRepository(_database.ConnectionFactory, TimeProvider.System);
-        await repository.AddAsync(new ProfileDraft("Alex", "red", false, MovieRegions.France), TestContext.Current.CancellationToken);
-        var sam = await repository.AddAsync(new ProfileDraft("Sam", "blue", false, MovieRegions.France), TestContext.Current.CancellationToken);
+        await repository.AddAsync(new ProfileDraft("Alex", "red", MovieRegions.France), TestContext.Current.CancellationToken);
+        var sam = await repository.AddAsync(new ProfileDraft("Sam", "blue", MovieRegions.France), TestContext.Current.CancellationToken);
         _settings.ActiveProfileId = "ancien";
 
         await main.ApplyRemoteChangesAsync(new Dictionary<string, string> { ["ancien"] = sam.Id }, TestContext.Current.CancellationToken);

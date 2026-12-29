@@ -26,6 +26,6 @@ public partial class HomeViewModel(PlayersViewModel players, IMoviePictures pict
         Summary = result.PlayedMovies == 0
             ? string.Empty
             : $"{Strings.Scores_Best} : {TextFormat.Points(result.BestGame)}   ·   "
-                + (result.Rating is { } rating ? TextFormat.Rating(rating.Value) : $"{Strings.Scores_BestStreak} : {result.BestStreak}");
+                + TextFormat.Rating(result.Rating.Value);
     }
 }

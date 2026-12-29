@@ -24,12 +24,15 @@ public sealed class StatsService(ISqliteConnectionFactory connectionFactory) : I
 
         var streak = 0;
         var bestStreak = 0;
-        var rating = profile.IsChild ? null : new PlayerRating();
+        var rating = new PlayerRating();
         foreach (var round in rounds)
         {
             streak = round.Outcome == nameof(RoundOutcome.Found) ? streak + 1 : 0;
             bestStreak = Math.Max(bestStreak, streak);
-            rating?.Add(round.MovieId, round.Stars, Enum.Parse<RoundOutcome>(round.Outcome), round.Attempts);
+            if (!round.IsChild)
+            {
+                rating.Add(round.MovieId, round.Stars, Enum.Parse<RoundOutcome>(round.Outcome), round.Attempts);
+            }
         }
 
         var finishedGames = rounds.Where(round => round.IsFinished).GroupBy(round => round.GameId, StringComparer.Ordinal).ToList();
@@ -74,14 +77,14 @@ public sealed class StatsService(ISqliteConnectionFactory connectionFactory) : I
     {
         var rows = await connection.QueryAsync<RoundRow>(new CommandDefinition(
             """
-            SELECT rounds.game_id, games.finished_at IS NOT NULL AS is_finished, rounds.movie_id, rounds.outcome,
+            SELECT rounds.game_id, games.finished_at IS NOT NULL AS is_finished, games.is_child, rounds.movie_id, rounds.outcome,
                    rounds.stars, rounds.attempts, rounds.points, rounds.played_at
             FROM rounds
             INNER JOIN games ON games.id = rounds.game_id
-            WHERE games.profile_id = @Id AND games.is_child = @IsChild
+            WHERE games.profile_id = @Id
             ORDER BY games.started_at, games.id, rounds.position;
             """,
-            new { profile.Id, profile.IsChild },
+            new { profile.Id },
             cancellationToken: cancellationToken));
 
         return [.. rows];
@@ -92,6 +95,8 @@ public sealed class StatsService(ISqliteConnectionFactory connectionFactory) : I
         public required string GameId { get; init; }
 
         public bool IsFinished { get; init; }
+
+        public bool IsChild { get; init; }
 
         public required string MovieId { get; init; }
 

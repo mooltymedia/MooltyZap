@@ -13,7 +13,6 @@ internal static class TestMovies
         int stars = 1,
         string region = MovieRegions.World,
         int year = 2000,
-        bool isForChildren = false,
         string director = "Quelqu'un",
         string country = "US") => new()
         {
@@ -24,7 +23,7 @@ internal static class TestMovies
             Countries = [country],
             Region = region,
             Stars = stars,
-            Themes = isForChildren ? [Movie.ChildTheme] : ["action"],
+            Themes = ["action"],
         };
 
     public static List<Movie> CreateMany(int count, int stars, string prefix = "Film") =>

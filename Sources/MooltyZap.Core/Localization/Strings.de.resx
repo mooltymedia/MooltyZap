@@ -138,15 +138,6 @@
   <data name="Nav_Settings" xml:space="preserve">
     <value>Einstellungen</value>
   </data>
-  <data name="Profile_Child" xml:space="preserve">
-    <value>Kind</value>
-  </data>
-  <data name="Profile_ChildHint" xml:space="preserve">
-    <value>Kinderfilme, ohne Zeitlimit und mit weniger Wörtern.</value>
-  </data>
-  <data name="Profile_ChildLabel" xml:space="preserve">
-    <value>Kinderprofil</value>
-  </data>
   <data name="Profile_Delete" xml:space="preserve">
     <value>Löschen</value>
   </data>

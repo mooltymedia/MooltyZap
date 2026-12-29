@@ -1,3 +1,3 @@
 namespace MooltyZap.Core.Profiles;
 
-public sealed record ProfileDraft(string Name, string Color, bool IsChild, string Region);
+public sealed record ProfileDraft(string Name, string Color, string Region);

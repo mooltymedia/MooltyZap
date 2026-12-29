@@ -26,8 +26,8 @@ internal static class ScreenCapture
 
         await SaveAsync("01 Bienvenue");
         var region = language.Code == AppLanguages.English ? MovieRegions.UnitedStates : MovieRegions.FromCountry(language.CultureName[^2..]);
-        await profiles.AddAsync(new ProfileDraft("Alex", "red", false, region));
-        await profiles.AddAsync(new ProfileDraft("Lou", "blue", true, region));
+        await profiles.AddAsync(new ProfileDraft("Alex", "red", region));
+        await profiles.AddAsync(new ProfileDraft("Lou", "blue", region));
         await main.Players.ReloadAsync();
         await SaveAsync("02 Accueil");
 
@@ -99,14 +99,10 @@ internal static class ScreenCapture
                 await Task.Delay(50);
             }
 
-            await SaveAsync("12 Relier un appareil");
+            await SaveAsync("11 Relier un appareil");
             main.Devices.Close();
             await inviting;
         }
-
-        main.Players.Select(main.Players.Items[1]);
-        await main.PlayAsync();
-        await SaveAsync("11 Jeu enfant");
 
         Movie FindMovie() => catalog.Find(Path.GetFileNameWithoutExtension(game.Picture!))!;
 

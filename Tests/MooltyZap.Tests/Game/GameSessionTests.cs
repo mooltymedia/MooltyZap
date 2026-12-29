@@ -46,12 +46,10 @@ public sealed class GameSessionTests
         Assert.Throws<InvalidOperationException>(round.Skip);
     }
 
-    [Theory]
-    [InlineData(true)]
-    [InlineData(false)]
-    public void Score_NeverGoesDown(bool isChild)
+    [Fact]
+    public void Score_NeverGoesDown()
     {
-        var game = Create(GameRules.For(isChild));
+        var game = Create(GameRules.Standard);
         Find(game);
         game.MoveNext();
         game.Current.TimeOut();

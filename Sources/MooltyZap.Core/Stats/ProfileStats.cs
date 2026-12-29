@@ -12,7 +12,7 @@ public sealed record ProfileStats(
     int BestGame,
     int CurrentStreak,
     int BestStreak,
-    PlayerRating? Rating)
+    PlayerRating Rating)
 {
     public int SuccessPercent => PlayedMovies == 0 ? 0 : (int)Math.Round(100.0 * FoundMovies / PlayedMovies, MidpointRounding.AwayFromZero);
 }

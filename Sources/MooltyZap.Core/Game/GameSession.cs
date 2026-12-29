@@ -80,7 +80,7 @@ public sealed class GameSession
     {
         var movie = _movies[_results.Count];
         var stars = movie.StarsIn(_region);
-        var decoys = DecoyPicker.Pick(movie, _pool, Rules.CloudSizeFor(stars), _language, _random);
+        var decoys = DecoyPicker.Pick(movie, _pool, GameRules.CloudSizeFor(stars), _language, _random);
         var cloud = WordCloud.For(movie, decoys, _language, _random);
 
         return new GameRound(movie, _results.Count + 1, stars, cloud, Rules, Streak);

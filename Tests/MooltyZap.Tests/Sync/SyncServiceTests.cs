@@ -1,3 +1,5 @@
+using System.Text;
+using MooltyZap.Core.Stats;
 using MooltyZap.Core.Sync;
 
 namespace MooltyZap.Tests.Sync;
@@ -14,7 +16,7 @@ public sealed class SyncServiceTests
         await using var server = await LocalServer.StartAsync(("PageSize", "20"));
         using var computer = await SyncDevice.CreateAsync(server, 1, "Alex", "Sam");
         using var phone = await SyncDevice.CreateAsync(server, 2);
-        await computer.AddProfileAsync("Lou", isChild: true);
+        await computer.AddProfileAsync("Lou");
         await computer.PlayAsync(34, "Alex");
         await computer.PlayAsync(5, "Lou");
 
@@ -42,7 +44,7 @@ public sealed class SyncServiceTests
 
         await computer.PlayAsync(12, "Alex");
         await phone.PlayAsync(7, "Alex");
-        await phone.AddProfileAsync("Lou", isChild: true);
+        await phone.AddProfileAsync("Lou");
         await phone.PlayAsync(3, "Lou");
         await SyncAllAsync(computer, phone);
 
@@ -117,7 +119,7 @@ public sealed class SyncServiceTests
         var group = await phone.RequestLinkAsync(computer);
         Assert.False(phone.Service.IsLinked);
         var local = Assert.Single(group.ProfilesToPlace);
-        var shared = Assert.Single(group.AvailableFor(local));
+        var shared = Assert.Single(group.AvailableProfiles);
         Assert.Equal((15, 20), (local.MovieCount, shared.MovieCount));
 
         await phone.Service.JoinAsync(group, new Dictionary<string, string> { [local.Id] = shared.Id }, CancellationToken);
@@ -146,20 +148,37 @@ public sealed class SyncServiceTests
     }
 
     [Fact]
-    public async Task Link_NeverOffersToMixAChildWithAnAdult()
+    public async Task RecordsOfAnOlderVersion_KeepTheirGamesOutOfTheRating()
     {
         await using var server = await LocalServer.StartAsync();
         using var computer = await SyncDevice.CreateAsync(server, 1, "Alex");
         using var phone = await SyncDevice.CreateAsync(server, 2);
-        await phone.AddProfileAsync("Lou", isChild: true);
+        await phone.LinkAsync(computer);
+        var groupId = (await computer.Store.GetStateAsync(CancellationToken)).GroupId!;
+        var profile = SyncRecord.FromJson("""{"entity":"profile","id":"p","name":"Lou","color":"blue","isChild":true,"region":"FR","updatedAt":"2026-12-20T10:00:00.000Z"}"""u8)!;
+        var childRound = SyncRecord.FromJson("""{"entity":"round","id":"g:1","isChild":true,"profileId":"p","startedAt":"2026-12-20T10:00:00.000Z","movieId":"a","stars":1,"outcome":"Skipped","attempts":0,"points":0,"playedAt":"2026-12-20T10:01:00.000Z"}"""u8)!;
+        var round = childRound with { Id = "h:1", IsChild = null, MovieId = "b" };
 
-        var group = await phone.RequestLinkAsync(computer);
-        Assert.Empty(group.ProfilesToPlace);
-        await phone.Service.JoinAsync(group, KeepApart, CancellationToken);
-        await SyncAllAsync(phone, computer);
+        await computer.Store.ApplyAsync(groupId, [profile, childRound, round], 0, CancellationToken);
 
-        Assert.Equal(2, (await computer.Profiles.GetAllAsync(CancellationToken)).Count);
-        await AssertSameAsync(computer, phone);
+        var figures = await new StatsService(computer.Database.ConnectionFactory).GetAsync(await computer.GetProfileAsync("Lou"), CancellationToken);
+        Assert.Equal((2, 1), (figures.PlayedMovies, figures.Rating.RatedMovies));
+        Assert.Empty(await computer.Store.ApplyAsync(groupId, [profile, childRound, round], 0, CancellationToken));
+        Assert.Equal(0, await computer.Store.CountPendingAsync(CancellationToken));
+    }
+
+    [Fact]
+    public async Task SentRecords_StayReadableByOlderVersions()
+    {
+        using var computer = new SyncDevice();
+        await computer.AddProfileAsync("Alex");
+        await computer.PlayAsync(1);
+        await computer.Store.StartAsync(SyncCrypto.NewId(), new byte[SyncCrypto.KeySize], CancellationToken);
+
+        var batch = await computer.Store.ReadOutboxAsync(10, CancellationToken);
+
+        Assert.Equal(2, batch.Records.Count);
+        Assert.All(batch.Records, record => Assert.Contains("\"isChild\":false", Encoding.UTF8.GetString(record.ToJson()), StringComparison.Ordinal));
     }
 
     [Fact]
