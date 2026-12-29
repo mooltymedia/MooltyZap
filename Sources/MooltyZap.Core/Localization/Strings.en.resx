@@ -25,7 +25,7 @@
     <value>Built with the help of Claude, Anthropic's AI assistant.</value>
   </data>
   <data name="About_Description" xml:space="preserve">
-    <value>Guess the film from a single picture: the words of its title are mixed with those of similar films.</value>
+    <value>Guess the movie from a single picture: the words of its title are mixed with those of similar movies.</value>
   </data>
   <data name="About_OpenFolder" xml:space="preserve">
     <value>Open folder</value>
@@ -37,10 +37,10 @@
     <value>Your data</value>
   </data>
   <data name="About_Data" xml:space="preserve">
-    <value>Film titles and details: Wikidata.</value>
+    <value>Movie titles and details: Wikidata.</value>
   </data>
   <data name="About_Pictures" xml:space="preserve">
-    <value>Film pictures</value>
+    <value>Movie pictures</value>
   </data>
   <data name="About_Privacy" xml:space="preserve">
     <value>Your profiles and scores stay on this device.</value>
@@ -55,7 +55,7 @@
     <value>Version {0}</value>
   </data>
   <data name="App_Tagline" xml:space="preserve">
-    <value>One picture. A cloud of words. Which film is it?</value>
+    <value>One picture. A cloud of words. Which movie is it?</value>
   </data>
   <data name="Card_Cast" xml:space="preserve">
     <value>Starring {0}</value>
@@ -106,7 +106,7 @@
     <value>Tap the words of the title</value>
   </data>
   <data name="Game_Picture" xml:space="preserve">
-    <value>Scene from the film to guess</value>
+    <value>Scene from the movie to guess</value>
   </data>
   <data name="Game_Quit" xml:space="preserve">
     <value>Quit the game</value>
@@ -121,7 +121,7 @@
     <value>Submit</value>
   </data>
   <data name="Home_NoPictures" xml:space="preserve">
-    <value>No film pictures are installed.</value>
+    <value>No movie pictures are installed.</value>
   </data>
   <data name="Home_Play" xml:space="preserve">
     <value>Zap</value>
@@ -178,16 +178,16 @@
     <value>Best streak</value>
   </data>
   <data name="Scores_Details" xml:space="preserve">
-    <value>Games: {0}   ·   Films seen: {1}   ·   Found: {2}   ·   Missed: {3}   ·   Skipped: {4}</value>
+    <value>Games: {0}   ·   Movies seen: {1}   ·   Found: {2}   ·   Missed: {3}   ·   Skipped: {4}</value>
   </data>
   <data name="Scores_Empty" xml:space="preserve">
     <value>Play a first game: your scores will show up here.</value>
   </data>
   <data name="Scores_History" xml:space="preserve">
-    <value>Latest films</value>
+    <value>Latest movies</value>
   </data>
   <data name="Scores_Success" xml:space="preserve">
-    <value>Films found</value>
+    <value>Movies found</value>
   </data>
   <data name="Scores_Total" xml:space="preserve">
     <value>Total points</value>
@@ -214,10 +214,10 @@
     <value>MooltyZap ran into a problem: {0}</value>
   </data>
   <data name="Summary_Found_One" xml:space="preserve">
-    <value>{0} film found out of {1}</value>
+    <value>{0} movie found out of {1}</value>
   </data>
   <data name="Summary_Found_Other" xml:space="preserve">
-    <value>{0} films found out of {1}</value>
+    <value>{0} movies found out of {1}</value>
   </data>
   <data name="Summary_Points_One" xml:space="preserve">
     <value>point</value>
@@ -295,7 +295,7 @@
     <value>the previous version of MooltyZap is still open</value>
   </data>
   <data name="Gain_Movie" xml:space="preserve">
-    <value>Film {0}</value>
+    <value>Movie {0}</value>
   </data>
   <data name="Gain_Speed" xml:space="preserve">
     <value>Speed +{0}</value>
@@ -310,13 +310,13 @@
     <value>Rating</value>
   </data>
   <data name="Rating_Provisional" xml:space="preserve">
-    <value>Provisional rating: {0} of {1} films</value>
+    <value>Provisional rating: {0} of {1} movies</value>
   </data>
   <data name="Rating_Seen" xml:space="preserve">
-    <value>Film already seen: your rating stays the same</value>
+    <value>Movie already seen: your rating stays the same</value>
   </data>
   <data name="Rating_Explanation" xml:space="preserve">
-    <value>Your rating measures your level: it goes up and down with the difficulty of the films. Playing more is not enough, and each film only counts the first time.</value>
+    <value>Your rating measures your level: it goes up and down with the difficulty of the movies. Playing more is not enough, and each movie only counts the first time.</value>
   </data>
   <data name="Devices_Title" xml:space="preserve">
     <value>Link a device</value>
@@ -431,10 +431,10 @@ Scan this code with a phone, or type it.</value>
     <value>Open settings</value>
   </data>
   <data name="Count_Movies_One" xml:space="preserve">
-    <value>{0} film</value>
+    <value>{0} movie</value>
   </data>
   <data name="Count_Movies_Other" xml:space="preserve">
-    <value>{0} films</value>
+    <value>{0} movies</value>
   </data>
   <data name="About_PrivacySync" xml:space="preserve">
     <value>If you link devices, your profiles and scores go through the MooltyMedia server. They are encrypted before they leave: only your devices can read them.</value>
