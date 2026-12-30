@@ -107,8 +107,14 @@ public partial class App : Application
     }
 
 #if TOUR
-    private static async Task AnnounceAsync(string name)
+    private async Task AnnounceAsync(string name)
     {
+        await Task.Delay(TimeSpan.FromSeconds(1.5));
+        for (var wait = 0; wait < 30 && _window?.Page is { } page && page.GetVisualTreeDescendants().OfType<Image>().Any(image => image.IsLoading); wait++)
+        {
+            await Task.Delay(100);
+        }
+
         Console.WriteLine($"MooltyZapTour {name}");
         await File.AppendAllTextAsync(Path.Combine(FileSystem.AppDataDirectory, "tour.txt"), $"{name}\n");
         await Task.Delay(TimeSpan.FromSeconds(6));
