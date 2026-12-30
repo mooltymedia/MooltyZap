@@ -514,4 +514,25 @@ Scanne diesen Code mit einem Handy oder tippe ihn ein.</value>
   <data name="Rank_5" xml:space="preserve">
     <value>Legende</value>
   </data>
+  <data name="Backup_DocumentsTitle" xml:space="preserve">
+    <value>Sicherungskopie</value>
+  </data>
+  <data name="Backup_DocumentsDate" xml:space="preserve">
+    <value>Letzte Kopie: {0}</value>
+  </data>
+  <data name="Backup_DocumentsHelp" xml:space="preserve">
+    <value>MooltyZap bewahrt eine Kopie deiner Profile und Punkte in Dokumente\MooltyZap auf, damit du sie nach einer Neuinstallation zurückbekommst. Die Verbindung mit deinen anderen Geräten ist nicht enthalten: Du musst sie neu verbinden.</value>
+  </data>
+  <data name="Backup_DocumentsErase" xml:space="preserve">
+    <value>Kopie löschen</value>
+  </data>
+  <data name="Backup_DocumentsEraseHelp" xml:space="preserve">
+    <value>Alle MooltyZap-Kopien in Dokumente\MooltyZap werden gelöscht, und die automatische Kopie wird beendet. Deine Profile und Punkte bleiben hier, aber du kannst sie nicht zurückholen, wenn du MooltyZap deinstallierst.</value>
+  </data>
+  <data name="Restore_DocumentsMessage" xml:space="preserve">
+    <value>In deinen Dokumenten wurde eine Kopie vom {0} gefunden: {1}.</value>
+  </data>
+  <data name="About_PrivacyDocuments" xml:space="preserve">
+    <value>Eine Kopie liegt auch in Dokumente\MooltyZap, damit du sie nach einer Neuinstallation zurückbekommst. Du kannst sie in den Einstellungen löschen. Wenn OneDrive deine Dokumente sichert, kopiert es sie mit.</value>
+  </data>
 </root>

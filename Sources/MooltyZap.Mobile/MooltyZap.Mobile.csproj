@@ -14,6 +14,7 @@
     <ApplicationDisplayVersion>$(Version)</ApplicationDisplayVersion>
     <ApplicationVersion>$([MSBuild]::Add($([MSBuild]::Multiply($([System.Version]::Parse($(Version)).Major), 10000)), $([MSBuild]::Add($([MSBuild]::Multiply($([System.Version]::Parse($(Version)).Minor), 100)), $([System.Version]::Parse($(Version)).Build)))))</ApplicationVersion>
     <WarningsNotAsErrors>$(WarningsNotAsErrors);CS8602</WarningsNotAsErrors>
+    <DefineConstants Condition="'$(MooltyZapTour)' == 'true'">$(DefineConstants);TOUR</DefineConstants>
     <WindowsPackageType>None</WindowsPackageType>
     <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
   </PropertyGroup>

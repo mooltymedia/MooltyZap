@@ -514,4 +514,25 @@ Scan this code with a phone, or type it.</value>
   <data name="Rank_5" xml:space="preserve">
     <value>Legend</value>
   </data>
+  <data name="Backup_DocumentsTitle" xml:space="preserve">
+    <value>Backup copy</value>
+  </data>
+  <data name="Backup_DocumentsDate" xml:space="preserve">
+    <value>Last copy: {0}</value>
+  </data>
+  <data name="Backup_DocumentsHelp" xml:space="preserve">
+    <value>MooltyZap keeps a copy of your profiles and scores in Documents\MooltyZap, so you can get them back after reinstalling. The link with your other devices is not included: you will need to link them again.</value>
+  </data>
+  <data name="Backup_DocumentsErase" xml:space="preserve">
+    <value>Erase the copy</value>
+  </data>
+  <data name="Backup_DocumentsEraseHelp" xml:space="preserve">
+    <value>Every MooltyZap copy in Documents\MooltyZap is erased and automatic copies stop. Your profiles and scores stay here, but you can't get them back if you uninstall MooltyZap.</value>
+  </data>
+  <data name="Restore_DocumentsMessage" xml:space="preserve">
+    <value>A copy from {0} was found in your documents: {1}.</value>
+  </data>
+  <data name="About_PrivacyDocuments" xml:space="preserve">
+    <value>A copy is also kept in Documents\MooltyZap, so you get them back after reinstalling. You can erase it in the settings. If OneDrive backs up your documents, it copies it too.</value>
+  </data>
 </root>

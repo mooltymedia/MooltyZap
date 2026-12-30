@@ -514,4 +514,25 @@ Escanea este código con un teléfono o escríbelo.</value>
   <data name="Rank_5" xml:space="preserve">
     <value>Leyenda</value>
   </data>
+  <data name="Backup_DocumentsTitle" xml:space="preserve">
+    <value>Copia de seguridad</value>
+  </data>
+  <data name="Backup_DocumentsDate" xml:space="preserve">
+    <value>Última copia: {0}</value>
+  </data>
+  <data name="Backup_DocumentsHelp" xml:space="preserve">
+    <value>MooltyZap guarda una copia de tus perfiles y puntuaciones en Documentos\MooltyZap para que los recuperes después de reinstalar. El vínculo con tus otros dispositivos no se incluye: tendrás que vincularlos de nuevo.</value>
+  </data>
+  <data name="Backup_DocumentsErase" xml:space="preserve">
+    <value>Borrar la copia</value>
+  </data>
+  <data name="Backup_DocumentsEraseHelp" xml:space="preserve">
+    <value>Se borran todas las copias de MooltyZap en Documentos\MooltyZap y se detiene la copia automática. Tus perfiles y puntuaciones se quedan aquí, pero no podrás recuperarlos si desinstalas MooltyZap.</value>
+  </data>
+  <data name="Restore_DocumentsMessage" xml:space="preserve">
+    <value>Se ha encontrado una copia del {0} en tus documentos: {1}.</value>
+  </data>
+  <data name="About_PrivacyDocuments" xml:space="preserve">
+    <value>También se guarda una copia en Documentos\MooltyZap para recuperarlos después de reinstalar. Puedes borrarla en los ajustes. Si OneDrive guarda tus documentos, también la copia.</value>
+  </data>
 </root>

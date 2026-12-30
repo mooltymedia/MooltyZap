@@ -63,7 +63,7 @@ Pour enregistrer une capture de chaque écran, sans toucher aux données :
 MooltyZap.exe --capture=<dossier> --language=fr
 ```
 
-Langues possibles : `fr`, `en`, `es`, `pt`, `de`, `it`.
+Langues possibles : `fr`, `en`, `es`, `pt`, `de`, `it`. `--size=1920x1080` choisit la taille des images.
 
 Un seul MooltyZap peut être ouvert par session Windows, quel que soit son dossier : installateur, version portable ou Microsoft Store. Un second lancement ramène au premier plan la fenêtre ouverte, ou prévient si elle ne répond pas. Le verrou s'appelle `MooltyMedia.MooltyZap` ; l'installateur (`AppMutex`) attend le même. Une version compilée en `Debug` a son propre verrou, et n'est donc pas gênée par un MooltyZap installé. Pour essayer une version publiée à côté d'une autre, lui donner un autre nom : `-p:MooltyZapInstanceName=<nom>`. Les captures d'écran n'utilisent pas le verrou.
 
@@ -74,6 +74,18 @@ dotnet publish Sources/MooltyZap -p:PublishProfile=Portable
 ```
 
 Le profil `Portable` publie une version légère, pour un PC qui a déjà .NET 11. Le profil `Complete` publie une version qui contient .NET ; il sert à l'installateur et au zip portable.
+
+### Microsoft Store
+
+`Installateur/Store/build-store-package.ps1` fabrique le paquet MSIX, non signé : le magasin le signe. L'identité vient de Partner Center :
+
+```powershell
+.\Installateur\Store\build-store-package.ps1 -OutputDirectory D:\Releases -IdentityName <nom> -Publisher <éditeur>
+```
+
+La version du magasin ne cherche pas de mise à jour. Comme Windows efface ses données à la désinstallation, elle garde une copie des profils et des scores dans `Documents\MooltyZap`, sans la clé de liaison des appareils. La variable `MooltyZap__BackupDirectory` active cette copie dans une version ordinaire, pour l'essayer.
+
+La tâche GitHub `MooltyZap Microsoft Store` (`.github/workflows/windows-store.yml`), lancée à la main, installe un paquet d'essai, joue, le met à jour, le réinstalle (`Tests/Store/check-store-package.ps1`), puis lance le contrôle de Microsoft. Ses images sont de simples aplats.
 
 ### Sortir une version
 
@@ -141,6 +153,8 @@ dotnet build Sources/MooltyZap.Mobile -f net11.0-ios -p:MooltyZapIos=true
 ```
 
 La tâche GitHub `MooltyZap iPhone` (`.github/workflows/mobile-ios.yml`), lancée à la main, construit l'application sur un Mac, l'ouvre dans un simulateur d'iPhone et parcourt ses écrans avec [Maestro](https://maestro.dev). Les étapes sont dans `Tests/Mobile` ; les captures sont jointes au résultat. La seule image du jeu y est un dégradé dessiné par `picture.mjs`.
+
+La tâche `MooltyZap iPhone pictures` (`.github/workflows/mobile-ios-pictures.yml`) prend les captures de l'App Store en six langues. Elle compile avec `-p:MooltyZapTour=true` : l'application joue alors une partie toute seule et s'arrête sur chaque écran (`ScreenTour`). Ce code n'est pas dans les versions distribuées. Le même réglage sert aux captures Android.
 
 La tâche `MooltyZap TestFlight` (`.github/workflows/mobile-testflight.yml`), lancée à la main depuis `main`, fabrique l'application signée, contrôle le paquet et l'envoie à Apple. Le numéro interne est celui du passage de la tâche. Deux scripts la préparent :
 

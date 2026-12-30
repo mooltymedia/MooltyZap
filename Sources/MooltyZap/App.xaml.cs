@@ -7,6 +7,7 @@ using System.Windows;
 using System.Windows.Threading;
 using Microsoft.Extensions.DependencyInjection;
 using MooltyZap.Core.Catalog;
+using MooltyZap.Core.Cloud;
 using MooltyZap.Core.Configuration;
 using MooltyZap.Core.Data;
 using MooltyZap.Core.Data.Migrations;
@@ -26,10 +27,14 @@ namespace MooltyZap;
 public partial class App : Application
 {
     private const string DataDirectoryVariable = "MooltyZap__DataDirectory";
+    private const string BackupDirectoryVariable = "MooltyZap__BackupDirectory";
     private const string CaptureOption = "--capture=";
     private const string LanguageOption = "--language=";
+    private const string SizeOption = "--size=";
 
     private static readonly TimeSpan LastSyncTimeout = TimeSpan.FromSeconds(6);
+
+    private static readonly TimeSpan LastBackupTimeout = TimeSpan.FromSeconds(5);
 
     private static readonly TimeSpan InstanceTimeout = TimeSpan.FromSeconds(12);
 
@@ -40,6 +45,8 @@ public partial class App : Application
     private MooltyZapPaths? _paths;
     private MainViewModel? _main;
     private UpdateViewModel? _update;
+    private CloudRestoreViewModel? _restore;
+    private CloudBackupViewModel? _backup;
     private MainWindow? _window;
     private bool _isCapturing;
 
@@ -73,6 +80,11 @@ public partial class App : Application
             var restarter = _services.GetRequiredService<AppRestarter>();
             var sync = _services.GetRequiredService<DeviceSync>();
             Task.Run(sync.PauseAsync).Wait(LastSyncTimeout);
+            if (_restore is { } restore)
+            {
+                Task.Run(restore.SaveAsync).Wait(LastBackupTimeout);
+            }
+
             _services.Dispose();
             _instanceLock?.Dispose();
             restarter.StartNextIfRequested();
@@ -142,7 +154,10 @@ public partial class App : Application
         StorePackage.DataDirectory
         ?? DataLocation.Find(AppContext.BaseDirectory, Environment.GetEnvironmentVariable(DataDirectoryVariable));
 
-    private static ServiceProvider CreateServices(MooltyZapPaths paths, ISettingsStore store)
+    private static string? FindBackupDirectory() =>
+        Environment.GetEnvironmentVariable(BackupDirectoryVariable) is { Length: > 0 } directory ? directory : StorePackage.BackupDirectory;
+
+    private static ServiceProvider CreateServices(MooltyZapPaths paths, ISettingsStore store, string? backupDirectory)
     {
         var services = new ServiceCollection();
         services.AddSingleton(store);
@@ -177,6 +192,11 @@ public partial class App : Application
         services.AddSingleton<AboutViewModel>();
         services.AddSingleton<MainViewModel>();
         AddSync(services, paths);
+        if (backupDirectory is not null)
+        {
+            AddBackup(services, paths, backupDirectory);
+        }
+
         return services.BuildServiceProvider();
     }
 
@@ -207,6 +227,24 @@ public partial class App : Application
         services.AddSingleton<DeviceLinkViewModel>();
     }
 
+    private static void AddBackup(ServiceCollection services, MooltyZapPaths paths, string backupDirectory)
+    {
+        services.AddSingleton<ICloudStore>(new FolderCloudStore(backupDirectory));
+        services.AddSingleton(provider => new CloudBackup(
+            provider.GetRequiredService<ICloudStore>(),
+            keyring: null,
+            provider.GetRequiredService<ISqliteConnectionFactory>(),
+            provider.GetRequiredService<IDatabaseMigrator>(),
+            provider.GetRequiredService<ISettingsStore>(),
+            InstallationFile.ReadOrCreate(paths.DataDirectory),
+            Path.Combine(paths.BackupsDirectory, "Travail"),
+            paths.BackupsDirectory,
+            provider.GetRequiredService<TimeProvider>(),
+            FolderCloudStore.Capacity));
+        services.AddSingleton<CloudRestoreViewModel>();
+        services.AddSingleton<CloudBackupViewModel>();
+    }
+
     private async Task StartAsync(string[] arguments)
     {
         var captureDirectory = ReadOption(arguments, CaptureOption);
@@ -229,11 +267,13 @@ public partial class App : Application
             hasExistingData: false,
             CultureInfo.CurrentUICulture));
 
-        _services = CreateServices(_paths, store);
+        _services = CreateServices(_paths, store, _isCapturing ? null : FindBackupDirectory());
         await _services.GetRequiredService<IDatabaseMigrator>().MigrateAsync();
 
         _main = _services.GetRequiredService<MainViewModel>();
         _update = _services.GetRequiredService<UpdateViewModel>();
+        _restore = _services.GetService<CloudRestoreViewModel>();
+        _backup = _services.GetService<CloudBackupViewModel>();
         Motion.IsEnabled = _main.Preferences.Animations;
         _main.Preferences.PropertyChanged += OnPreferencesChanged;
         await _main.InitializeAsync();
@@ -242,6 +282,11 @@ public partial class App : Application
         var window = ShowWindow();
         if (captureDirectory is not null)
         {
+            if (ReadOption(arguments, SizeOption) is { } size)
+            {
+                window.UseCaptureSize(size);
+            }
+
             await ScreenCapture.RunAsync(window, _services, captureDirectory);
             Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
             Shutdown();
@@ -250,13 +295,35 @@ public partial class App : Application
 
         ShowOnRequest();
         await _services.GetRequiredService<DeviceSync>().StartAsync($"{Environment.MachineName}|{_paths.DatabasePath}");
+        await StartBackupAsync();
         await _update.CheckAsync(CancellationToken.None);
+    }
+
+    private async Task StartBackupAsync()
+    {
+        if (_restore is null || _backup is null)
+        {
+            return;
+        }
+
+        await _restore.StartAsync();
+        _backup.Start();
+        _main!.PropertyChanged += OnScreenChanged;
+        await _backup.RefreshAsync();
+    }
+
+    private async void OnScreenChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(MainViewModel.Screen) && _main!.Screen != AppScreen.Game)
+        {
+            await _backup!.RefreshAsync();
+        }
     }
 
     private MainWindow ShowWindow()
     {
         var previous = _window;
-        var window = new MainWindow(_main!, _update!);
+        var window = new MainWindow(_main!, _update!, _restore, _backup);
         if (previous is not null)
         {
             window.WindowStartupLocation = WindowStartupLocation.Manual;
@@ -291,6 +358,10 @@ public partial class App : Application
         {
             await _main!.RefreshAsync();
             ShowWindow();
+            if (_backup is not null)
+            {
+                await _backup.RefreshAsync();
+            }
         }
     }
 

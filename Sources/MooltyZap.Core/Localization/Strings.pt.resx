@@ -514,4 +514,25 @@ Escaneie este código com um celular ou digite-o.</value>
   <data name="Rank_5" xml:space="preserve">
     <value>Lenda</value>
   </data>
+  <data name="Backup_DocumentsTitle" xml:space="preserve">
+    <value>Cópia de segurança</value>
+  </data>
+  <data name="Backup_DocumentsDate" xml:space="preserve">
+    <value>Última cópia: {0}</value>
+  </data>
+  <data name="Backup_DocumentsHelp" xml:space="preserve">
+    <value>O MooltyZap guarda uma cópia dos seus perfis e pontuações em Documentos\MooltyZap para você recuperá-los depois de reinstalar. A ligação com seus outros aparelhos não está incluída: será preciso ligá-los de novo.</value>
+  </data>
+  <data name="Backup_DocumentsErase" xml:space="preserve">
+    <value>Apagar a cópia</value>
+  </data>
+  <data name="Backup_DocumentsEraseHelp" xml:space="preserve">
+    <value>Todas as cópias do MooltyZap em Documentos\MooltyZap são apagadas e a cópia automática para. Seus perfis e pontuações ficam aqui, mas você não poderá recuperá-los se desinstalar o MooltyZap.</value>
+  </data>
+  <data name="Restore_DocumentsMessage" xml:space="preserve">
+    <value>Uma cópia de {0} foi encontrada nos seus documentos: {1}.</value>
+  </data>
+  <data name="About_PrivacyDocuments" xml:space="preserve">
+    <value>Uma cópia também fica em Documentos\MooltyZap para recuperá-los depois de reinstalar. Você pode apagá-la nos ajustes. Se o OneDrive faz backup dos seus documentos, ele também a copia.</value>
+  </data>
 </root>

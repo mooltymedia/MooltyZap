@@ -10,7 +10,7 @@ public partial class GameView : ContentView
     private const double TallestScene = 0.34;
     private const double TallestSceneOnSmallScreen = 0.26;
     private const double SmallestScene = 0.17;
-    private const double SmallScreenHeight = 720;
+    private const double SmallScreenHeight = 760;
     private const double AnswerHeight = 114;
     private const double SmallAnswerHeight = 64;
 

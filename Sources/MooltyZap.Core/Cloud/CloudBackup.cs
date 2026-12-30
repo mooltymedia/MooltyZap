@@ -14,9 +14,19 @@ public sealed class CloudBackup : IDisposable
 
     private const string KeyPrefix = "backup.";
 
+    private const string ForgetLinkSql =
+        """
+        PRAGMA secure_delete = ON;
+        UPDATE sync_state
+        SET group_id = NULL, group_key = NULL, cursor = 0, cursor_proof = NULL, is_tracking = 0, last_synced_at = NULL;
+        DELETE FROM sync_outbox;
+        DELETE FROM deleted_profiles;
+        VACUUM;
+        """;
+
     private readonly SemaphoreSlim _gate = new(1, 1);
     private readonly ICloudStore _store;
-    private readonly IBackupKeyring _keyring;
+    private readonly IBackupKeyring? _keyring;
     private readonly ISqliteConnectionFactory _connectionFactory;
     private readonly IDatabaseMigrator _migrator;
     private readonly ISettingsStore _settings;
@@ -28,7 +38,7 @@ public sealed class CloudBackup : IDisposable
 
     public CloudBackup(
         ICloudStore store,
-        IBackupKeyring keyring,
+        IBackupKeyring? keyring,
         ISqliteConnectionFactory connectionFactory,
         IDatabaseMigrator migrator,
         ISettingsStore settings,
@@ -54,6 +64,8 @@ public sealed class CloudBackup : IDisposable
     }
 
     private string OwnKey => KeyPrefix + _installationId;
+
+    public bool IsEncrypted => _keyring is not null;
 
     public bool IsPaused => _settings.Settings.IsBackupPaused;
 
@@ -108,6 +120,11 @@ public sealed class CloudBackup : IDisposable
 
                 await using (var snapshot = await OpenFileAsync(path, cancellationToken))
                 {
+                    if (!IsEncrypted)
+                    {
+                        await snapshot.ExecuteAsync(new CommandDefinition(ForgetLinkSql, cancellationToken: cancellationToken));
+                    }
+
                     profileCount = await CountAsync(snapshot, "SELECT COUNT(*) FROM profiles", cancellationToken);
                     movieCount = await CountAsync(snapshot, "SELECT COUNT(*) FROM rounds", cancellationToken);
                     schemaVersion = await CountAsync(snapshot, "PRAGMA user_version", cancellationToken);
@@ -250,7 +267,7 @@ public sealed class CloudBackup : IDisposable
     {
         try
         {
-            _keyring.Clear();
+            _keyring?.Clear();
         }
         catch (Exception exception)
         {
@@ -262,14 +279,15 @@ public sealed class CloudBackup : IDisposable
 
     private List<string> FindOtherKeys() => [.. FindKeys().Where(key => key != OwnKey)];
 
-    private byte[]? Open(byte[]? content) =>
-        content is not null && CloudBackupSeal.IsSealed(content) && _keyring.Read(CloudBackupSeal.ReadKeyId(content)) is { } key
+    private byte[]? Open(byte[]? content) => _keyring is null
+        ? content
+        : content is not null && CloudBackupSeal.IsSealed(content) && _keyring.Read(CloudBackupSeal.ReadKeyId(content)) is { } key
             ? CloudBackupSeal.Open(content, key)
             : null;
 
     private bool IsLocked(byte[]? content)
     {
-        if (content is null || !CloudBackupSeal.IsSealed(content))
+        if (_keyring is null || content is null || !CloudBackupSeal.IsSealed(content))
         {
             return false;
         }
@@ -287,6 +305,11 @@ public sealed class CloudBackup : IDisposable
 
     private byte[] Protect(byte[] content)
     {
+        if (_keyring is null)
+        {
+            return content;
+        }
+
         var own = _store.Read(OwnKey);
         if (own is not null && CloudBackupSeal.IsSealed(own))
         {

@@ -94,7 +94,7 @@ public sealed partial class CloudRestoreViewModel(
             {
                 _entry = entry;
                 Message = TextFormat.Fill(
-                    Strings.Restore_Message,
+                    backup.IsEncrypted ? Strings.Restore_Message : Strings.Restore_DocumentsMessage,
                     entry.Info.SavedAt.ToLocalTime().ToString("d", TextFormat.Culture),
                     TextFormat.Movies(entry.Info.MovieCount));
                 _shownAt = timeProvider.GetTimestamp();

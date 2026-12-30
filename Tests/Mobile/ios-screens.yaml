@@ -38,6 +38,6 @@ appId: com.mooltymedia.mooltyzap.app
 - takeScreenshot: 6-language
 - tapOn: "À propos"
 - extendedWaitUntil:
-    visible: ".*0\\.\\d+\\.\\d+.*"
+    visible: ".*\\d+\\.\\d+\\.\\d+.*"
     timeout: 15000
 - takeScreenshot: 7-about

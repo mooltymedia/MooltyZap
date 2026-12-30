@@ -2,7 +2,7 @@
 
 Le numéro de version est le même partout : Windows, Microsoft Store, Android et iPhone.
 
-## 1.1.3 - en préparation
+## 1.1.4 - en préparation
 
 Première version publique de MooltyZap, pour Windows, Android et iPhone.
 
@@ -27,6 +27,7 @@ Première version publique de MooltyZap, pour Windows, Android et iPhone.
 - Un profil par personne, avec ses scores, son niveau et ses derniers films.
 - "Relier un appareil" partage les profils et les scores entre un PC et un téléphone. Les données sont chiffrées avant de partir.
 - iPhone : une copie chiffrée dans iCloud permet de retrouver ses scores après une réinstallation. On peut l'effacer depuis les réglages.
+- Microsoft Store : une copie dans Documents\MooltyZap permet de retrouver ses scores après une réinstallation. On peut l'effacer depuis les réglages.
 - Android : les profils et les scores reviennent après une réinstallation si la sauvegarde du téléphone est activée.
 
 ### Partout

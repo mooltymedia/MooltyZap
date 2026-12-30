@@ -143,7 +143,7 @@ public sealed partial class CloudBackupViewModel(CloudBackup backup, ICloudStore
             HasCopies = backup.HasCopies;
             Status = IsPaused ? Strings.Backup_Paused
                 : backup.IsFull ? Strings.Backup_Full
-                : ReadOwn() is { } own ? TextFormat.Fill(Strings.Backup_Date, own.SavedAt.ToLocalTime().ToString("d", TextFormat.Culture))
+                : ReadOwn() is { } own ? TextFormat.Fill(backup.IsEncrypted ? Strings.Backup_Date : Strings.Backup_DocumentsDate, own.SavedAt.ToLocalTime().ToString("d", TextFormat.Culture))
                 : Strings.Backup_Never;
         }
         catch (Exception exception)

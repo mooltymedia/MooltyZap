@@ -88,6 +88,15 @@ public partial class App : Application
         {
             _startup ??= StartAsync();
             window.Page = CreateMainPage(await _startup);
+#if TOUR
+            await Task.Delay(TimeSpan.FromSeconds(3));
+            await ScreenTour.RunAsync(
+                _main!,
+                _services.GetRequiredService<Core.Catalog.MovieCatalog>(),
+                _services.GetRequiredService<Core.Profiles.IProfileRepository>(),
+                AnnounceAsync);
+            await AnnounceAsync("Fin");
+#endif
         }
         catch (Exception exception)
         {
@@ -96,6 +105,15 @@ public partial class App : Application
             (window.Page as StartPage)?.ShowError(TextFormat.Fill(Strings.Startup_Failed, exception.Message));
         }
     }
+
+#if TOUR
+    private static async Task AnnounceAsync(string name)
+    {
+        Console.WriteLine($"MooltyZapTour {name}");
+        await File.AppendAllTextAsync(Path.Combine(FileSystem.AppDataDirectory, "tour.txt"), $"{name}\n");
+        await Task.Delay(TimeSpan.FromSeconds(6));
+    }
+#endif
 
     private async Task<MainViewModel> StartAsync()
     {
