@@ -24,6 +24,9 @@
   <data name="About_Credits" xml:space="preserve">
     <value>Built with the help of Claude, Anthropic's AI assistant.</value>
   </data>
+  <data name="About_Age" xml:space="preserve">
+    <value>18+: the game contains pictures from horror, war and violent movies. It is not suitable for children.</value>
+  </data>
   <data name="About_Description" xml:space="preserve">
     <value>Guess the movie from a single picture: the words of its title are mixed with those of similar movies.</value>
   </data>

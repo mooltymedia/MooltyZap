@@ -103,7 +103,7 @@ public sealed class MovieCatalogTests
 
     [Theory]
     [InlineData("WORLD", 289)]
-    [InlineData("FR", 389)]
+    [InlineData("FR", 388)]
     [InlineData("US", 407)]
     public void EachChoice_HasItsMovies(string region, int expected) => Assert.Equal(expected, Catalog.For(region).Count);
 

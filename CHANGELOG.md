@@ -2,6 +2,11 @@
 
 Le numéro de version est le même partout : Windows, Microsoft Store, Android et iPhone.
 
+## 1.1.5 - 01/01/2027
+
+- 18 ans et plus : un avertissement au premier lancement et dans "À propos". Le jeu contient des images de films d'horreur, de guerre et de films violents.
+- 24 images de films remplacées, et un film retiré : le jeu en compte 506.
+
 ## 1.1.4 - 01/01/2027
 
 Première version publique de MooltyZap, pour Windows, Android et iPhone.

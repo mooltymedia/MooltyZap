@@ -24,6 +24,9 @@
   <data name="About_Credits" xml:space="preserve">
     <value>Sviluppato con l'aiuto di Claude, l'assistente IA di Anthropic.</value>
   </data>
+  <data name="About_Age" xml:space="preserve">
+    <value>Dai 18 anni in su: il gioco contiene immagini di film horror, di guerra e violenti. Non è adatto ai bambini.</value>
+  </data>
   <data name="About_Description" xml:space="preserve">
     <value>Indovina il film da un'immagine: le parole del titolo sono mescolate a quelle di film simili.</value>
   </data>

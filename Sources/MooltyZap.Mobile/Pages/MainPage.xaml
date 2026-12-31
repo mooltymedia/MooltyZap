@@ -62,6 +62,7 @@
                 <Label Text="{Binding About.Name}" FontSize="26" FontAttributes="Bold" HorizontalTextAlignment="Center" />
                 <Label Text="{Binding About.Version}" Style="{StaticResource Hint}" HorizontalTextAlignment="Center" />
                 <Label Text="{x:Static l:Strings.About_Description}" Style="{StaticResource SoftText}" HorizontalTextAlignment="Center" Margin="0,4" />
+                <Label Text="{x:Static l:Strings.About_Age}" TextColor="{StaticResource Gold}" FontSize="14" FontAttributes="Bold" HorizontalTextAlignment="Center" Margin="0,0,0,4" />
                 <Border StrokeThickness="1" Stroke="{StaticResource Line}" StrokeShape="RoundRectangle 18" BackgroundColor="{StaticResource Ink}" Padding="18,16">
                     <VerticalStackLayout Spacing="10">
                         <Image Source="mooltymedia.png" HeightRequest="36" WidthRequest="160" Aspect="AspectFit" HorizontalOptions="Start" SemanticProperties.Description="MooltyMedia" />
@@ -92,6 +93,7 @@
                 <VerticalStackLayout Padding="22,24" Spacing="12" VerticalOptions="Center">
                     <Image Source="mooltyzaplogo.png" WidthRequest="270" HeightRequest="74" Aspect="AspectFit" SemanticProperties.Description="MooltyZap" />
                     <Label Text="{x:Static l:Strings.App_Tagline}" Style="{StaticResource SoftText}" HorizontalTextAlignment="Center" />
+                    <Label Text="{x:Static l:Strings.About_Age}" TextColor="{StaticResource Gold}" FontSize="14" FontAttributes="Bold" HorizontalTextAlignment="Center" />
                     <Border x:Name="LockedPanel" x:DataType="cloud:CloudRestoreViewModel" Style="{StaticResource Popup}" Padding="20" Margin="0,8,0,0" IsVisible="{Binding IsLocked}">
                         <VerticalStackLayout Spacing="12">
                             <Label Text="{x:Static l:Strings.Restore_Locked}" Style="{StaticResource Section}" />
