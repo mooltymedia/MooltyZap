@@ -10,7 +10,7 @@
 
 Les mots du titre sont sous tes yeux, mélangés à ceux d'autres films.<br>Tu as trente secondes et deux essais.
 
-**[Jouer dans ton navigateur](https://mooltyzap.mooltymedia.com/)** · [Confidentialité](https://mooltyzap.mooltymedia.com/confidentialite) · [Développer MooltyZap](Documentation/D%C3%A9veloppement.md) · [Nouveautés](CHANGELOG.md)
+**[Télécharger pour Windows](https://github.com/mooltymedia/MooltyZap/releases/latest)** · **[Jouer dans ton navigateur](https://mooltyzap.mooltymedia.com/)** · [Confidentialité](https://mooltyzap.mooltymedia.com/confidentialite) · [Développer MooltyZap](Documentation/D%C3%A9veloppement.md) · [Nouveautés](CHANGELOG.md)
 
 <br>
 
@@ -46,9 +46,19 @@ Chaque partie se termine par son bilan. MooltyZap garde ta meilleure partie, ta 
 <img src="Documentation/Images/fr-summary.png" width="720" alt="Le bilan d'une partie, avec les points de chaque film">
 </div>
 
-## Bientôt chez toi
+## Installer MooltyZap
 
-MooltyZap arrive d'abord sur Windows, puis sur Android et iPhone. Il n'est pas encore à télécharger. En attendant, tu peux [jouer une partie](https://mooltyzap.mooltymedia.com/) dans ton navigateur.
+MooltyZap est sorti sur Windows. Il faut Windows 10 ou 11, en 64 bits. La [dernière version](https://github.com/mooltymedia/MooltyZap/releases/latest) existe en trois fichiers :
+
+| Fichier | Pour qui |
+|---|---|
+| `MooltyZap-X.Y.Z-setup.exe` | La plupart des gens : installe MooltyZap avec un raccourci et une désinstallation, rien d'autre à installer. |
+| `MooltyZap-X.Y.Z-portable.zip` | Sans installation : décompresse-le (clic droit, "Extraire tout...") dans un dossier à toi, puis lance `MooltyZap.exe`. |
+| `MooltyZap-X.Y.Z-portable-no-dotnet.zip` | La même version, plus légère, si tu as déjà le [runtime .NET 11 Desktop](https://dotnet.microsoft.com/download/dotnet/11.0). |
+
+Ces fichiers ne sont pas signés : au premier lancement, Windows peut afficher "Windows a protégé votre ordinateur". Clique sur "Informations complémentaires", puis sur "Exécuter quand même".
+
+MooltyZap te prévient quand une nouvelle version sort. Il arrive bientôt dans le Microsoft Store, sur Android et sur iPhone.
 
 ## En savoir plus
 

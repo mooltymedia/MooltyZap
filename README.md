@@ -10,7 +10,7 @@
 
 The words of the title are right in front of you, mixed with those of other movies.<br>You have thirty seconds and two tries.
 
-**[Play in your browser](https://mooltyzap.mooltymedia.com/en/)** · [Privacy](https://mooltyzap.mooltymedia.com/en/privacy) · [Developing MooltyZap (in French)](Documentation/D%C3%A9veloppement.md) · [What's new (in French)](CHANGELOG.md)
+**[Download for Windows](https://github.com/mooltymedia/MooltyZap/releases/latest)** · **[Play in your browser](https://mooltyzap.mooltymedia.com/en/)** · [Privacy](https://mooltyzap.mooltymedia.com/en/privacy) · [Developing MooltyZap (in French)](Documentation/D%C3%A9veloppement.md) · [What's new (in French)](CHANGELOG.md)
 
 <br>
 
@@ -46,9 +46,19 @@ Every game ends with its results. MooltyZap keeps your best game, your longest s
 <img src="Documentation/Images/en-summary.png" width="720" alt="The results of a game, with the points for each movie">
 </div>
 
-## Coming to your screen
+## Install MooltyZap
 
-MooltyZap is coming to Windows first, then to Android and iPhone. It can't be downloaded yet. Until then, you can [play a game](https://mooltyzap.mooltymedia.com/en/) in your browser.
+MooltyZap is out on Windows. You need Windows 10 or 11, 64-bit. The [latest version](https://github.com/mooltymedia/MooltyZap/releases/latest) comes as three files:
+
+| File | Who it's for |
+|---|---|
+| `MooltyZap-X.Y.Z-setup.exe` | Most people: installs MooltyZap with a shortcut and an uninstaller, nothing else needed. |
+| `MooltyZap-X.Y.Z-portable.zip` | No installation: unzip it (right-click, "Extract All...") into a folder of your own, then run `MooltyZap.exe`. |
+| `MooltyZap-X.Y.Z-portable-no-dotnet.zip` | The same version, lighter, if you already have the [.NET 11 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/11.0). |
+
+These files are not signed: the first time, Windows may say "Windows protected your PC". Click "More info", then "Run anyway".
+
+MooltyZap tells you when a new version is out. It is coming soon to the Microsoft Store, Android and iPhone.
 
 ## Learn more
 
