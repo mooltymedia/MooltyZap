@@ -117,8 +117,21 @@ public partial class App : Application
 
         Console.WriteLine($"MooltyZapTour {name}");
         await File.AppendAllTextAsync(Path.Combine(FileSystem.AppDataDirectory, "tour.txt"), $"{name}\n");
-        await Task.Delay(TimeSpan.FromSeconds(6));
+        if (!OperatingSystem.IsIOS())
+        {
+            await Task.Delay(TimeSpan.FromSeconds(6));
+            return;
+        }
+
+        _announced++;
+        var taken = Path.Combine(FileSystem.AppDataDirectory, "tour-taken.txt");
+        for (var wait = 0; wait < 300 && (!File.Exists(taken) || File.ReadAllLines(taken).Length < _announced); wait++)
+        {
+            await Task.Delay(200);
+        }
     }
+
+    private int _announced;
 #endif
 
     private async Task<MainViewModel> StartAsync()

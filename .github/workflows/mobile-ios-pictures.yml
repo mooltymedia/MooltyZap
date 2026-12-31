@@ -69,13 +69,14 @@ jobs:
             xcrun simctl install "$DEVICE" "$APP"
             xcrun simctl launch --stdout="$RESULTS/$code.txt" --stderr="$RESULTS/$code-errors.txt" "$DEVICE" "$APP_ID" -AppleLanguages "(${locale/_/-})" -AppleLocale "$locale"
             local data=$(xcrun simctl get_app_container "$DEVICE" "$APP_ID" data)
-            for attempt in $(seq 1 600); do
+            for attempt in $(seq 1 900); do
               name=$(find "$data" -name tour.txt -exec sed -n "$((taken + 1))p" {} \;)
               if [ "$name" = Fin ]; then echo "$code: $taken pictures"; return 0; fi
               if [ -n "$name" ]; then
                 sleep 1.5
                 xcrun simctl io "$DEVICE" screenshot "$RESULTS/$code/$name.png"
                 taken=$((taken + 1))
+                echo "$name" >> "$(dirname "$(find "$data" -name tour.txt)")/tour-taken.txt"
               else
                 sleep 0.4
               fi
