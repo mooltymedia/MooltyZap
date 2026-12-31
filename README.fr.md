@@ -27,7 +27,7 @@ Les mots du titre sont sous tes yeux, mélangés à ceux d'autres films.<br>Tu a
 - 📈 **Cinq niveaux, de Figurant à Légende** : le tien monte et descend selon la difficulté des films. Jouer plus ne suffit pas.
 - 🔗 **Sur ton PC et ton téléphone** : relie-les une fois, et tes profils et tes scores se suivent. Tout est chiffré, seuls tes appareils peuvent les lire.
 - 🌍 **Les films que tu connais** : les grands succès du monde entier, plus les films français ou les films anglais et américains, à ton choix.
-- 👨‍👩‍👧 **Un profil par personne** : chacun ses scores et son niveau.
+- 👤 **Un profil par personne** : chacun ses scores et son niveau.
 - 🗣️ **En six langues** : français, anglais, espagnol, portugais, allemand et italien, avec les titres de chaque pays.
 
 ## Trouvé !

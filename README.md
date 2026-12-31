@@ -27,7 +27,7 @@ The words of the title are right in front of you, mixed with those of other movi
 - 📈 **Five levels, from Extra to Legend**: yours goes up and down with how hard the movies are. Playing more is not enough.
 - 🔗 **On your PC and your phone**: link them once, and your profiles and scores follow you. Everything is encrypted, and only your devices can read it.
 - 🌍 **Movies you know**: the biggest hits from around the world, plus French movies or British and American ones, as you choose.
-- 👨‍👩‍👧 **One profile per person**: everyone has their own scores and level.
+- 👤 **One profile per person**: everyone has their own scores and level.
 - 🗣️ **In six languages**: English, French, Spanish, Portuguese, German and Italian, with the titles used in each country.
 
 ## Got it!
