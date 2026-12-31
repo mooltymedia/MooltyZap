@@ -2,7 +2,7 @@
 
 Le numéro de version est le même partout : Windows, Microsoft Store, Android et iPhone.
 
-## 1.1.4 - en préparation
+## 1.1.4 - 01/01/2027
 
 Première version publique de MooltyZap, pour Windows, Android et iPhone.
 
