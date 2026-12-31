@@ -48,6 +48,8 @@ Every game ends with its results. MooltyZap keeps your best game, your longest s
 
 ## Install MooltyZap
 
+**18+: the game contains images from horror and war movies. Not suitable for children.**
+
 MooltyZap is out on Windows. You need Windows 10 or 11, 64-bit. The [latest version](https://github.com/mooltymedia/MooltyZap/releases/latest) comes as three files:
 
 | File | Who it's for |
